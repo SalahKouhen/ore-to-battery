@@ -3143,5 +3143,93 @@
   "alts": [
    "The sulfur dioxide produced by flash smelting is typically captured in a sulfuric acid plant, removing the major environmental effect of smelting."
   ]
+ },
+ "rotor": {
+  "key": "https://www.mdpi.com/2313-0105/9/6/305",
+  "url": "https://www.mdpi.com/2313-0105/9/6/305",
+  "quote": "At the beater rotor, the material is accelerated by the beaters and is spun against the grinding track.",
+  "n": 1,
+  "alts": [
+   "At the beater rotor, the material is accelerated by the beaters and is spun against the grinding track."
+  ]
+ },
+ "bolt30": {
+  "key": "w:Lightning",
+  "url": "https://en.wikipedia.org/wiki/Lightning",
+  "quote": "An average bolt of negative lightning creates an electric current of 30,000 amperes (30 kA), transferring a total 15 C (coulombs) of electric charge and 1 gigajoule of energy.",
+  "n": 1,
+  "alts": [
+   "An average bolt of negative lightning creates an electric current of 30,000 amperes (30 kA), transferring a total 15 C (coulombs) of electric charge and 1 gigajoule of energy."
+  ]
+ },
+ "hallkwh": {
+  "key": "w:Hall–Héroult_process",
+  "url": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process",
+  "quote": "The theoretical minimum energy requirement for this process is 6.23 kWh/(kg of Al), but it commonly requires 15.37 kWh.",
+  "n": 1,
+  "alts": [
+   "The theoretical minimum energy requirement for this process is 6.23 kWh/(kg of Al), but it commonly requires 15.37 kWh."
+  ]
+ },
+ "kettlekw": {
+  "key": "w:Kettle",
+  "url": "https://en.wikipedia.org/wiki/Kettle",
+  "quote": "The heating element is typically fully enclosed, with a power rating of 2–3 kW.",
+  "n": 1,
+  "alts": [
+   "The heating element is typically fully enclosed, with a power rating of 2–3 kW."
+  ]
+ },
+ "kettlecalc": {
+  "key": "w:Kettle",
+  "url": "https://en.wikipedia.org/wiki/Kettle",
+  "quote": "Worked out: 15.37 kWh per kg is 0.0154 kWh per gram. A 3 kW kettle uses that in 18 seconds, and 15.37 kWh in 5.1 hours.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "hallco2": {
+  "key": "w:Hall–Héroult_process",
+  "url": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process",
+  "quote": "This causes liquid aluminium to be deposited at the cathode, while the oxygen from the alumina combines with carbon from the anode to produce mostly carbon dioxide.",
+  "n": 1,
+  "alts": [
+   "This causes liquid aluminium to be deposited at the cathode, while the oxygen from the alumina combines with carbon from the anode to produce mostly carbon dioxide."
+  ]
+ },
+ "hallcoal": {
+  "key": "w:Hall–Héroult_process",
+  "url": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process",
+  "quote": "The Hall–Héroult process consumes substantial electrical energy, and its electrolysis stage can produce significant amounts of carbon dioxide if the electricity is generated from high-emission sources.",
+  "n": 1,
+  "alts": [
+   "The Hall–Héroult process consumes substantial electrical energy, and its electrolysis stage can produce significant amounts of carbon dioxide if the electricity is generated from high-emission sources."
+  ]
+ },
+ "co2calc": {
+  "key": "w:Hall–Héroult_process",
+  "url": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process",
+  "quote": "Worked out from 2 Al2O3 + 3 C → 4 Al + 3 CO2: 132 g of carbon dioxide for 108 g of aluminium, so 1.22 g per gram. That holds 0.33 g of carbon. Lettuce is 5.1% dry matter, and leaves are 46.9% carbon when dry, so 14 g of lettuce holds the same.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "lettucew": {
+  "key": "w:Lettuce",
+  "url": "https://en.wikipedia.org/wiki/Lettuce",
+  "quote": "The high water content of lettuce (94.9 percent) creates problems when attempting to preserve the plant – it cannot be successfully frozen, canned or dried and must be eaten fresh.",
+  "n": 1,
+  "alts": [
+   "The high water content of lettuce (94.9 percent) creates problems when attempting to preserve the plant – it cannot be successfully frozen, canned or dried and must be eaten fresh."
+  ]
+ },
+ "leafc": {
+  "key": "https://bg.copernicus.org/articles/15/693/2018/",
+  "url": "https://bg.copernicus.org/articles/15/693/2018/",
+  "quote": "Plant C content in leaves (global mean of 46.9 %) was higher than that in roots (45.6 %).",
+  "n": 1,
+  "alts": [
+   "Plant C content in leaves (global mean of 46.9 %) was higher than that in roots (45.6 %)."
+  ]
  }
 }

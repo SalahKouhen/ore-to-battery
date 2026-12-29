@@ -1786,5 +1786,57 @@
   "n": "Wikipedia: Flash smelting",
   "q": "The sulfur dioxide produced by flash smelting is typically captured in a sulfuric acid plant, removing the major environmental effect of smelting.",
   "u": "https://en.wikipedia.org/wiki/Flash_smelting#:~:text=The%20sulfur%20dioxide%20produced%20by%20flash,environmental%20effect%20of%20smelting"
+ },
+ "rotor": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "At the beater rotor, the material is accelerated by the beaters and is spun against the grinding track.",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=At%20the%20beater%20rotor%2C%20the%20material,against%20the%20grinding%20track"
+ },
+ "bolt30": {
+  "n": "Wikipedia: Lightning",
+  "q": "An average bolt of negative lightning creates an electric current of 30,000 amperes (30 kA), transferring a total 15 C (coulombs) of electric charge and 1 gigajoule of energy.",
+  "u": "https://en.wikipedia.org/wiki/Lightning#:~:text=An%20average%20bolt%20of%20negative%20lightning,1%20gigajoule%20of%20energy"
+ },
+ "hallkwh": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "The theoretical minimum energy requirement for this process is 6.23 kWh/(kg of Al), but it commonly requires 15.37 kWh.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=The%20theoretical%20minimum%20energy%20requirement%20for,commonly%20requires%2015.37%20kWh"
+ },
+ "kettlekw": {
+  "n": "Wikipedia: Kettle",
+  "q": "The heating element is typically fully enclosed, with a power rating of 2–3 kW.",
+  "u": "https://en.wikipedia.org/wiki/Kettle#:~:text=The%20heating%20element%20is%20typically%20fully,a%20power%20rating%20of"
+ },
+ "kettlecalc": {
+  "n": "Wikipedia: Kettle",
+  "q": "Worked out: 15.37 kWh per kg is 0.0154 kWh per gram. A 3 kW kettle uses that in 18 seconds, and 15.37 kWh in 5.1 hours.",
+  "u": "https://en.wikipedia.org/wiki/Kettle#:~:text=Worked%20out%3A%2015.37%20kWh%20per%20kg,kWh%20in%205.1%20hours",
+  "t": 1
+ },
+ "hallco2": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "This causes liquid aluminium to be deposited at the cathode, while the oxygen from the alumina combines with carbon from the anode to produce mostly carbon dioxide.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=This%20causes%20liquid%20aluminium%20to%20be,produce%20mostly%20carbon%20dioxide"
+ },
+ "hallcoal": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "The Hall–Héroult process consumes substantial electrical energy, and its electrolysis stage can produce significant amounts of carbon dioxide if the electricity is generated from high-emission sources.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=The%20Hall%E2%80%93H%C3%A9roult%20process%20consumes%20substantial%20electrical,generated%20from%20high%2Demission%20sources"
+ },
+ "co2calc": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "Worked out from 2 Al2O3 + 3 C → 4 Al + 3 CO2: 132 g of carbon dioxide for 108 g of aluminium, so 1.22 g per gram. That holds 0.33 g of carbon. Lettuce is 5.1% dry matter, and leaves are 46.9% carbon when dry, so 14 g of lettuce holds the same.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=Worked%20out%20from%202,lettuce%20holds%20the%20same",
+  "t": 1
+ },
+ "lettucew": {
+  "n": "Wikipedia: Lettuce",
+  "q": "The high water content of lettuce (94.9 percent) creates problems when attempting to preserve the plant – it cannot be successfully frozen, canned or dried and must be eaten fresh.",
+  "u": "https://en.wikipedia.org/wiki/Lettuce#:~:text=The%20high%20water%20content%20of%20lettuce,must%20be%20eaten%20fresh"
+ },
+ "leafc": {
+  "n": "Ma and others 2018, carbon in plants, Biogeosciences",
+  "q": "Plant C content in leaves (global mean of 46.9 %) was higher than that in roots (45.6 %).",
+  "u": "https://bg.copernicus.org/articles/15/693/2018/#:~:text=Plant%20C%20content%20in%20leaves%20%28global,than%20that%20in%20roots"
  }
 }

@@ -39,13 +39,13 @@ i_cryo | 0 cryois cryoname | 1 cryosol nacl
 mixed | 0 baux | 1 elling hallmelt | 2 closer bayerno
 lye | 0 hydroxide caustic | 1 bayerion | 2 bayerion solvshell | 3 bayerno radal radfe bauxred mudbase | 4 solvshell soap
 cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol
-hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 ~pic
+hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 hallkwh kettlekw kettlecalc | 6 hallco2 hallcoal co2calc lettucew leafc
 skinal | 0 oxide5 | 1 oxide5 | 2 rustred alpass | 3 alpass seidef | 4 ~pic
-f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc | 5 ~pic
-i_mill | 0 spher | 1 gr3 spher
+f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc
+i_mill | 0 spher rotor | 1 gr3 spher
 i_pitch | 0 pitchis | 1 pitchcoat pitchclean
-doors | 0 edgeplane | 1 edgeplane | 2 edgeplane intercal | 3 edgeplane | 4 ~pic
-round | 0 flatlie | 1 spher | 2 spherrand | 3 spherrand edgeplane | 4 ~pic
+doors | 0 edgeplane | 1 edgeplane | 2 edgeplane intercal
+round | 0 flatlie | 1 spher | 2 spherrand
 clean | 0 purhf | 1 purify | 2 purhf purify grcond | 3 ionopp | 4 ~pic
 coat | 0 pitchcoat | 1 seiirr pitchcoat | 2 pitchcoat pitchclean | 3 enamel | 4 ~pic
 f_coke | 0 petcoke graph3000 syng | 1 petcoke | 2 syng graph3000 | 3 graph3000 | 4 ~pic
@@ -117,7 +117,7 @@ u.note | = ~idea
 g_tli | 0 litab usgsli | 1 bofref ganfeng xinyu
 g_tco | 0 cotab | 1 bofref usgscoref bofmine
 g_tcu | 0 coppertab | 1 bofref | 2 guixi guixipic flashacid
-g_tal | 0 bauxtab | 1 altab alpower | 2 alpic
+g_tal | 0 bauxtab | 1 altab alpower | 2 alpic bolt30
 g_tc | 0 usgsc | 1 bofref
 g_tox | 0 ieachain | 1 ieachain huayou quzhou
 g_tcell | 0 ieachain | 1 ieachain ieacluster catlhq catlbig | 2 catlde catlpic
@@ -160,3 +160,6 @@ h.tc | = ~idea
 h.tox | = ~idea
 h.tcell | = ~idea
 h.tend | = ieause
+u.rotor | = rotor
+u.wall | = rotor
+u.cut | = ~idea

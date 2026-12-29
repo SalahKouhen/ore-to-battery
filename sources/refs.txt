@@ -338,3 +338,13 @@ shinefree | w:Metal | freely moving electrons which reflect light
 radal | w:Ionic_radius | =Table of effective ionic radii: aluminium 3+, 53.5 pm.
 radfe | w:Ionic_radius | =Table of effective ionic radii: iron 3+, high spin, 64.5 pm. Bigger than aluminium 3+ at 53.5 pm.
 flashacid | w:Flash_smelting | typically captured in a sulfuric acid plant
+rotor | https://www.mdpi.com/2313-0105/9/6/305 | spun against the grinding track
+bolt30 | w:Lightning | An average bolt of negative lightning
+hallkwh | w:Hall–Héroult_process | commonly requires 15.37
+kettlekw | w:Kettle | power rating of 2
+kettlecalc | w:Kettle | =Worked out: 15.37 kWh per kg is 0.0154 kWh per gram. A 3 kW kettle uses that in 18 seconds, and 15.37 kWh in 5.1 hours.
+hallco2 | w:Hall–Héroult_process | the oxygen from the alumina combines with carbon from the anode
+hallcoal | w:Hall–Héroult_process | generated from high-emission sources
+co2calc | w:Hall–Héroult_process | =Worked out from 2 Al2O3 + 3 C → 4 Al + 3 CO2: 132 g of carbon dioxide for 108 g of aluminium, so 1.22 g per gram. That holds 0.33 g of carbon. Lettuce is 5.1% dry matter, and leaves are 46.9% carbon when dry, so 14 g of lettuce holds the same.
+lettucew | w:Lettuce | high water content of lettuce
+leafc | https://bg.copernicus.org/articles/15/693/2018/ | 46.9

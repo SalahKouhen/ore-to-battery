@@ -128,7 +128,7 @@ const D={
  ['Alumina is three plus aluminium packed with two minus oxygen. To melt it you must shake it to over two thousand degrees.',w=>seqN(3).forEach(j=>seqN(6).forEach(i=>w.add('a'+j+i,(i+j)%2?'O':'Al',120+i*62,200+j*66,(i+j)%2?'2−':'3+')))],
  ['Cryolite is made of sodium, aluminium and fluorine. Melted, it is a liquid of loose positively and negatively charged ions.',w=>{[[570,110],[720,60],[850,130],[900,250]].forEach((q,i)=>w.add('n'+i,'Na',q[0],q[1],'+'));[[870,350],[820,480],[650,500],[540,470],[610,240],[760,260]].forEach((q,i)=>w.add('f'+i,'F',q[0],q[1],'−'))}],
  ['Its negatively charged fluorides surround an aluminium, its positively charged ions surround an oxygen, and together they pull the crystal apart. This happens at only about nine hundred and sixty degrees.',w=>{w.to('a05',680,150).to('a15',680,400);around(680,150,64,4,.785).forEach((q,i)=>w.to('n'+[3,0,1,2][i],q[0],q[1]));around(680,400,62,6).forEach((q,i)=>w.to('f'+i,q[0],q[1]));w.jig('*',3)}]]]],
-'4:bolt':[['hall','Why does aluminium need so much electricity?','Each aluminium ion needs three electrons forced onto it, against a very strong pull from oxygen.','Pushing electrons where they do not want to go stores energy. Keep this in mind for charging the battery.','Picture shoving three people back into a full lift. That takes some push. Three electrons, one aluminium.',[
+'4:bolt':[['hall','Why does aluminium need so much electricity?','Each aluminium ion needs three electrons forced onto it, against a very strong pull from oxygen.','Pushing electrons where they do not want to go stores energy. Keep this in mind for charging the battery.','',[
  ['An aluminium ion is missing three electrons. Oxygen has them, and holds them tightly.',w=>w.zone('n',60,470,880,60,'#5b6472','negatively charged plate, crowded with electrons').zone('c',300,20,400,60,'#33363f','carbon block, positively charged').add('a','Al',350,280,'3+').add('o0','O',560,250,'2−').add('o1','O',650,320,'2−').grid('e','e',310,455,3,1,40,0,'−')],
  ['A strong power supply crowds electrons on the bottom plate. They are forced onto the aluminium.',w=>w.to('a',350,420).to('e0',330,410).to('e1',350,440).to('e2',372,410)],
  ['With all three back, it has no charge. It is aluminium metal, and it sinks as a silver liquid.',w=>w.gone('e*').ch('a','').to('a',350,450).add('a1','Al',420,450).add('a2','Al',490,450)],
@@ -137,11 +137,11 @@ const D={
  ['Fresh aluminium metal meets oxygen from the air. Aluminium wants oxygen badly.',w=>w.grid('m','Al',220,300,8,3,80,72).add('o0','O2',300,80).add('o1','O2',500,60).add('o2','O2',700,80)],
  ['The top layer grabs it at once and becomes aluminium oxide.',w=>{w.gone('o*');seqN(8).forEach(i=>w.add('p'+i,'O',255+i*80,250,'',[300+i*50,80]))}],
  ['This oxide is tight and has no gaps, so new oxygen cannot get through. Iron rust is crumbly, so iron keeps on rusting.',w=>w.add('x0','O2',380,150,'',[380,20]).add('x1','O2',620,150,'',[620,20]).txt('t','cannot get in',500,110)]]]],
-'5:ore':[['doors','Where can lithium get into a graphite flake?','Only at the edges. The flat faces are solid walls of carbon.','Whenever you see layers, ask where the open edges are.','Picture a closed book. You cannot push a bookmark through the cover. It goes in from the side.',[
+'5:ore':[['doors','Where can lithium get into a graphite flake?','Only at the edges. The flat faces are solid walls of carbon.','','',[
  ['Lithium lands on the flat face. The carbon rings are far too small for it to squeeze through.',w=>w.add('s0','sheet',500,220).add('s1','sheet',500,320).add('s2','sheet',500,420).add('l','Li',500,150,'+',[500,20])],
  ['It has to travel to the edge, where the gap between the sheets is open.',w=>w.via('l',[[140,150]],150,270)],
  ['From there it slides straight in.',w=>w.to('l',430,270)]]]],
-'5:mill':[['round','Why roll the graphite flakes into balls?','Flakes lie flat and hide their edges. Balls show edges in every direction.','To speed up anything that enters by the edges, turn the edges towards the traffic.','Picture dropped playing cards lying flat, all backs. Now picture scrunched paper balls, with edges poking out everywhere.',[
+'5:mill':[['round','Why roll the graphite flakes into balls?','Flakes lie flat and hide their edges. Balls show edges in every direction.','','',[
  ['Pressed onto foil, flakes lie flat like fallen cards. Their edges point sideways, away from the incoming lithium.',w=>w.add('s0','sheet',500,300).add('s1','sheet',500,360).add('s2','sheet',500,420).add('l0','Li',350,120,'+').add('l1','Li',650,120,'+').arr('a',350,160,350,250).arr('b',650,160,650,250)],
  ['Tumbled in a mill, the flakes curl and fold up on themselves.',w=>w.gone('s*').noarr('a').noarr('b').zone('q',0,540,1,1,'#000','')&&[0,1,2].forEach(k=>w.add('r'+k,'cur'+k,500,340,'',[500,360]))],
  ['Now some edges always face the lithium, so it gets in quickly.',w=>w.to('l0',395,250).to('l1',610,255)]]]],
@@ -256,5 +256,5 @@ const D={
  ['Metal shares its electrons. So if the spike goes through the film, electrons rush straight across, and it can catch fire. That is why those cells must never be charged.',w=>w.add('n0','Cu',565,300).add('n1','Cu',620,300).add('n2','Cu',675,300).add('f','e',400,260,'−').run('f',[[380,262],[700,262]],.8)]]]]
 };
 [0,1,2].forEach(k=>MOL['cur'+k]={p:seqN(18-k*4).map(i=>{const n=18-k*4,a=i/n*5.2+k*1.9,r=118-k*36;return['C',Math.cos(a)*r,Math.sin(a)*r]}),chain:1});
-const SC={};for(const k in D)for(const [id,q,an,g,h,b] of D[k])SC[id]={id,q,an,h,b:[...b.map((x,i)=>[(i?'':q+' ')+x[0],x[1]]),[g,null,'rule'],...(h?[['To aid memory: '+h,null,'hook']]:[])]};
+const SC={};for(const k in D)for(const [id,q,an,g,h,b] of D[k])SC[id]={id,q,an,h,b:[...b.map((x,i)=>[(i?'':q+' ')+x[0],x[1]]),...(g?[[g,null,'rule']]:[]),...(h?[['To aid memory: '+h,null,'hook']]:[])]};
 const scenesFor=k=>(D[k]||[]).map(x=>x[0]);

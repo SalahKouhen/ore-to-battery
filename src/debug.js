@@ -5,7 +5,7 @@ sound=false;fit();
 /* labels drawn inside the pictures */
 const LBL={};for(const id in SC)SC[id].b.forEach((_,i)=>{const w=worldAt(id,i);[...Object.values(w.t).map(t=>t[0]),...Object.values(w.z).map(z=>z[5])].forEach(l=>{if(l&&/[a-z]/i.test(l))(LBL[l]??=new Set).add(id+'-'+i)})});
 for(const id in SC)if(SC[id].an&&!SC[id].bare)Object.values(worldAt(id,'a').t).forEach(([l])=>/[a-z]/i.test(l)&&(LBL[l]??=new Set).add(id+'-a'));
-const ALL=[...['u.note','u.short','u.slid','u.volts','u.skin','u.heat','u.time','u.roll','u.rollbar'].filter(k=>TEXT[k])];
+const ALL=[...['u.note','u.short','u.slid','u.volts','u.skin','u.heat','u.time','u.roll','u.rollbar','u.cut','u.rotor','u.wall'].filter(k=>TEXT[k])];
 const stageIds=n=>Object.keys(TEXT).filter(k=>k.startsWith('s'+n+'.'));
 const scIds=id=>Object.keys(TEXT).filter(k=>k.slice(0,k.lastIndexOf('-'))===id);
 const ORDER=[];{const seen=new Set(),put=a=>a.forEach(x=>!seen.has(x)&&(seen.add(x),ORDER.push(x)));put(Object.keys(INTRO).map(k=>'n.'+k));GEO.forEach(g=>{put(scIds('g_'+g.k));put(['h.'+g.k]);put((OREPIC[g.k]||[]).map(o=>'p.'+o.k))});const trips=n=>TRIP.forEach(g=>g.n===n&&(put(scIds('g_'+g.k)),g.hint&&put(['h.'+g.k])));
@@ -29,7 +29,7 @@ function onScreen(){const L=[];const lab=(id,b)=>{const w=worldAt(id,b);const ra
   if(V.k==='geo')return[id+'-q',id+'-'+V.b,...(!V.b&&gOf().hint?['h.'+gOf().k,'m.wrong','m.sea',...(gOf().trip?[]:['m.yes'])]:[]),...(!gOf().trip&&V.b===1?(OREPIC[gOf().k]||[]).map(o=>'p.'+o.k):[])];if(V.k==='quiz')return V.rev?[id+'-q',id+'-a',...lab(id,'a')]:[id+'-q'];
   if(hint())return[id+'-q'];L.push(id+'-q');L.push(id+'-'+V.b,...(SPIC[id+'-'+V.b]?['p.'+SPIC[id+'-'+V.b].k]:[]),...lab(id,V.b));return L}
  const p='s'+s+'.',x=st();L.push(p+'t',p+'goal');if(!x.bins){if(i&&i<=x.steps.length)L.push(p+(i-1)+'.say');if(i<x.steps.length)['ask','name','want','low','high'].forEach(k=>L.push(p+i+'.'+k))}
- stageIds(s).filter(k=>/^s\d+\.(i|bin|no)\./.test(k)).forEach(k=>L.push(k));if(step()?.k?.game)L.push(...(step().k.roll?['u.roll','u.rollbar']:['u.heat','u.time']));if(s===8)L.push('u.short');if(s===10)L.push('u.skin','u.slid','u.volts');L.push('u.note');return L.filter(k=>TEXT[k])}
+ stageIds(s).filter(k=>/^s\d+\.(i|bin|no)\./.test(k)).forEach(k=>L.push(k));if(step()?.k?.game)L.push(...(step().k.roll?['u.roll','u.rollbar']:['u.heat','u.time']));if(s===5)L.push('u.cut','u.rotor','u.wall');if(s===8)L.push('u.short');if(s===10)L.push('u.skin','u.slid','u.volts');L.push('u.note');return L.filter(k=>TEXT[k])}
 function paint(){const l=$('dl');if(view==='now')l.innerHTML=onScreen().map(card).join('');else{const q=$('dq').value.toLowerCase(),f=$('df').value;const m=ORDER.filter(id=>{const e=E[id]||{};return(!q||(val(id)+' '+kind(id)).toLowerCase().includes(q))&&(!f||f==='un'&&!e.ok||f==='ed'&&has(id)||f==='no'&&e.note||f==='dn'&&e.done||f==='x'&&unsourced(id))});l.innerHTML=`<p class="dt" style="margin:0">${m.length} texts</p>`+m.map(card).join('')}stat()}
 function stat(m,bad){if(m){$('dst').textContent=m;$('dst').className=bad?'bad':'';stat.b=bad;return}if(stat.b)return;const ok=ORDER.filter(k=>E[k]?.ok).length;$('dst').textContent=`${ok} of ${ORDER.length} checked, ${ORDER.filter(has).length} changed`;$('dst').className=''}
 async function push_(){if(busy){again=1;return}busy=1;try{const r=await fetch('/edits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(E)});if(!r.ok)throw 0;stat.b=0;stat()}catch{stat('NOT SAVED. Is the debug server still running? Trying again…',1);again=1}busy=0;if(again){again=0;clearTimeout(tim);tim=setTimeout(push_,stat.b?3000:50)}}
@@ -46,7 +46,7 @@ function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n
  else if(m=/^s(\d+)\.(?:(\d+)\.(\w+))?/.exec(id)){load(+m[1]);if(m[2]!==undefined){const x=st(),n=+m[2]+(m[3]==='say'?1:0);for(let j=0;j<n;j++)if(x.steps[j].d)placed[x.steps[j].d]=1;i=n;if(s===10&&n)ion.fill(1);if(m[3]==='say')say(x.steps[n-1].say);draw()}}
  else if(/^[hm]\./.test(id)){const k=id.slice(2),m=id[0]==='m';go('g_'+(m?'li':k)+'-0');if(k==='yes'){V.g.hit=gOf().c;V.g.msg=yes()}else{V.g.bad=1;V.g.miss=k==='sea'?'':gOf().c==='China'?'India':'China';V.g.msg=wrong()}paintGeo();return}
  else if(id.startsWith('p.')){const k=id.slice(2),g=Object.keys(OREPIC).find(g=>OREPIC[g].some(o=>o.k===k));go(g?'g_'+g+'-1':Object.keys(SPIC).find(q=>SPIC[q].k===k));return}
- else if(id.startsWith('u.'))load({short:8,slid:10,volts:10,skin:10,heat:1,time:1,roll:3,rollbar:3}[id.slice(2)]??0);
+ else if(id.startsWith('u.'))load({short:8,slid:10,volts:10,skin:10,heat:1,time:1,roll:3,rollbar:3,cut:5,rotor:5,wall:5}[id.slice(2)]??0);
  else{const k=id.slice(0,id.lastIndexOf('-')),e=id.slice(id.lastIndexOf('-')+1);const tr=TRIP.find(g=>'g_'+g.k===k);if(tr){openTrip([tr],null,null,1);if(+e){V.b=+e;V.g=tripEnd(tr);paintGeo()}}else if(SC[k].geo){openGeo(GEO.findIndex(g=>'g_'+g.k===k),1);if(e==='1'){V.b=1;paintGeo()}}else if(e==='a')open_({k:'quiz',list:[k],rev:1,side:1});else open_({k:'sc',list:[k],b:+e||0,side:1})}
  tab('now')}
 D.where=r=>[...new Set(Object.keys(LBL).filter(l=>r.test(l)).flatMap(l=>[...LBL[l]]))];D.go=go;const tab=v=>{view=v;$('dnow').setAttribute('aria-pressed',v==='now');$('dall').setAttribute('aria-pressed',v==='all');$('dfi').hidden=v==='now';paint();D.scrollTop=0};
