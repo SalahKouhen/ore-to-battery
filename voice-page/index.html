@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Ore to battery voice lines</title>
-<meta name="claude:search" content="A recording desk for the voice lines of the game Ore to battery. Each spoken line shows its text, which can be edited, with play and record buttons and a list of recordings to choose between or delete. Lines are grouped by workshop. Dark blue page with yellow and red buttons, made for a phone. Also a voice-over recorder, dubbing script or narration takes manager.">
+<meta name="claude:search" content="A recording desk for the voice lines of the game Ore to battery. Each spoken line shows its text, which can be edited, with play and record buttons and a list of recordings to choose between or delete. Notes can be left on each line. Lines are grouped by workshop. Dark blue page with yellow and red buttons, made for a phone. Also a voice-over recorder, dubbing script or narration takes manager.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -28,12 +28,13 @@ button{border:0;padding:8px 14px;font-weight:500;cursor:pointer;background:#2d42
 .words{grid-column:1/-1;font-size:14px;color:var(--soft);padding-left:32px}.words button,.plain{min-height:44px;font-size:14px}
 .warn{background:#ffe3dc;color:#5a0d1c;border-radius:10px;padding:10px 12px;margin:10px 0}.warn button{background:var(--rec);color:#fff}
 button:disabled{opacity:.45;cursor:default}
+.nb textarea{background:#fff6cf}.nb label{display:block;font-size:14px;color:var(--soft);margin:8px 0 4px}.nb .plain{margin:8px 8px 0 0}
 [hidden]{display:none!important}
 </style></head><body>
 <main><h1>Voice lines</h1><p class="soft" id="sum">Loading your recordings…</p><div class="warn" id="warn" role="alert" hidden></div></main>
-<div class="bar"><div><select id="grp" aria-label="Part of the game"></select><select id="flt" aria-label="Which lines"><option value="">All lines</option><option value="no">Not recorded by me</option><option value="me">Recorded by me</option><option value="fix">Needs a look</option><option value="ed">Text changed</option></select><input id="q" type="search" placeholder="Search every line" aria-label="Search every line"></div></div>
+<div class="bar"><div><select id="grp" aria-label="Part of the game"></select><select id="flt" aria-label="Which lines"><option value="">All lines</option><option value="no">Not recorded by me</option><option value="me">Recorded by me</option><option value="fix">Needs a look</option><option value="ed">Text changed</option><option value="note">With a note</option></select><input id="q" type="search" placeholder="Search every line" aria-label="Search every line"></div></div>
 <main id="list"></main>
-<main><p class="soft" id="foot"></p></main>
+<main><h2>Notes about the whole page</h2><article id="c:page"></article><p class="soft" id="foot"></p></main>
 <script>{
 const $=i=>document.getElementById(i),SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
@@ -82,6 +83,19 @@ async function del(id,t){A.pause();if(now)mark(null);const n=doc(id).takes[t].pa
 const tm={};
 const typed=(id,v)=>{store.set('draft:'+id,v);clearTimeout(tm[id]);tm[id]=setTimeout(()=>flush(id),800)};
 function flush(id){clearTimeout(tm[id]);const v=draft(id);if(v===null||!ready)return;change(id,d=>{if(v===BY[id].text)delete d.text;else d.text=v}).then(()=>{if(draft(id)===v)store.set('draft:'+id,null);patch(id)},()=>warn('Your text is kept on this phone but not saved yet.','Try again',()=>{warn('');flush(id)}))}
+/* ---------- notes for Claude: lines/<id>.note, and .done [[note, reply]] once dealt with ---------- */
+const nd=id=>store.get('note:'+id),note=id=>nd(id)??doc(id).note??'',nm={};
+const noted=(id,v)=>{store.set('note:'+id,v);clearTimeout(nm[id]);nm[id]=setTimeout(()=>saveNote(id),800)};
+function saveNote(id){clearTimeout(nm[id]);const v=nd(id);if(v===null||!ready)return;change(id,d=>{if(v.trim())d.note=v.trim();else delete d.note}).then(()=>{if(nd(id)===v)store.set('note:'+id,null);patch(id)},()=>warn('Your note is kept on this phone but not saved yet.','Try again',()=>{warn('');saveNote(id)}))}
+const QUICK=[['One recording with the next line','Make this one recording together with the next line.'],['One recording with the line before','Make this one recording together with the line before.'],['Split this line','Split this line into separate recordings, after: ']];
+function noteBox(id,open){const has=note(id)||open,b=el('div',{class:'nb'});
+ for(const[n,a]of doc(id).done||[])b.append(el('p',{class:'soft'},'Your note: '+n,el('br'),'Done: '+a));
+ if(!has){b.append(el('button',{class:'plain',textContent:'Add a note',disabled:!ready,onclick(){const n=noteBox(id,1);b.replaceWith(n);n.querySelector('textarea').focus()}}));return b}
+ const a=el('textarea',{id:'n:'+id,rows:2,value:note(id),disabled:!ready,oninput(){size(this);noted(id,this.value)},onblur(){saveNote(id)}});b.append(el('label',{textContent:'Note for Claude',for:'n:'+id}),a);
+ if(id!=='page')b.append(...QUICK.map(([t,w])=>el('button',{class:'plain',textContent:t,onclick(){a.value=(a.value.trim()?a.value.trim()+'\n':'')+w;size(a);noted(id,a.value);a.focus();a.setSelectionRange(a.value.length,a.value.length)}})));
+ setTimeout(()=>size(a));return b}
+/* leaves the box alone while you are typing in it */
+function patchNote(id){const c=$('c:'+id),b=c?.querySelector('.nb');if(!b)return;const a=b.querySelector('textarea');if(b.contains(document.activeElement)&&a){a.disabled=!ready;return}if(a&&!a.disabled&&a.value===note(id)&&note(id)&&b.dataset.d===String((doc(id).done||[]).length))return;const n=noteBox(id);n.dataset.d=(doc(id).done||[]).length;b.replaceWith(n)}
 /* ---------- one line on the page ---------- */
 const when=a=>new Date(a).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),secs=n=>n?Math.round(n)+' s':'';
 function row(id,t,name,small,del_){const k=id+'~'+t,u=use(id)===t,m=t==='ai'?null:doc(id).takes[t],said=m?m.said:BY[id].text,W=[];
@@ -98,13 +112,13 @@ function rows(id){const T=takes(id),u=use(id),v=BY[id].v,box=[],k=id+'~'+u,rec=R
  if(edited(id))box.push(el('p',{class:'soft'},'Text changed. ',el('button',{class:'plain',textContent:'Put the old text back',onclick:()=>{const a=$('t:'+id);a.value=BY[id].text;size(a);typed(id,BY[id].text);flush(id)}})));
  return box}
 const size=a=>{a.style.height='auto';a.style.height=a.scrollHeight+2+'px'};
-function card(l){const a=el('textarea',{id:'t:'+l.id,rows:1,value:text(l.id),disabled:!ready,oninput(){size(this);typed(l.id,this.value)},onblur(){flush(l.id)}});a.setAttribute('aria-label',l.kind);return el('article',{id:'c:'+l.id},el('h3',{textContent:l.kind+(q()?', '+G[l.g]:'')}),a,el('div',{class:'rows'},...rows(l.id)))}
+function card(l){const a=el('textarea',{id:'t:'+l.id,rows:1,value:text(l.id),disabled:!ready,oninput(){size(this);typed(l.id,this.value)},onblur(){flush(l.id)}});a.setAttribute('aria-label',l.kind);return el('article',{id:'c:'+l.id},el('h3',{textContent:l.kind+(q()?', '+G[l.g]:'')}),a,el('div',{class:'rows'},...rows(l.id)),noteBox(l.id))}
 /* redraws the buttons and recordings of one line; the text only when you are not typing in it */
-function patch(id){const c=$('c:'+id);if(!c)return;const f=c.contains(document.activeElement)&&document.activeElement.closest('.rows')?[...c.querySelectorAll('.rows button,.rows input')].indexOf(document.activeElement):-1;c.querySelector('.rows').replaceChildren(...rows(id));if(f>=0)c.querySelectorAll('.rows button,.rows input')[f]?.focus({preventScroll:true});const a=$('t:'+id);a.disabled=!ready;if(a!==document.activeElement&&a.value!==text(id)){a.value=text(id);size(a)}sum()}
+function patch(id){const c=$('c:'+id);if(!c)return;patchNote(id);if(id==='page')return;const f=c.contains(document.activeElement)&&document.activeElement.closest('.rows')?[...c.querySelectorAll('.rows button,.rows input')].indexOf(document.activeElement):-1;c.querySelector('.rows').replaceChildren(...rows(id));if(f>=0)c.querySelectorAll('.rows button,.rows input')[f]?.focus({preventScroll:true});const a=$('t:'+id);a.disabled=!ready;if(a!==document.activeElement&&a.value!==text(id)){a.value=text(id);size(a)}sum()}
 const patchAll=()=>document.querySelectorAll('article').forEach(c=>patch(c.id.slice(2)));
 const q=()=>$('q').value.trim().toLowerCase();
 const bad=id=>{const u=use(id);if(u==='ai')return takes(id).some(x=>x[1].note)||edited(id);const m=doc(id).takes[u];return!!m.note||m.said!==text(id)};
-const FL={no:id=>!takes(id).length,me:id=>takes(id).length>0,fix:bad,ed:edited};
+const FL={no:id=>!takes(id).length,me:id=>takes(id).length>0,fix:bad,ed:edited,note:id=>!!note(id)};
 function show(){const g=+$('grp').value,f=FL[$('flt').value],s=q(),M=L.filter(l=>(s?(text(l.id)+' '+l.kind).toLowerCase().includes(s):l.g===g)&&(!f||f(l.id))),N=60;let n=0;const box=$('list');box.replaceChildren(el('h2',{textContent:s?`${M.length} lines found`:G[g]}));
  const more=()=>{box.querySelector('.more')?.remove();const part=M.slice(n,n+=N).map(card);box.append(...part);part.forEach(c=>size(c.querySelector('textarea')));if(n<M.length)box.append(el('button',{class:'more',textContent:`Show ${Math.min(N,M.length-n)} more`,onclick:more}))};
  if(M.length)more();else box.append(el('p',{class:'soft'},'No lines here with this choice.'));if(!s&&g<G.length-1)box.append(el('p',{},el('button',{class:'play',textContent:'Next: '+G[g+1],onclick:()=>{$('grp').value=g+1;store.set('grp',g+1);show();scrollTo(0,0)}})))}
@@ -112,14 +126,14 @@ function sum(){const n=L.filter(l=>takes(l.id).length).length,b=L.filter(l=>bad(
  [...$('grp').options].forEach((o,g)=>{const I=L.filter(l=>l.g===g);o.textContent=`${G[g]} (${I.filter(l=>takes(l.id).length).length} of ${I.length})`});
  let s=0;for(const id in D)for(const t in D[id].takes||{})s+=(D[id].takes[t].dur||5)*8000*1.34;$('foot').textContent=`Saved recordings take about ${Math.max(1,Math.round(s/1e6))} MB of 100 MB.`}
 async function start(){
- const J=await(await fetch('lines.json')).json();G=J.groups;L=J.lines;L.forEach(l=>BY[l.id]=l);
+ const J=await(await fetch('lines.json')).json();G=J.groups;L=J.lines;L.forEach(l=>BY[l.id]=l);BY.page={id:'page',text:''};$('c:page').append(noteBox('page'));
  $('grp').append(...G.map((g,i)=>el('option',{value:i,textContent:g})));$('grp').value=Math.min(+store.get('grp')||0,G.length-1);
  $('grp').onchange=()=>{store.set('grp',$('grp').value);$('q').value='';show();scrollTo(0,0)};$('flt').onchange=show;let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(show,250)};show();
  const slow=setTimeout(()=>warn('Your recordings cannot be reached yet. Check the connection; this page keeps trying.'),10000);
  db=await window.claude?.use?.('db')??null;if(!db){clearTimeout(slow);return warn('Your recordings cannot be reached. Open this page while signed in to Claude.')}
  db.collection('lines').limit(1000).onSnapshot(s=>{const seen={};s.docs.forEach(d=>{if(BY[d.id])seen[d.id]=d.data()});const old=D;D=seen;const first=!ready&&!s.metadata.fromCache;
-  if(first){ready=true;clearTimeout(slow);warn('');pend('getAll').then(P=>{(P||[]).forEach(p=>BY[p.line]&&mem.set(p.key,p));if(mem.size)retry()});L.forEach(l=>{if(draft(l.id)!==null)flush(l.id)})}
+  if(first){ready=true;clearTimeout(slow);warn('');pend('getAll').then(P=>{(P||[]).forEach(p=>BY[p.line]&&mem.set(p.key,p));if(mem.size)retry()});L.forEach(l=>{if(draft(l.id)!==null)flush(l.id)});for(const id in BY)if(nd(id)!==null)saveNote(id)}
   if(first)patchAll();else for(const id of new Set([...Object.keys(old),...Object.keys(seen)]))if(old[id]!==seen[id])patch(id);sum()},()=>{ready=false;patchAll();warn('The connection to your recordings was lost. Reload the page.')})}
 start().catch(()=>warn('The list of lines did not load. Reload the page.'));
-addEventListener('pagehide',()=>{for(const id in tm)if(draft(id)!==null)flush(id)});
+addEventListener('pagehide',()=>{for(const id in tm)if(draft(id)!==null)flush(id);for(const id in nm)if(nd(id)!==null)saveNote(id)});
 }</script></body></html>
