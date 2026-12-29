@@ -17,3 +17,5 @@ src/debug.html
 test/*.html
 # full-size photos and alternatives that are not in the game
 sources/photos/
+# computer voice packed for the voice page (made by voice-page/pack.py)
+voice-page/pub/

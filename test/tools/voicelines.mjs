@@ -1,0 +1,17 @@
+/* every line that is or could be spoken, in playing order: node voicelines.mjs out.json (needs test/map.html and src/clips.json) */
+import{open}from'./cdp.mjs';import path from'path';import fs from'fs';const b=await open('file:///'+path.resolve('../map.html').replace(/\\/g,'/'),1200,800,9502);const T=q=>b.ev(`T(${JSON.stringify(q)})`);await b.wait(900);
+const C=JSON.parse(fs.readFileSync('../../src/clips.json')),R=new Set(JSON.parse(fs.readFileSync('../../src/removed.json')));
+const J=JSON.parse(await T(`(()=>{const o=[],P=(g,id,kind,text)=>text&&o.push({g,id,kind,text:spoken(text).trim()}),x_=(g,e)=>{if(!e.l)return;const id=e.l[e.n];if(e.k==='quiz'){if(!goneP('quiz',id,0)){P(g,id+'-q','Question from memory','?');P(g,id+'-a','Answer from memory','?')}}else if((e.k==='sc'||e.k==='geo')&&!goneP(e.k,id,e.b))P(g,id+'-'+e.b,e.k==='geo'?'Globe':id.startsWith('f_')?'Fun fact':'Explanation','?')};
+ P(0,'n.title','Title of the game',INTRO.title);P(0,'n.head','Contents',INTRO.head);for(const k of['l1','l2','l3','l4','l5'])P(0,'n.'+k,'Contents',INTRO[k]);
+ synth(-1).forEach(e=>{x_(0,e);const g=GEO[e.n];if(e.b===0&&g.hint)P(0,'h.'+g.k,'Globe hint',g.hint)});P(0,'m.sea','Globe message',GMSG.sea);
+ S.forEach((x,n)=>{const g=n+1,p='s'+n+'.';let first=1,asked=new Set();const intro=()=>{P(g,p+'t','Workshop title',x.t);P(g,p+'goal','Workshop instructions',x.goal);if(x.bins)P(g,'say0','Workshop instructions',SAY0);x.items.forEach(q=>P(g,'name.'+q[1].toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Material name',q[1]))};
+  let li=0;synth(n).forEach(e=>{if(e.k==='shop'&&first){first=0;intro()}
+   if(!x.bins&&(e.k==='shop'||e.i>li)){while(li<e.i){const a=x.steps[li];P(g,p+li+'.say','Workshop result',a.say);li++}}
+   if(!x.bins&&e.k==='shop'&&!asked.has(e.i)&&x.steps[e.i]){asked.add(e.i);P(g,p+e.i+'.ask','Workshop instructions',x.steps[e.i].ask)}
+   if(e.k==='geo'){const G=TRIP.find(t=>'g_'+t.k===e.l[e.n]);if(e.b===0&&G?.hint)setTimeout(()=>0);x_(g,e);if(e.b===0&&G?.hint)P(g,'h.'+G.k,'Globe hint',G.hint)}else x_(g,e)});
+  for(const k in x.no||{})P(g,p+'no.'+k,'Wrong choice',x.no[k]);P(g,p+'out','What you made','You made: '+x.out[0]);(x.steps||[]).forEach((a,i)=>{if(a.k)['low','high'].forEach(k=>P(g,p+i+'.'+k,k==='low'?'Too low':'Too high',a.k[k]))})});
+ return JSON.stringify({o,groups:['Opening and globe',...S.map((x,n)=>(n+1)+'. '+x.t)]})})()`));
+const seen=new Set(),out=[];for(const e of J.o){if(e.text==='?')e.text=C[e.id];if(!e.text||seen.has(e.id))continue;seen.add(e.id);out.push(e)}
+let rest=0;for(const k in C)if(!seen.has(k)&&!k.startsWith('i_')&&!R.has(k)&&!(k.endsWith('-q')&&R.has(k.slice(0,-2)+'-quiz'))&&!(k.endsWith('-a')&&R.has(k.slice(0,-2)+'-quiz'))){rest++;out.push({g:J.groups.length,id:k,kind:k.startsWith('x_')?'When something goes wrong':'Extra page',text:C[k]})}
+J.groups.push('Mistakes and extra pages');fs.writeFileSync(process.argv[2],JSON.stringify({groups:J.groups,lines:out}));
+console.log(out.length,'lines;',J.groups.map((g,i)=>g+': '+out.filter(e=>e.g===i).length).join(' | '));console.log('extra:',out.filter(e=>e.g===J.groups.length-1).map(e=>e.id).join(' '));const kinds={};out.forEach(e=>kinds[e.kind]=(kinds[e.kind]||0)+1);console.log(kinds,b.errs,out.reduce((a,e)=>a+e.text.length,0));out.filter(e=>e.g===1||e.g===2).slice(0,60).forEach(e=>console.log(e.id,'|',e.kind,'|',e.text.slice(0,110)));await b.close();process.exit()

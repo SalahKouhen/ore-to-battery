@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ore to battery voice lines</title>
+<meta name="claude:search" content="A recording desk for the voice lines of the game Ore to battery. Each spoken line shows its text, which can be edited, with play and record buttons and a list of recordings to choose between or delete. Lines are grouped by workshop. Dark blue page with yellow and red buttons, made for a phone. Also a voice-over recorder, dubbing script or narration takes manager.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1a55;--card:#17286f;--line:#3b50a8;--ink:#fff;--soft:#c5d0f5;--go:#ffd43b;--rec:#d4143c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+main,.bar>div{max-width:760px;margin:auto;padding:0 14px}
+h1{font-size:32px;line-height:1.05;margin:20px 0 4px}h2{font-size:22px;line-height:1.2;margin:22px 0 10px}p{margin:6px 0}.soft{color:var(--soft);font-size:14px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 0}
+.bar>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+select,input[type=search],textarea,button{font:inherit;color:inherit;border-radius:10px;min-height:44px}
+select,input[type=search]{width:100%;background:var(--card);border:2px solid var(--line);padding:6px 10px}
+#q{grid-column:1/-1}
+article{background:var(--card);border-radius:14px;padding:12px;margin:0 0 14px}
+article h3{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--soft)}
+textarea{display:block;width:100%;background:#fff;color:#10183f;color-scheme:light;border:0;padding:10px;resize:none;overflow:hidden;line-height:1.45}
+button{border:0;padding:8px 14px;font-weight:500;cursor:pointer;background:#2d429a}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.play{background:var(--go);color:#15151d}.rec{background:var(--rec)}.two button{min-height:54px;font-size:18px;font-weight:700}
+.on{outline:4px solid #fff}
+.take{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.take label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.take input{width:22px;height:22px;flex:none;accent-color:var(--go)}
+.take small{display:block;color:var(--soft);font-size:13px;line-height:1.3}.used{font-weight:700}
+.words{grid-column:1/-1;font-size:14px;color:var(--soft);padding-left:32px}.words button,.plain{min-height:44px;font-size:14px}
+.warn{background:#ffe3dc;color:#5a0d1c;border-radius:10px;padding:10px 12px;margin:10px 0}.warn button{background:var(--rec);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+</style></head><body>
+<main><h1>Voice lines</h1><p class="soft" id="sum">Loading your recordings…</p><div class="warn" id="warn" role="alert" hidden></div></main>
+<div class="bar"><div><select id="grp" aria-label="Part of the game"></select><select id="flt" aria-label="Which lines"><option value="">All lines</option><option value="no">Not recorded by me</option><option value="me">Recorded by me</option><option value="fix">Needs a look</option><option value="ed">Text changed</option></select><input id="q" type="search" placeholder="Search every line" aria-label="Search every line"></div></div>
+<main id="list"></main>
+<main><p class="soft" id="foot"></p></main>
+<script>{
+const $=i=>document.getElementById(i),SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+let G=[],L=[],BY={},D={},db=null,ready=false,micOK=true;
+const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k==='class'?e.className=p[k]:k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c.filter(x=>x!==null&&x!==undefined));return e};
+const warn=(t,btn,go)=>{const w=$('warn');w.hidden=!t;w.replaceChildren(t||'');if(btn)w.append(' ',el('button',{textContent:btn,onclick:go}));if(t)w.scrollIntoView({block:'nearest'})};
+/* ---------- what is saved: lines/<id> {text, use, takes:{id:{dur,at,mime,parts,said}}}, and the sound itself in audio/<id>~<take>~<part> {b} ---------- */
+const doc=id=>D[id]||{},takes=id=>Object.entries(doc(id).takes||{}).sort((a,b)=>a[1].at<b[1].at?-1:1),use=id=>{const u=doc(id).use;return u&&doc(id).takes?.[u]?u:'ai'};
+const draft=id=>store.get('draft:'+id),text=id=>draft(id)??doc(id).text??BY[id].text,edited=id=>text(id)!==BY[id].text;
+const chain={};
+/* one write at a time for each line, always on top of what is really stored */
+const change=(id,f)=>chain[id]=(chain[id]||Promise.resolve()).catch(()=>{}).then(async()=>{const r=db.doc('lines/'+id),s=await r.get(),d=structuredClone(s.exists?s.data():{});f(d);await r.set(d);D[id]=d;patch(id)});
+/* recordings wait on the phone until they are safely stored */
+const idb=new Promise(r=>{try{const q=indexedDB.open('voice',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'key'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const pend=async(m,a)=>{const d=await idb;if(!d)return null;return new Promise(r=>{const q=d.transaction('p',m==='getAll'?'readonly':'readwrite').objectStore('p')[m](...(a===undefined?[]:[a]));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})};
+const mem=new Map(),b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.slice(f.result.indexOf(',')+1));f.onerror=j;f.readAsDataURL(b)});
+async function keep(p){mem.set(p.key,p);cache.set(p.line+'~'+p.id,p.blob);patch(p.line);
+ try{const t=await b64(p.blob),n=Math.ceil(t.length/180000);for(let i=0;i<n;i++)await db.doc(`audio/${p.line}~${p.id}~${i}`).set({b:t.slice(i*180000,(i+1)*180000)});
+  await change(p.line,d=>{d.takes={...d.takes,[p.id]:{dur:p.dur,at:p.at,mime:p.blob.type.split(';')[0]||'audio/mp4',parts:n,said:p.said}};d.use=p.id});mem.delete(p.key);await pend('delete',p.key);patch(p.line);if(!mem.size)warn('');return true}
+ catch(e){patch(p.line);warn(e?.code==='quota_exceeded'?'The store is full, so the last recording is only on this phone. Tell Claude, or delete some recordings, then':'A recording is not saved yet. It is kept on this phone.','Try again',retry);return false}}
+async function retry(){warn('');for(const p of[...mem.values()])if(!await keep(p))return}
+/* ---------- playing ---------- */
+const cache=new Map(),packs={},A=new Audio();let now=null;A.onended=A.onerror=()=>{if(A.src.startsWith('data:'))return;mark(null)};
+const mark=k=>{const o=now;now=k;for(const x of[o,k])if(x)patch(x.split('~')[0])};
+async function sound(id,t){const k=id+'~'+t;if(cache.has(k))return cache.get(k);let b;
+ if(t==='ai'){const v=BY[id].v,buf=await(packs[v[0]]??=fetch(v[0]).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete packs[v[0]];throw e}));b=new Blob([buf.slice(v[1],v[1]+v[2])],{type:'audio/mpeg'})}
+ else{const m=doc(id).takes[t],P=[];for(let i=0;i<m.parts;i++){const s=await db.doc(`audio/${id}~${t}~${i}`).get();if(!s.exists)throw 0;P.push(Uint8Array.from(atob(s.data().b),c=>c.charCodeAt(0)))}b=new Blob(P,{type:m.mime})}
+ cache.set(k,b);return b}
+async function play(id,t){const k=id+'~'+t;if(R)return;if(now===k){A.pause();return mark(null)}A.pause();mark(k);
+ try{if(!cache.has(k)){A.src=SIL;A.play().catch(()=>{})/* a phone only lets sound start from the tap itself */}const b=await sound(id,t);if(now!==k)return;if(A.u)URL.revokeObjectURL(A.u);A.src=A.u=URL.createObjectURL(b);await A.play()}
+ catch(e){if(now===k){mark(null);if(e?.name!=='AbortError')warn('That recording could not be played. Check the connection and try again.')}}}
+/* ---------- recording ---------- */
+let R=null;
+async function record(id){if(R)return R.id===id?R.stop():0;A.pause();mark(null);if(!db)return;warn('');R={id,state:'wait',stop(){}};patch(id);let st;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
+ catch(e){R=null;micOK=e?.name==='NotFoundError'?micOK:false;patchAll();return warn('The microphone is not available here. It does not work inside the Claude app: open this page in your phone’s browser (Safari or Chrome), sign in to Claude there and allow the microphone. You can also add a sound file with "Add a file".')}
+ const mt=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m)),m=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:64000}),C=[],said=text(id);let t0=0,tick;
+ const end=()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop())};
+ m.ondataavailable=e=>e.data.size&&C.push(e.data);m.onstart=()=>{t0=performance.now();R.state='on';patch(id);tick=setInterval(()=>{const s=(performance.now()-t0)/1000;const b=document.querySelector('.rec.on');if(b)b.textContent=`Stop (${Math.floor(s)} s)`;if(s>180)R?.stop()},250)};
+ m.onstop=async()=>{end();const dur=+((performance.now()-t0)/1000).toFixed(1),blob=new Blob(C,{type:m.mimeType||mt||'audio/mp4'});R=null;patch(id);if(!blob.size)return warn('Nothing was recorded. Try again.');add(id,blob,dur,said)};
+ R.stop=()=>{if(m.state==='recording')m.stop()};R.cancel=()=>{m.onstop=()=>{end();R=null;patch(id)};R.stop()};m.start()}
+async function add(line,blob,dur,said){const id='t'+Date.now().toString(36),p={key:line+'~'+id,line,id,blob,dur,said,at:new Date().toISOString()};await pend('put',p);keep(p)}
+function file(id,f){if(!f)return;if(f.size>6e6)return warn('That file is too big. Choose a recording of one line.');const u=URL.createObjectURL(f),a=new Audio(u);const go=()=>{URL.revokeObjectURL(u);add(id,f,isFinite(a.duration)?+a.duration.toFixed(1):0,text(id))};a.onloadedmetadata=go;a.onerror=()=>warn('This phone cannot play that file, so it was not added.')}
+async function del(id,t){A.pause();if(now)mark(null);const n=doc(id).takes[t].parts;try{await change(id,d=>{delete d.takes[t];if(d.use===t)d.use=Object.entries(d.takes).sort((a,b)=>a[1].at<b[1].at?1:-1)[0]?.[0]||'ai'});cache.delete(id+'~'+t);for(let i=0;i<n;i++)await db.doc(`audio/${id}~${t}~${i}`).delete()}catch{warn('That was not deleted completely. Check the connection.')}}
+/* ---------- text ---------- */
+const tm={};
+const typed=(id,v)=>{store.set('draft:'+id,v);clearTimeout(tm[id]);tm[id]=setTimeout(()=>flush(id),800)};
+function flush(id){clearTimeout(tm[id]);const v=draft(id);if(v===null||!ready)return;change(id,d=>{if(v===BY[id].text)delete d.text;else d.text=v}).then(()=>{if(draft(id)===v)store.set('draft:'+id,null);patch(id)},()=>warn('Your text is kept on this phone but not saved yet.','Try again',()=>{warn('');flush(id)}))}
+/* ---------- one line on the page ---------- */
+const when=a=>new Date(a).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),secs=n=>n?Math.round(n)+' s':'';
+function row(id,t,name,small,del_){const k=id+'~'+t,u=use(id)===t,m=t==='ai'?null:doc(id).takes[t],said=m?m.said:BY[id].text,W=[];
+ if(m?.note)W.push(el('div',{},m.note));if(said!==undefined&&said!==text(id)){W.push(el('div',{},(m?'You said: ':'It says: ')+said));if(m)W.push(el('button',{textContent:'Use these words',onclick:()=>{const a=$('t:'+id);a.value=said;size(a);typed(id,said);flush(id)}}))}
+ let d=el('span');if(del_){d=el('button',{textContent:'Delete',onclick(){if(this.dataset.s){this.disabled=true;return del(id,t)}this.dataset.s=1;this.textContent='Really?';this.classList.add('rec');setTimeout(()=>{if(this.isConnected&&!this.disabled){delete this.dataset.s;this.textContent='Delete';this.classList.remove('rec')}},3500)}})}
+ return el('div',{class:'take'},el('label',{},el('input',{type:'radio',name:'u:'+id,checked:u,disabled:!ready,onchange:()=>change(id,d=>{d.use=t}).catch(()=>{warn('That choice was not saved. Check the connection.');patch(id)})}),el('span',{class:u?'used':''},name+(u?' (used)':''),el('small',{textContent:small}))),el('button',{textContent:now===k?'Stop':'Play','aria-label':(now===k?'Stop ':'Play ')+name,onclick:()=>play(id,t)}),d,W.length?el('div',{class:'words'},...W):null)}
+function rows(id){const T=takes(id),u=use(id),v=BY[id].v,box=[],k=id+'~'+u,rec=R?.id===id,can=u!=='ai'||v;
+ box.push(el('div',{class:'two'},el('button',{class:'play'+(now===k?' on':''),disabled:!can||!!R,textContent:now===k?'Stop':'Play',onclick:()=>play(id,use(id))}),el('button',{class:'rec'+(rec&&R.state==='on'?' on':''),disabled:!ready||!micOK||!!R&&!rec,textContent:rec?(R.state==='on'?'Stop (0 s)':'Starting…'):'Record',onclick:()=>record(id)})));
+ if(rec&&R.state==='on')box.push(el('p',{class:'soft'},'Recording. Read the line now. ',el('button',{class:'plain',textContent:'Throw this one away',onclick:()=>R.cancel()})));
+ if(!micOK){const f=el('input',{type:'file',accept:'audio/*',hidden:true,onchange(){file(id,this.files[0])}});box.push(el('p',{},f,el('button',{class:'plain',textContent:'Add a file',onclick:()=>f.click()})))}
+ T.forEach(([t,m],i)=>box.push(row(id,t,'My take '+(i+1),[m.from||when(m.at),secs(m.dur)].filter(Boolean).join(', '),1)));
+ for(const p of mem.values())if(p.line===id)box.push(el('p',{class:'soft'},'Saving a recording…'));
+ if(v)box.push(row(id,'ai','Computer voice',secs(v[3])));
+ if(edited(id))box.push(el('p',{class:'soft'},'Text changed. ',el('button',{class:'plain',textContent:'Put the old text back',onclick:()=>{const a=$('t:'+id);a.value=BY[id].text;size(a);typed(id,BY[id].text);flush(id)}})));
+ return box}
+const size=a=>{a.style.height='auto';a.style.height=a.scrollHeight+2+'px'};
+function card(l){const a=el('textarea',{id:'t:'+l.id,rows:1,value:text(l.id),disabled:!ready,oninput(){size(this);typed(l.id,this.value)},onblur(){flush(l.id)}});a.setAttribute('aria-label',l.kind);return el('article',{id:'c:'+l.id},el('h3',{textContent:l.kind+(q()?', '+G[l.g]:'')}),a,el('div',{class:'rows'},...rows(l.id)))}
+/* redraws the buttons and recordings of one line; the text only when you are not typing in it */
+function patch(id){const c=$('c:'+id);if(!c)return;const f=c.contains(document.activeElement)&&document.activeElement.closest('.rows')?[...c.querySelectorAll('.rows button,.rows input')].indexOf(document.activeElement):-1;c.querySelector('.rows').replaceChildren(...rows(id));if(f>=0)c.querySelectorAll('.rows button,.rows input')[f]?.focus({preventScroll:true});const a=$('t:'+id);a.disabled=!ready;if(a!==document.activeElement&&a.value!==text(id)){a.value=text(id);size(a)}sum()}
+const patchAll=()=>document.querySelectorAll('article').forEach(c=>patch(c.id.slice(2)));
+const q=()=>$('q').value.trim().toLowerCase();
+const bad=id=>{const u=use(id);if(u==='ai')return takes(id).some(x=>x[1].note)||edited(id);const m=doc(id).takes[u];return!!m.note||m.said!==text(id)};
+const FL={no:id=>!takes(id).length,me:id=>takes(id).length>0,fix:bad,ed:edited};
+function show(){const g=+$('grp').value,f=FL[$('flt').value],s=q(),M=L.filter(l=>(s?(text(l.id)+' '+l.kind).toLowerCase().includes(s):l.g===g)&&(!f||f(l.id))),N=60;let n=0;const box=$('list');box.replaceChildren(el('h2',{textContent:s?`${M.length} lines found`:G[g]}));
+ const more=()=>{box.querySelector('.more')?.remove();const part=M.slice(n,n+=N).map(card);box.append(...part);part.forEach(c=>size(c.querySelector('textarea')));if(n<M.length)box.append(el('button',{class:'more',textContent:`Show ${Math.min(N,M.length-n)} more`,onclick:more}))};
+ if(M.length)more();else box.append(el('p',{class:'soft'},'No lines here with this choice.'));if(!s&&g<G.length-1)box.append(el('p',{},el('button',{class:'play',textContent:'Next: '+G[g+1],onclick:()=>{$('grp').value=g+1;store.set('grp',g+1);show();scrollTo(0,0)}})))}
+function sum(){const n=L.filter(l=>takes(l.id).length).length,b=L.filter(l=>bad(l.id)).length;if(ready)$('sum').textContent=`${n} of ${L.length} lines recorded by you${b?`, ${b} need a look`:''}`;
+ [...$('grp').options].forEach((o,g)=>{const I=L.filter(l=>l.g===g);o.textContent=`${G[g]} (${I.filter(l=>takes(l.id).length).length} of ${I.length})`});
+ let s=0;for(const id in D)for(const t in D[id].takes||{})s+=(D[id].takes[t].dur||5)*8000*1.34;$('foot').textContent=`Saved recordings take about ${Math.max(1,Math.round(s/1e6))} MB of 100 MB.`}
+async function start(){
+ const J=await(await fetch('lines.json')).json();G=J.groups;L=J.lines;L.forEach(l=>BY[l.id]=l);
+ $('grp').append(...G.map((g,i)=>el('option',{value:i,textContent:g})));$('grp').value=Math.min(+store.get('grp')||0,G.length-1);
+ $('grp').onchange=()=>{store.set('grp',$('grp').value);$('q').value='';show();scrollTo(0,0)};$('flt').onchange=show;let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(show,250)};show();
+ const slow=setTimeout(()=>warn('Your recordings cannot be reached yet. Check the connection; this page keeps trying.'),10000);
+ db=await window.claude?.use?.('db')??null;if(!db){clearTimeout(slow);return warn('Your recordings cannot be reached. Open this page while signed in to Claude.')}
+ db.collection('lines').limit(1000).onSnapshot(s=>{const seen={};s.docs.forEach(d=>{if(BY[d.id])seen[d.id]=d.data()});const old=D;D=seen;const first=!ready&&!s.metadata.fromCache;
+  if(first){ready=true;clearTimeout(slow);warn('');pend('getAll').then(P=>{(P||[]).forEach(p=>BY[p.line]&&mem.set(p.key,p));if(mem.size)retry()});L.forEach(l=>{if(draft(l.id)!==null)flush(l.id)})}
+  if(first)patchAll();else for(const id of new Set([...Object.keys(old),...Object.keys(seen)]))if(old[id]!==seen[id])patch(id);sum()},()=>{ready=false;patchAll();warn('The connection to your recordings was lost. Reload the page.')})}
+start().catch(()=>warn('The list of lines did not load. Reload the page.'));
+addEventListener('pagehide',()=>{for(const id in tm)if(draft(id)!==null)flush(id)});
+}</script></body></html>
