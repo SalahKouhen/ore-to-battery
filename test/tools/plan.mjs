@@ -1,5 +1,5 @@
 /* the battery outline pages: an old save without them, clicking every part with a real mouse, the baking atoms. node plan.mjs outdir (needs test/map.html, see map.mjs) */
-import{open}from'./cdp.mjs';const U='file:///C:/Users/kouhen/Projects/Ore_To_Battery_Game/test/map.html',b=await open(U,1920,940,9493),T=e=>b.ev('T('+JSON.stringify(e)+')'),O=process.argv[2];
+import{open}from'./cdp.mjs';const U='file:///C:/Users/kouhen/Projects/Ore_To_Battery_Game/test/map.html',b=await open(U,1920,940,9498),T=e=>b.ev('T('+JSON.stringify(e)+')'),O=process.argv[2];
 const ready=async()=>{for(let q=0;q<80&&!await b.ev('!!window.T&&document.readyState==="complete"').catch(()=>0);q++)await b.wait(80);await b.wait(300)};
 /* the pages come by themselves in a game played straight through; older saves are tested in saves.mjs */
 await ready();await T(`{hist=[...START()];for(let n=-1;n<7;n++)hist.push(...synth(n));max=6;hideIntro();show(hist.findIndex(e=>e.l?.[0]==='b_6'));0}`);
