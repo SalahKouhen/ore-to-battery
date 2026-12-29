@@ -43,6 +43,7 @@ def page(r):
     if RAW[k]:PG[k+'|'+r['quote'][:60]]=p
     return p
 RAW={}
+AT={'oilweight':'the proportion of chemical elements varies over fairly'}  # tables: open the page at the words just above them
 MK=json.load(open('marks.json')) if os.path.exists('marks.json') else {}
 import papers
 for i,r in R.items():
@@ -54,6 +55,7 @@ for i,r in R.items():
         m=re.search('“(.+?)”',r['quote']) if r['quote'].startswith("From the photo's page") else None;w=m[1].rstrip('.').split() if m else []
         f=(enc(' '.join(w)) if len(w)<9 else enc(' '.join(w[:5]))+','+enc(' '.join(w[-3:]))) if m else frag(r['quote']);O[i]=dict(n=name(r['key']),q=r['quote'],u=u+('#:~:text='+f if f else ''))
     if r.get('table'):O[i]['t']=1
+    if i in AT:O[i]['u']=u+'#:~:text='+enc(AT[i])
 json.dump(PG,open('pages.json','w',encoding='utf8'))
 json.dump(O,open('links.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 print(len(O),'links;',sum('p' in o for o in O.values()),'to PDF pages; no fragment:',[i for i,o in O.items() if '#' not in o['u']]);print({o['n'] for o in O.values() if o['n'].startswith(('http','pmc'))})

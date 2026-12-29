@@ -3269,5 +3269,191 @@
   "alts": [
    "Commercial electrodes in LIBs are fabricated by slurry casting on metal foil current collectors [26]."
   ]
+ },
+ "synth75": {
+  "key": "https://arxiv.org/pdf/2503.21521",
+  "url": "https://arxiv.org/pdf/2503.21521",
+  "quote": "Historically, natural graphite has been cheaper but recent rapid declines in prices for synthetic graphite have caused their market share to reach 75% in 20252.",
+  "n": 1,
+  "alts": [
+   "Historically, natural graphite has been cheaper but recent rapid declines in prices for synthetic graphite have caused their market share to reach 75% in 20252."
+  ]
+ },
+ "synthcoke": {
+  "key": "https://arxiv.org/pdf/2503.21521",
+  "url": "https://arxiv.org/pdf/2503.21521",
+  "quote": "Synthetic graphite is produced from specific forms of petroleum coke, predominantly needle coke.",
+  "n": 1,
+  "alts": [
+   "Synthetic graphite is produced from specific forms of petroleum coke, predominantly needle coke."
+  ]
+ },
+ "shaping": {
+  "key": "https://arxiv.org/pdf/2503.21521",
+  "url": "https://arxiv.org/pdf/2503.21521",
+  "quote": "The coke is spheronized into 10-20 micron sized particles (“shaping”), and then primary particles are agglomerated into secondary particles by carbonizing with a carbonaceous pitch (“granulation”).",
+  "n": 1,
+  "alts": [
+   "The coke is spheronized into 10-20 micron sized particles (“shaping”), and then primary particles are agglomerated into secondary particles by carbonizing with a carbonaceous pitch (“granulation”)."
+  ]
+ },
+ "cookslow": {
+  "key": "https://arxiv.org/pdf/2503.21521",
+  "url": "https://arxiv.org/pdf/2503.21521",
+  "quote": "Following this, the coke particles are graphitized in an Acheson furnace by heating to temperatures of around 3000 °C via strong electrical currents and then cooling slowly over 18-20 days.",
+  "n": 1,
+  "alts": [
+   "Following this, the coke particles are graphitized in an Acheson furnace by heating to temperatures of around 3000 °C via strong electrical currents and then cooling slowly over 18-20 days."
+  ]
+ },
+ "innermong": {
+  "key": "https://arxiv.org/pdf/2503.21521",
+  "url": "https://arxiv.org/pdf/2503.21521",
+  "quote": "Electricity prices, a crucial factor in the electricity-intensive Acheson process, are also lower in inner Mongolia–where most graphitization in China occurs– than in the southeast U.S.",
+  "n": 1,
+  "alts": [
+   "Electricity prices, a crucial factor in the electricity-intensive Acheson process, are also lower in inner Mongolia–where most graphitization in China occurs– than in the southeast U.S."
+  ]
+ },
+ "bothcoated": {
+  "key": "https://arxiv.org/pdf/2503.21521",
+  "url": "https://arxiv.org/pdf/2503.21521",
+  "quote": "Both natural and synthetic graphite are coated in an inert nitrogen environment with a pitch as a final step.",
+  "n": 1,
+  "alts": [
+   "Both natural and synthetic graphite are coated in an inert nitrogen environment with a pitch as a final step."
+  ]
+ },
+ "graph98": {
+  "key": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf",
+  "url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf",
+  "quote": "With China hosting around 98% of the world’s graphitisation capacity, it is no exaggeration to say that without Chinese anode material, there is no Western battery industry – a reality reflected in Western offtake structures, qualification cycles and the barriers facing new market entrants.",
+  "n": 2,
+  "alts": [
+   "With China hosting around 98% of the world’s graphitisation capacity, it is no exaggeration to say that without Chinese anode material, there is no Western battery industry – a reality reflected in Western offtake structures, qualification cycles and the barriers facing new market entrants.",
+   "In the synthetic market, while China relies on premium needle coke imports to produce synthetic graphite for high-quality electrodes, it currently hosts around 98 per cent of the world’s graphitisation capacity."
+  ]
+ },
+ "graphheat": {
+  "key": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf",
+  "url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf",
+  "quote": "Meanwhile, to produce synthetic graphite AAM, either needle coke (produced in a delayed coker6 from aromatic slurry oil) or petroleum coke undergoes graphitisation, the process of heating the carbon materials to ~2,500–3,000°C in an electric furnace to electrochemically transform the material into an ordered graphitic structure.",
+  "n": 1,
+  "alts": [
+   "Meanwhile, to produce synthetic graphite AAM, either needle coke (produced in a delayed coker6 from aromatic slurry oil) or petroleum coke undergoes graphitisation, the process of heating the carbon materials to ~2,500–3,000°C in an electric furnace to electrochemically transform the material into an ordered graphitic structure."
+  ]
+ },
+ "oilrussia": {
+  "key": "https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/",
+  "url": "https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/",
+  "quote": "Although Russia and Malaysia maintained their positions as China’s largest and third-largest suppliers, respectively, both countries sent less oil to China in 2025 than in 2024 (See Figure 2).",
+  "n": 1,
+  "alts": [
+   "Although Russia and Malaysia maintained their positions as China’s largest and third-largest suppliers, respectively, both countries sent less oil to China in 2025 than in 2024 (See Figure 2)."
+  ]
+ },
+ "oilfive": {
+  "key": "https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/",
+  "url": "https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/",
+  "quote": "According to China’s General Administration of Customs (GAC), five countries—Russia, Saudi Arabia, Malaysia (likely sanctioned barrels), Iraq, and Brazil—accounted for 62 percent of China’s crude imports in 2025 (see Figure 1).",
+  "n": 1,
+  "alts": [
+   "According to China’s General Administration of Customs (GAC), five countries—Russia, Saudi Arabia, Malaysia (likely sanctioned barrels), Iraq, and Brazil—accounted for 62 percent of China’s crude imports in 2025 (see Figure 1)."
+  ]
+ },
+ "samotlor": {
+  "key": "w:Samotlor_Field",
+  "url": "https://en.wikipedia.org/wiki/Samotlor_Field",
+  "quote": "Samotlor Field is the largest oil field of Russia and the sixth largest in the world,[1] owned and operated by Rosneft.",
+  "n": 1,
+  "alts": [
+   "Samotlor Field is the largest oil field of Russia and the sixth largest in the world,[1] owned and operated by Rosneft."
+  ]
+ },
+ "samcity": {
+  "key": "w:Samotlor_Field",
+  "url": "https://en.wikipedia.org/wiki/Samotlor_Field",
+  "quote": "Discovery of this field had changed Nizhnevartovsk from a small nearby village into a busy oil city as Samotlor used to be the most important oil production base of the Soviet Union.",
+  "n": 1,
+  "alts": [
+   "Discovery of this field had changed Nizhnevartovsk from a small nearby village into a busy oil city as Samotlor used to be the most important oil production base of the Soviet Union."
+  ]
+ },
+ "oilmix": {
+  "key": "w:Petroleum",
+  "url": "https://en.wikipedia.org/wiki/Petroleum",
+  "quote": "Petroleum, also known as crude oil or simply oil, is a natural resource that appears as a yellowish-black liquid chemical mixture found in geological formations, consisting primarily of hydrocarbons.",
+  "n": 1,
+  "alts": [
+   "Petroleum, also known as crude oil or simply oil, is a natural resource that appears as a yellowish-black liquid chemical mixture found in geological formations, consisting primarily of hydrocarbons."
+  ]
+ },
+ "oilrings": {
+  "key": "w:Petroleum",
+  "url": "https://en.wikipedia.org/wiki/Petroleum",
+  "quote": "The hydrocarbons in crude oil are mostly alkanes, cycloalkanes and various aromatic hydrocarbons, while the other organic compounds contain nitrogen, oxygen, and sulfur, and traces of metals such as iron, nickel, copper and vanadium.",
+  "n": 1,
+  "alts": [
+   "The hydrocarbons in crude oil are mostly alkanes, cycloalkanes and various aromatic hydrocarbons, while the other organic compounds contain nitrogen, oxygen, and sulfur, and traces of metals such as iron, nickel, copper and vanadium."
+  ]
+ },
+ "oilweight": {
+  "key": "w:Petroleum",
+  "url": "https://en.wikipedia.org/wiki/Petroleum",
+  "quote": "Composition by weight: carbon 83 to 85%, hydrogen 10 to 14%",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "oilalive": {
+  "key": "w:Petroleum",
+  "url": "https://en.wikipedia.org/wiki/Petroleum",
+  "quote": "Petroleum is a fossil fuel formed over millions of years from anaerobic decay of organic materials from buried prehistoric organisms, particularly plankton and algae.",
+  "n": 1,
+  "alts": [
+   "Petroleum is a fossil fuel formed over millions of years from anaerobic decay of organic materials from buried prehistoric organisms, particularly plankton and algae."
+  ]
+ },
+ "cokercrack": {
+  "key": "w:Coker_unit",
+  "url": "https://en.wikipedia.org/wiki/Coker_unit",
+  "quote": "The process thermally cracks the long chain hydrocarbon molecules in the residual oil feed into shorter chain molecules leaving behind the excess carbon in the form of petroleum coke.",
+  "n": 1,
+  "alts": [
+   "The process thermally cracks the long chain hydrocarbon molecules in the residual oil feed into shorter chain molecules leaving behind the excess carbon in the form of petroleum coke."
+  ]
+ },
+ "carbsub": {
+  "key": "w:Carbon",
+  "url": "https://en.wikipedia.org/wiki/Carbon",
+  "quote": "At atmospheric pressure it has no melting point, as its triple point is at 10.8 ± 0.2 megapascals (106.6 ± 2.0 atm; 1,566 ± 29 psi) and 4,600 ± 300 K (4,330 ± 300 °C; 7,820 ± 540 °F),[5][6] so it sublimes at about 3,900 K (3,630 °C; 6,560 °F).",
+  "n": 1,
+  "alts": [
+   "At atmospheric pressure it has no melting point, as its triple point is at 10.8 ± 0.2 megapascals (106.6 ± 2.0 atm; 1,566 ± 29 psi) and 4,600 ± 300 K (4,330 ± 300 °C; 7,820 ± 540 °F),[5][6] so it sublimes at about 3,900 K (3,630 °C; 6,560 °F)."
+  ]
+ },
+ "phoil": {
+  "key": "https://commons.wikimedia.org/wiki/File:Nizhnevartovsk,_lake_Kymyl_area.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Nizhnevartovsk,_lake_Kymyl_area.jpg",
+  "quote": "From the photo's page: Nizhnevartovsk, pumpjacks near lake Kymyl (in Russian: “станки-качалки вблизи озера Кымыл”).",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "phoil_o": {
+  "key": "https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg",
+  "quote": "From the photo's page: “Crude oil = petroleum in a flask and a small beaker.”",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "phcoke_o": {
+  "key": "https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg",
+  "quote": "From the photo's page: “Petroleum coke, close-up picture.”",
+  "n": 1,
+  "alts": [],
+  "table": 1
  }
 }

@@ -352,3 +352,24 @@ shuttle | w:Lithium-ion_battery | reversible intercalation
 shuttle2 | w:Lithium-ion_battery | Lithium ions move through the electrolyte
 collector | w:Lithium-ion_battery | two pieces of metal called current collectors
 zhucast | paper:zhu | fabricated by slurry casting on metal foil
+synth75 | https://arxiv.org/pdf/2503.21521 | market share to reach 75%
+synthcoke | https://arxiv.org/pdf/2503.21521 | produced from specific forms of petroleum coke
+shaping | https://arxiv.org/pdf/2503.21521 | spheronized into 10-20 micron sized particles
+cookslow | https://arxiv.org/pdf/2503.21521 | temperatures of around 3000 °C
+innermong | https://arxiv.org/pdf/2503.21521 | most graphitization in China occurs
+bothcoated | https://arxiv.org/pdf/2503.21521 | coated in an inert nitrogen environment with a pitch
+graph98 | https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf | world’s graphitisation capacity
+graphheat | https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf | 2,500–3,000
+oilrussia | https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/ | China’s largest and third-largest suppliers
+oilfive | https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/ | accounted for 62 percent
+samotlor | w:Samotlor_Field | largest oil field of Russia
+samcity | w:Samotlor_Field | changed Nizhnevartovsk
+oilmix | w:Petroleum | consisting primarily of hydrocarbons
+oilrings | w:Petroleum | mostly alkanes, cycloalkanes
+oilweight | w:Petroleum | =Composition by weight: carbon 83 to 85%, hydrogen 10 to 14%
+oilalive | w:Petroleum | particularly plankton and algae
+cokercrack | w:Coker_unit | leaving behind the excess carbon
+carbsub | w:Carbon | so it sublimes at about
+phoil | https://commons.wikimedia.org/wiki/File:Nizhnevartovsk,_lake_Kymyl_area.jpg | =From the photo's page: Nizhnevartovsk, pumpjacks near lake Kymyl (in Russian: “станки-качалки вблизи озера Кымыл”).
+phoil_o | https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg | =From the photo's page: “Crude oil = petroleum in a flask and a small beaker.”
+phcoke_o | https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg | =From the photo's page: “Petroleum coke, close-up picture.”

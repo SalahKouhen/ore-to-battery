@@ -4,6 +4,8 @@ const LABEL=/(^|[.?!] )(Hint|To aid memory|Fun fact): */g;
 const rich=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]).replace(/__(.+?)__/g,'<u>$1</u>').replace(LABEL,(m,a,l)=>`${a}<b class="lab ${l[0]}">${l}:</b> `);
 const spoken=t=>String(t).replace(/__/g,'').replace(/ \((?:[A-Z][a-z]?[₀-₉]*)+\)/g,''/* formulas in brackets are not read out */).replace(LABEL,'$1');
 const SCENES=D; /* D is reused as a name in the debug panel */
+/* pages ticked "Remove this slide" in the debug panel (edits.json, "rm:scene-page"; "rm:scene-quiz" is its question from memory) */
+const GONE=new Set();
 const TEXT={};{
 const T=(id,get,set)=>TEXT[id]={get,set,was:get()};
 for(const id in SC){const c=SC[id],b=c.b,card=id.startsWith('i_');T(id+'-q',()=>c.q,v=>c.q=v);if(c.qz)T(id+'-z',()=>c.qz,v=>c.qz=v);if(c.an&&!c.bare)T(id+'-a',()=>c.an,v=>c.an=v);
@@ -18,6 +20,7 @@ if(typeof S!=='undefined'){S.forEach((x,n)=>{const p='s'+n+'.',F=(id,o,k)=>o[k]!
  for(const k in U)T('u.'+k,()=>U[k],v=>U[k]=v)}
 }
 /* writes E ({id:{text}}) over the originals and rebuilds the narration that is made of parts */
-function applyEdits(E){for(const id in TEXT){const v=E[id]?.text;TEXT[id].set(typeof v==='string'?v.trim():TEXT[id].was)}
+function applyEdits(E){GONE.clear();for(const id in E)if(id.startsWith('rm:')&&E[id].rm)GONE.add(id.slice(3));
+ for(const id in TEXT){const v=E[id]?.text;TEXT[id].set(typeof v==='string'?v.trim():TEXT[id].was)}
  for(const k in LAB)delete LAB[k];for(const id in E)if(id.startsWith('L:')&&typeof E[id].text==='string')LAB[id.slice(2)]=E[id].text.trim();
  for(const id in SC){const c=SC[id];c.b.forEach((x,i)=>{x[0]=(i||(c.bare&&!id.startsWith('i_'))?''/* an empty text means: show nothing */:c.q&&c.q+(c.bare?'. ':' '))+c.part[i]})}}

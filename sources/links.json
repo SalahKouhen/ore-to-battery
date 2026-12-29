@@ -1861,5 +1861,122 @@
   "u": "/quote/zhucast",
   "p": 4,
   "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "synth75": {
+  "n": "Securing the supply of graphite for batteries (arXiv, 2025), page 5",
+  "q": "Historically, natural graphite has been cheaper but recent rapid declines in prices for synthetic graphite have caused their market share to reach 75% in 20252.",
+  "u": "https://arxiv.org/pdf/2503.21521#page=5",
+  "p": 5
+ },
+ "synthcoke": {
+  "n": "Securing the supply of graphite for batteries (arXiv, 2025), page 5",
+  "q": "Synthetic graphite is produced from specific forms of petroleum coke, predominantly needle coke.",
+  "u": "https://arxiv.org/pdf/2503.21521#page=5",
+  "p": 5
+ },
+ "shaping": {
+  "n": "Securing the supply of graphite for batteries (arXiv, 2025), page 5",
+  "q": "The coke is spheronized into 10-20 micron sized particles (“shaping”), and then primary particles are agglomerated into secondary particles by carbonizing with a carbonaceous pitch (“granulation”).",
+  "u": "https://arxiv.org/pdf/2503.21521#page=5",
+  "p": 5
+ },
+ "cookslow": {
+  "n": "Securing the supply of graphite for batteries (arXiv, 2025), page 5",
+  "q": "Following this, the coke particles are graphitized in an Acheson furnace by heating to temperatures of around 3000 °C via strong electrical currents and then cooling slowly over 18-20 days.",
+  "u": "https://arxiv.org/pdf/2503.21521#page=5",
+  "p": 5
+ },
+ "innermong": {
+  "n": "Securing the supply of graphite for batteries (arXiv, 2025), page 7",
+  "q": "Electricity prices, a crucial factor in the electricity-intensive Acheson process, are also lower in inner Mongolia–where most graphitization in China occurs– than in the southeast U.S.",
+  "u": "https://arxiv.org/pdf/2503.21521#page=7",
+  "p": 7
+ },
+ "bothcoated": {
+  "n": "Securing the supply of graphite for batteries (arXiv, 2025), page 5",
+  "q": "Both natural and synthetic graphite are coated in an inert nitrogen environment with a pitch as a final step.",
+  "u": "https://arxiv.org/pdf/2503.21521#page=5",
+  "p": 5
+ },
+ "graph98": {
+  "n": "Oxford Institute for Energy Studies 2025: Western battery graphite markets, page 1",
+  "q": "With China hosting around 98% of the world’s graphitisation capacity, it is no exaggeration to say that without Chinese anode material, there is no Western battery industry – a reality reflected in Western offtake structures, qualification cycles and the barriers facing new market entrants.",
+  "u": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf#page=1",
+  "p": 1
+ },
+ "graphheat": {
+  "n": "Oxford Institute for Energy Studies 2025: Western battery graphite markets, page 4",
+  "q": "Meanwhile, to produce synthetic graphite AAM, either needle coke (produced in a delayed coker6 from aromatic slurry oil) or petroleum coke undergoes graphitisation, the process of heating the carbon materials to ~2,500–3,000°C in an electric furnace to electrochemically transform the material into an ordered graphitic structure.",
+  "u": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf#page=4",
+  "p": 4
+ },
+ "oilrussia": {
+  "n": "Columbia Center on Global Energy Policy 2026: where China gets its oil",
+  "q": "Although Russia and Malaysia maintained their positions as China’s largest and third-largest suppliers, respectively, both countries sent less oil to China in 2025 than in 2024 (See Figure 2).",
+  "u": "https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/#:~:text=Although%20Russia%20and%20Malaysia%20maintained%20their,in%202024%20%28See%20Figure"
+ },
+ "oilfive": {
+  "n": "Columbia Center on Global Energy Policy 2026: where China gets its oil",
+  "q": "According to China’s General Administration of Customs (GAC), five countries—Russia, Saudi Arabia, Malaysia (likely sanctioned barrels), Iraq, and Brazil—accounted for 62 percent of China’s crude imports in 2025 (see Figure 1).",
+  "u": "https://www.energypolicy.columbia.edu/where-china-gets-its-oil-crude-imports-in-2025-reveal-stockpiling-and-changing-fortunes-of-certain-suppliers-including-those-sanctioned/#:~:text=According%20to%20China%E2%80%99s%20General%20Administration%20of,in%202025%20%28see%20Figure"
+ },
+ "samotlor": {
+  "n": "Wikipedia: Samotlor Field",
+  "q": "Samotlor Field is the largest oil field of Russia and the sixth largest in the world,[1] owned and operated by Rosneft.",
+  "u": "https://en.wikipedia.org/wiki/Samotlor_Field#:~:text=Samotlor%20Field%20is%20the%20largest%20oil,and%20operated%20by%20Rosneft"
+ },
+ "samcity": {
+  "n": "Wikipedia: Samotlor Field",
+  "q": "Discovery of this field had changed Nizhnevartovsk from a small nearby village into a busy oil city as Samotlor used to be the most important oil production base of the Soviet Union.",
+  "u": "https://en.wikipedia.org/wiki/Samotlor_Field#:~:text=Discovery%20of%20this%20field%20had%20changed,of%20the%20Soviet%20Union"
+ },
+ "oilmix": {
+  "n": "Wikipedia: Petroleum",
+  "q": "Petroleum, also known as crude oil or simply oil, is a natural resource that appears as a yellowish-black liquid chemical mixture found in geological formations, consisting primarily of hydrocarbons.",
+  "u": "https://en.wikipedia.org/wiki/Petroleum#:~:text=Petroleum%2C%20also%20known%20as%20crude%20oil,consisting%20primarily%20of%20hydrocarbons"
+ },
+ "oilrings": {
+  "n": "Wikipedia: Petroleum",
+  "q": "The hydrocarbons in crude oil are mostly alkanes, cycloalkanes and various aromatic hydrocarbons, while the other organic compounds contain nitrogen, oxygen, and sulfur, and traces of metals such as iron, nickel, copper and vanadium.",
+  "u": "https://en.wikipedia.org/wiki/Petroleum#:~:text=The%20hydrocarbons%20in%20crude%20oil%20are,nickel%2C%20copper%20and%20vanadium"
+ },
+ "oilweight": {
+  "n": "Wikipedia: Petroleum",
+  "q": "Composition by weight: carbon 83 to 85%, hydrogen 10 to 14%",
+  "u": "https://en.wikipedia.org/wiki/Petroleum#:~:text=the%20proportion%20of%20chemical%20elements%20varies%20over%20fairly",
+  "t": 1
+ },
+ "oilalive": {
+  "n": "Wikipedia: Petroleum",
+  "q": "Petroleum is a fossil fuel formed over millions of years from anaerobic decay of organic materials from buried prehistoric organisms, particularly plankton and algae.",
+  "u": "https://en.wikipedia.org/wiki/Petroleum#:~:text=Petroleum%20is%20a%20fossil%20fuel%20formed,particularly%20plankton%20and%20algae"
+ },
+ "cokercrack": {
+  "n": "Wikipedia: Coker unit",
+  "q": "The process thermally cracks the long chain hydrocarbon molecules in the residual oil feed into shorter chain molecules leaving behind the excess carbon in the form of petroleum coke.",
+  "u": "https://en.wikipedia.org/wiki/Coker_unit#:~:text=The%20process%20thermally%20cracks%20the%20long,form%20of%20petroleum%20coke"
+ },
+ "carbsub": {
+  "n": "Wikipedia: Carbon",
+  "q": "At atmospheric pressure it has no melting point, as its triple point is at 10.8 ± 0.2 megapascals (106.6 ± 2.0 atm; 1,566 ± 29 psi) and 4,600 ± 300 K (4,330 ± 300 °C; 7,820 ± 540 °F),[5][6] so it sublimes at about 3,900 K (3,630 °C; 6,560 °F).",
+  "u": "https://en.wikipedia.org/wiki/Carbon#:~:text=At%20atmospheric%20pressure%20it%20has%20no,%C2%B0C%3B%206%2C560%20%C2%B0F%29"
+ },
+ "phoil": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: Nizhnevartovsk, pumpjacks near lake Kymyl (in Russian: “станки-качалки вблизи озера Кымыл”).",
+  "u": "https://commons.wikimedia.org/wiki/File:Nizhnevartovsk,_lake_Kymyl_area.jpg#:~:text=%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%2D%D0%BA%D0%B0%D1%87%D0%B0%D0%BB%D0%BA%D0%B8%20%D0%B2%D0%B1%D0%BB%D0%B8%D0%B7%D0%B8%20%D0%BE%D0%B7%D0%B5%D1%80%D0%B0%20%D0%9A%D1%8B%D0%BC%D1%8B%D0%BB",
+  "t": 1
+ },
+ "phoil_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Crude oil = petroleum in a flask and a small beaker.”",
+  "u": "https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg#:~:text=Crude%20oil%20%3D%20petroleum%20in,a%20small%20beaker",
+  "t": 1
+ },
+ "phcoke_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Petroleum coke, close-up picture.”",
+  "u": "https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg#:~:text=Petroleum%20coke%2C%20close%2Dup%20picture",
+  "t": 1
  }
 }

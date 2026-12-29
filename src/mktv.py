@@ -10,7 +10,7 @@ r('</style>','''
 .tv #mol{padding:2vh 3vw 3vh;gap:1.6vh}.tv #mol h2{font-size:4.4vh}.tv #mn{font-size:2.4vh}.tv #cv{max-height:none;min-height:0}.tv #mc{font-size:3.7vh;max-width:none;min-height:15.6vh}.tv #mol[data-k=quiz] #mc,.tv #mol[data-k=made] #mc{font-size:5vh;min-height:0}.tv #trips,.tv #batt,.tv .arr,.tv .srcs{display:none}.tv #mp figcaption,.tv #gx figcaption{font-size:2vh}.tv #md i{width:3vw;height:1vh}.tv #geo{padding:2vh 3vw}.tv #geo h2{font-size:4.4vh}.tv #gt{font-size:3.7vh;max-width:none;min-height:10vh}.tv #gcv,.tv #gp img{max-height:none}.tv #gc{font-size:1.8vh}.tv .fly{width:15vh;height:15vh;margin:-7.5vh 0 0 -7.5vh}
 </style>''')
 r('<script>{\n','<script>window.SRV=1;{\n')
-r("const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,s,max,missed,geo,hist}));hot?.ready?hot.ready(start):start(hot?.data);",r'''
+r("const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:3,s,max,missed,geo,hist}));hot?.ready?hot.ready(start):start(hot?.data);",r'''
 let fly=null;const dur=()=>fetch('/dur').then(q=>{const b=q.headers.get('X-Boot');if(!TV&&dur.b&&b!==dur.b)location.reload();dur.b=b;return q.json()}).then(d=>window.DUR=d).catch(()=>{});dur();setInterval(dur,8000);
 if(!TV){
  start();let prev='',busy=0;

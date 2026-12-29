@@ -1,7 +1,7 @@
 # text id (without the beat number) | beat: refs , beat: refs ...      (~ = no fact to check: a memory picture, an instruction or a how-to-think line)
 i_chal | 0 chalcname | 1 chalcis chalcgold
 i_spod | 0 spodis spodname | 1 spodis
-i_grap | 0 grwrite | 1 gr3
+i_crude | 0 oilmix oilrings | 1 oilweight
 i_baux | 0 baux | 1 baux bauxred
 i_hete | 0 hetname | 1 hetis hetcu
 spod | 0 spodis | 1 lithiumion spodis | 2 ionopp oreOS sitetra | 3 spodname spodis
@@ -42,13 +42,11 @@ cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol
 hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 hallkwh kettlecalc | 6 hallco2 hallcoal co2calc lettucew leafc
 skinal | 0 oxide5 | 1 oxide5 | 2 rustred alpass | 3 alpass seidef | 4 ~pic
 f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc
-i_mill | 0 spher rotor | 1 gr3 spher
+i_mill | 0 rotor shaping | 1 shaping
 i_pitch | 0 pitchis | 1 pitchcoat pitchclean
 doors | 0 edgeplane | 1 edgeplane | 2 edgeplane intercal
-round | 0 flatlie | 1 spher | 2 spherrand
-clean | 0 purhf | 1 purify | 2 purhf purify grcond | 3 ionopp
-coat | 0 pitchcoat | 1 seiirr pitchcoat | 2 pitchcoat pitchclean | 3 enamel | 4 ~pic
-f_coke | 0 synshare petcoke graph3000 syng | 1 petcoke | 2 syng graph3000 | 3 graph3000 | 4 ~pic
+coat | 0 pitchcoat | 1 seiirr pitchcoat | 2 pitchcoat pitchclean | 3 enamel
+f_dug | 0 synth75 usgsc phc_o | 1 edgeplane flatlie | 2 spher spherrand | 3 purify | 4 purhf purify grcond
 i_li2co3 | 0 lcoheat | 1 lcoheat
 i_co3o4 | 0 co3o4 co3o4mix | 1 cobaltox lcolayer
 i_air | 0 air21 | 1 o2electroneg
@@ -59,8 +57,8 @@ layers | 0 antmixed | 1 antcalc radcharge diffanneal | 2 antlayer | 3 libdis | 4
 i_pvdf | 0 zhubind pvdfside | 1 fneg pvdfstab
 i_cb | 0 cbis | 1 cbbatt
 i_sbr | 0 sbris rubchain | 1 sbrside
-cufoil | 0 zhualloy libovervolt | 1 zhualloy sdifoil | 2 zhucu | 3 zhucu | 4 zhusides
-rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw | 4 ~pic
+cufoil | 0 zhualloy libovervolt | 1 zhualloy sdifoil | 2 zhucu
+rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw
 wire | 0 cbbatt | 1 cbbatt cbis grcond | 2 cbnet | 3 metalbond cbnet | 4 ~pic
 alfoil | 0 xuproton sdifoil | 1 zhucu cudiss | 2 zhuskin zhupass | 3 zhucu xual | 4 ~pic
 pvdf | 0 pvdfstab | 1 fneg cfstrong | 2 pvdfstab | 3 ptfe cfstrong | 4 ~pic
@@ -90,12 +88,12 @@ glow | 0 lampis | 1 joule | 2 glowq | 3 joule heatke | 4 ~pic
 lost | 0 peledfirst | 1 peledsalt seico3 | 2 peledheal seicrack | 3 seico3 li2co3low | 4 ~pic
 drain | 0 cudiss | 1 cudiss | 2 overdis | 3 overdis dendr | 4 cudiss | 5 ~pic
 # workshop screens: s<stage-1>.<text>
-s0 | goal usgsli | no.cu chalcis | no.li spodis | no.c grwrite | no.al baux | no.co hetis | bin.li libflow | bin.co antlayer | bin.c xulic6 | bin.cu zhusides | bin.al zhusides
+s0 | goal usgsli | no.cu chalcis | no.li spodis | no.c oilweight | no.al baux | no.co hetis | bin.li libflow | bin.co antlayer | bin.c xulic6 | bin.cu zhusides | bin.al zhusides
 s1 | goal spodis | 0.say decrep | 1.want kilnT | 1.low decrep | 1.high glass | 1.say decrep | 2.say hswap acid250 | 3.say lisulf | 4.say li2co3low
 s2 | goal hetcu | 1.say sxew cobaltox | 2.say chelorg liquidcu | 3.say cosalt | 4.want cocalc cooair | 4.low cooair | 4.high coo950 | 4.say cocalc co3o4
 s3 | goal chalcgold | 0.say chalcis | 1.say smeltso2 slag | 2.ask cu99b | 2.say cu99 electropl | 3.want zhucu10 cufoil10 cufoil7 | 3.low zhudead | 3.say paper cufoil10
 s4 | goal elling | 0.say bauxred | 1.say bayerion bayerno bayer | 2.ask hallmelt | 2.say cryosol hallT | 3.say hallsink hallcath | 4.want zhuthin alfoilpat alfoilpat2 | 4.say alfoilkitchen alfoilpat
-s5 | goal spher | 0.say flatlie | 1.say spher | 2.say purify | 3.say pitchcoat | 4.say zhubind sbrside | 5.ask foilsides | 5.say zhucast
+s5 | goal synthcoke zhucast | 0.ask cokercrack | 0.say cokercrack petcoke | 1.say shaping hair | 2.want graphheat | 2.low syng graph3000 | 2.high carbsub | 2.say cookslow | 3.say pitchcoat bothcoated | 4.say zhubind sbrside | 5.ask foilsides | 5.say zhucast
 s6 | goal antlayer | 1.say antstart lcoheat | 2.say lcoheat | 3.want antcalc lcoheat | 3.low antmixed | 3.high antevap liloss | 3.say antlayer | 4.ask cbbatt | 4.say cbnet | 5.say zhubind pvdfside | 6.say zhucast foilsides
 s7 | 0.say zhusides | 1.say zhangpore zhangsep | 3.say libcase
 s8 | goal vacdry | no.water xuwater watersplit | 0.want bakeT | 0.low vacdry | 0.high zhangshut zhangshrink | 0.say bakevac | 1.say libdis xuions
@@ -103,7 +101,7 @@ s9 | goal libovervolt | 0.say seigas | 1.ask gasform | 1.say gasform
 s10 | goal libext | 0.say libext | 1.say peledfirst seiuse
 g_li | 0 lilist litab | 1 lilist litab greenb spodis
 g_co | 0 usgsco | 1 usgsco cotab coart
-g_c | 0 usgsc | 1 usgsc qidashan luobei luobei2
+g_oil | 0 synth75 synthcoke graph98 oilrussia | 1 oilrussia samotlor samcity phoil
 g_cu | 0 chile | 1 chile coppertab chuqui
 g_al | 0 guinea | 1 guinea bauxtab bauxred
 u.short | = zhangtouch xudend
@@ -115,7 +113,7 @@ g_tli | 0 litab usgsli | 1 bofref ganfeng xinyu
 g_tco | 0 cotab | 1 bofref usgscoref bofmine
 g_tcu | 0 coppertab | 1 bofref | 2 guixi guixipic flashacid
 g_tal | 0 bauxtab | 1 altab alpower | 2 alpic bolt30
-g_tc | 0 usgsc | 1 bofref
+g_tc | 0 graph98 oilrussia | 1 graph98 innermong
 g_tox | 0 ieachain | 1 ieachain huayou quzhou
 g_tcell | 0 ieachain | 1 ieachain ieacluster catlhq catlbig | 2 catlde catlpic
 g_tend | 0 ieause | 1 ieause
@@ -125,6 +123,8 @@ p.li_m | = phli_m
 p.co_o | = phco_o chryso
 p.co_m | = phco_m
 p.c_o | = phc_o
+p.oil_o | = phoil_o
+p.coke_o | = phcoke_o petcoke
 p.cu_o | = phcu_o
 p.cu_m | = phcu_m
 p.al_o | = phal_o
@@ -161,7 +161,8 @@ p.kettle | = hallkwh kettlecalc
 g_map | 0 ~idea
 u.at_gre | = greenb
 u.at_kol | = usgsco coart
-u.at_luo | = qidashan luobei luobei2
+u.at_sam | = phoil samotlor
+u.at_bao | = innermong
 u.at_chu | = chuqui
 u.at_bof | = guinea bauxtab
 u.at_xin | = xinyu ganfeng
@@ -185,3 +186,9 @@ b_now | 0 ~idea
 b_full | 0 ~idea
 i_cuf | 0 metalbond | 1 metalbond collector
 i_alf | 0 metalbond | 1 metalbond collector
+crude | 0 oilmix oilrings | 1 oilweight | 2 oilalive
+coking | 0 cokercrack | 1 cokercrack | 2 petcoke cokercrack
+tiny | 0 petcoke | 1 rotor shaping | 2 shaping hair
+coke | 0 petcoke | 1 graph3000 syng | 2 graph3000 syng | 3 ~pic
+i_heavy | 0 cokercrack | 1 cokercrack petcoke
+x_graph | 0 carbsub

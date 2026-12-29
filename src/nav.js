@@ -35,7 +35,14 @@ function fill(n){for(let q=-1;q<n;q++)if(!hist.some(h=>h.s===q)){const j=hist.fi
 const START=()=>[ent({...GLOBE,s:-3},'t',0,0,0),ent({...GLOBE,s:-2},'c',0,0,0)];
 const okE=e=>e&&typeof e==='object'&&Array.isArray(e.p)&&e.s>=-1&&e.s<S.length&&['shop','sc','quiz','made','geo'].includes(e.k)&&(e.k==='shop'||Array.isArray(e.l)&&e.l.every(x=>SC[x])&&(e.k==='made'||e.n<e.l.length&&e.b<SC[e.l[e.n]].b.length))&&(e.s<0||e.i<=(S[e.s].steps?.length||0))&&(e.t!=='f'||e.l.every(x=>factsFor(e.s).includes(x)))/* a fun fact that has moved to another workshop */;
 /* games saved while there were 12 workshops (no v): coating the foils was the 8th, and is now the end of the 6th and 7th. A workshop that was finished gets its new pages */
-function upgrade(o){if(!o||o.v||o.s===undefined)return o;const c=k=>k>7?k-1:k,max_=c(o.max|0),H=Array.isArray(o.hist)?o.hist:[];let h;
+function upgrade(o){return oilSave(coatSave(o))}
+/* v 2: carbon came from a graphite mine, and stages 1 and 6 were about the ore. Finished ones get the oil pages, an unfinished one starts again */
+function oilSave(o){if(!o||o.v>2||o.s===undefined)return o;const max_=o.max|0,H=Array.isArray(o.hist)?o.hist:[];let h=H;
+ if(typeof H[0]!=='string'){h=H.filter(e=>e);
+  if(h.some(e=>e.s===-1)){const old=h.filter(e=>e.s===-1),n=old.length;h=h.filter(e=>e.s!==-1);h.unshift(...synth(-1).slice(0,n))}
+  for(const n of[0,5])if(h.some(e=>e.s===n)){const j=h.findIndex(e=>e.s===n),mine=h.filter(e=>e.s===n),p=(mine.findLast(e=>e.p?.length>4)?.p||[]).map(q=>q[0]);h=h.filter(e=>e.s!==n);if(max_>n)h.splice(j,0,...synth(n,n===0&&p.length===5?p:0))}}
+ return{...o,v:3,hist:h}}
+function coatSave(o){if(!o||o.v||o.s===undefined)return o;const c=k=>k>7?k-1:k,max_=c(o.max|0),H=Array.isArray(o.hist)?o.hist:[];let h;
  if(typeof H[0]==='string')h=H.filter(x=>+x.split('|')[0]!==7).map(x=>{const q=x.split('|');q[0]=c(+q[0]);return q.join('|')});
  else{h=H.filter(e=>e&&e.s!==7&&e.t!=='b').map(e=>({...e,s:c(e.s)}));for(const n of[5,6])if(h.some(e=>e.s===n)){const j=h.findIndex(e=>e.s===n),mine=h.filter(e=>e.s===n&&(e.k==='shop'||e.t==='p')).map(e=>e.o?{...e,o:[...e.o,...BASE[n].slice(e.o.length)]}:e);h=h.filter(e=>e.s!==n);h.splice(j,0,...(max_>n?synth(n):mine))}}
  return{...o,v:2,s:c(o.s|0),max:max_,hist:h}}
@@ -62,12 +69,13 @@ function way(d){
  if(intro&&!intro.real)return d<0?(intro.p?()=>{intro.p=0;paintIntro()}:null):intro.p?closeIntro:()=>{intro.p=1;paintIntro()};
  if(V&&(V.side||V.k==='card')){const off=()=>{V.then=null;closeV()};if(isMap()&&V.g.pt&&d===-1)return mapBack;if(Math.abs(d)===2)return()=>{off();way(d)?.()};if(V.k==='card')return d<0?off:null;
   const to=(n,b)=>()=>{V.n=n;V.b=b;V.rev=0;if(V.k==='geo')V.g=geoView();paintV()},len=n=>V.k==='quiz'||V.k==='made'?1:SC[V.list[n]].b.length;
+  if(V.k==='sc'||V.k==='quiz'){const p=nextP(d);return p?to(p.n,p.b):off}
   if(d<0)return V.k==='made'?off:V.b>0?to(V.n,V.b-1):V.n>0?to(V.n-1,len(V.n-1)-1):off;
   return V.k==='made'?off:V.b<len(V.n)-1?to(V.n,V.b+1):V.n<V.list.length-1?to(V.n+1,0):off}
- if(!hist.length||at<0)return null;const ok=settledAt(),c=hist[at].s,go=j=>j>=0&&j<hist.length?()=>show(j):null,first=q=>hist.findIndex(h=>h.s===q);
- if(d===-1)return go(ok?at-1:at);
+ if(!hist.length||at<0)return null;const ok=settledAt(),c=hist[at].s,skip=(j,d)=>{while(hist[j]?.l&&goneP(hist[j].k,hist[j].l[hist[j].n],hist[j].b))j+=d;return j},go=j=>j>=0&&j<hist.length?()=>show(j):null,first=q=>hist.findIndex(h=>h.s===q);
+ if(d===-1)return go(skip(ok?at-1:at,-1));
  if(d===-2)return go(at>first(c)||!ok?first(c):at?first(hist[at-1].s):-1);
- if(d===1){if(ok&&hist[at+1]?.s===c)return go(at+1);if(canNext())return press;if(ok&&at<hist.length-1)return go(at+1);return c===-2?()=>openGeo(0):null}
+ if(d===1){const q=skip(at+1,1);if(ok&&hist[q]?.s===c)return go(q);if(canNext())return press;if(ok&&q<hist.length)return go(q);return c===-2?()=>openGeo(0):null}
  const q=c+1;if(first(q)>=0)return go(first(q));if(q===-1)return()=>{hideIntro();openGeo(0)};
  if(q<S.length&&q<=max&&(q||max||geo>=GEO.length))return()=>{hideIntro();load(q)};
  return at<hist.length-1?go(hist.length-1):null}

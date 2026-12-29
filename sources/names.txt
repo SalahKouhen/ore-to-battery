@@ -45,3 +45,5 @@ PMC8658623 | Fosu and others 2021, Materials: heating spodumene concentrate
 PMC11436061 | Hwang and others 2024, Polymers: how separators shrink in heat
 bg.copernicus.org/articles/15/693 | Ma and others 2018, carbon in plants, Biogeosciences
 Insight-164 | Oxford Institute for Energy Studies 2025: Western battery graphite markets
+arxiv.org/pdf/2503.21521 | Securing the supply of graphite for batteries (arXiv, 2025)
+where-china-gets-its-oil | Columbia Center on Global Energy Policy 2026: where China gets its oil

@@ -1,6 +1,6 @@
 /* ---------- the globe button: every line and place so far. Points with a photo open it, with a label and nothing else ----------
  The state is an ordinary globe page (list g_map); V.g.pt is the place whose photo is open. */
-const MPIC={gre:'li',kol:'co',luo:'c',chu:'cu',bof:'al',gui:'tcu',gon:'tal',nin:'tcell'},isMap=()=>V?.k==='geo'&&cid()==='g_map';
+const MPIC={gre:'li',kol:'co',sam:'oil',chu:'cu',bof:'al',gui:'tcu',gon:'tal',nin:'tcell'},isMap=()=>V?.k==='geo'&&cid()==='g_map';
 /* the lines and places the player has seen (all: everything, for the debug page) */
 function mapNow(){const all=V.g.all,T=TRIP.filter(t=>all||t.n<max),dots=new Set(GEO.filter((g,i)=>all||max||i<geo).map(g=>Object.keys(MPIC).find(p=>MPIC[p]===g.k))),arcs=new Set();
  T.forEach(t=>{t.arcs.forEach(a=>{arcs.add(a);a.split('-').forEach(p=>dots.add(p))});(t.dots||[]).forEach(p=>dots.add(p))});

@@ -34,14 +34,17 @@ const clipOf=()=>V.k==='quiz'?cid()+(V.rev?'-a':'-q'):V.k==='made'?null:cid()+'-
 const textOf=()=>spoken(rawText());
 const rawText=()=>V.k==='quiz'?(V.rev?SC[cid()].an:SC[cid()].qz||SC[cid()].q):V.k==='made'?'':SC[cid()].b[V.b][0];
 const hint=()=>V?.k==='card';
-const lastBeat=()=>V.b>=SC[cid()].b.length-1;
-function open_(v){v=Object.assign({n:0,b:0,rep:0,paused:false},v);V=v;paintV()}
+const goneP=(k,id,b)=>k==='quiz'?GONE.has(id+'-quiz'):k==='sc'&&GONE.has(id+'-'+b);
+/* the next page of the list that has not been removed, or null; d=-1: the one before */
+const nextP=(d=1)=>{let{n,b}=V;const len=n=>V.k==='quiz'?1:SC[V.list[n]].b.length;for(;;){b+=d;if(b<0||b>=len(n)){n+=d;if(n<0||n>=V.list.length)return null;b=d>0?0:len(n)-1}if(!goneP(V.k,V.list[n],b))return{n,b}}};
+const lastBeat=()=>{for(let b=V.b+1;b<SC[cid()].b.length;b++)if(!goneP(V.k,cid(),b))return false;return true};
+function open_(v){v=Object.assign({n:0,b:0,rep:0,paused:false},v);V=v;if(!v.side&&v.list&&(v.k==='sc'||v.k==='quiz')&&goneP(v.k,v.list[v.n],v.b)){const p=nextP();if(!p)return closeV();Object.assign(V,p)}paintV()}
 function shut(){clearTimeout(vt);hush();V=null;$('mol').hidden=true;$('geo').hidden=true;stageCv.stop()}
 /* what follows when a list of pages is finished, by its tag t */
 const CONT={p:()=>{if(done())endStage();else if(step()?.u)discharge();else if(step()?.c&&ion[0]>=1)say(U.skin)},trip:()=>load(s===S.length-1?0:s+1)};
 function closeV(){const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card')record();arrows()}
 const play=list=>{if(!list.length){CONT.p();record();arrows();return}lastList=list;open_({k:'sc',list,t:'p'})};
-const nextUp=n=>n===S.length-1?'Start again from the ores':'Next: '+S[n+1].t;
+const nextUp=n=>n===S.length-1?'Start again from the beginning':'Next: '+S[n+1].t;
 function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=true;stageCv.stop();arrows();return}
  record();arrows();
  if(V.k==='geo'){$('mol').hidden=true;stageCv.stop();paintGeo();return}$('geo').hidden=true;
@@ -50,18 +53,18 @@ function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=t
  $('mn').textContent=V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
  const pc=bt&&SPIC[cid()+'-'+V.b];bp=!!bt&&isBat();$('bp').hidden=!bp;if(bp)paintBat();else $('bp').innerHTML='';cv.hidden=!!pc||bp||V.k==='made'||(V.k==='quiz'&&!V.rev);$('mp').hidden=!pc;if(pc){const im=$('mp').querySelector('img');im.src=PHOTO[pc.k];im.alt=pc.alt;im.style.objectFit=pc.fit?'contain':'';$('mpc').innerHTML=rich(pc.cap)+(!pc.url?'':` Photo: <a href="${pc.url}" target="_blank" rel="noopener">${pc.by}</a>, ${pc.from||'Wikimedia Commons'}`)}
  $('mc').className=bt?.[2]||'';$('mc').innerHTML=V.k==='made'||hint()?'':rich(V.k==='quiz'?(V.rev?S1.an:S1.qz||S1.q):bt[0].startsWith(S1.q+' ')?bt[0].slice(S1.q.length+1):bt[0].startsWith(S1.q+'. ')?bt[0].slice(S1.q.length+2):bt[0]);sources($('ms'),hint()?[]:pageIds());
- $('md').innerHTML=V.k==='sc'||V.k==='card'?S1.b.map((_,i)=>`<i class="${i<=V.b?'on':''}"></i>`).join(''):'';
+ $('md').innerHTML=V.k==='sc'||V.k==='card'?S1.b.map((_,i)=>i!==V.b&&goneP(V.k,cid(),i)?'':`<i class="${i<=V.b?'on':''}"></i>`).join(''):'';
  if(!cv.hidden)V.k==='quiz'?stageCv.loop(cid()):stageCv.set(cid(),hint()?'hint':V.b);
  const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`;
- $('mb').innerHTML=TV?'':V.k==='ruin'?B('vagain','Try again'):V.k==='made'?B('vgo',TRIP.find(t=>t.n===s)?.btn||nextUp(s)):V.k==='quiz'?(V.rev?B('vyes','I knew it')+B('vno','Ask me again later','alt'):B('vrev','Show me the answer')):hint()?B('vuse',st().bins?'Choose where it goes':'Use it')+B('vput','Put it back','alt'):B('vback','Back','alt')+B('vsay','Again','alt')+(bp&&lastBeat()?(V.side&&!TAPS[+cid().slice(2)]?B('vnext','Back to the workshop'):''):B('vnext',lastBeat()?(V.n<V.list.length-1?'Next why':'Got it'):'Next')+(V.fact?B('vskip','Skip','alt'):''));
+ $('mb').innerHTML=TV?'':V.k==='ruin'?B('vagain','Try again'):V.k==='made'?B('vgo',TRIP.find(t=>t.n===s)?.btn||nextUp(s)):V.k==='quiz'?(V.rev?B('vyes','I knew it')+B('vno','Ask me again later','alt'):B('vrev','Show me the answer')):hint()?B('vuse',st().bins?'Choose where it goes':'Use it')+B('vput','Put it back','alt'):B('vback','Back','alt')+B('vsay','Again','alt')+(bp&&lastBeat()?(V.side&&!TAPS[+cid().slice(2)]?B('vnext','Back to the workshop'):''):B('vnext',lastBeat()?(nextP()?'Next why':'Got it'):'Next')+(V.fact?B('vskip','Skip','alt'):''));
  const on=(id,f)=>$(id)&&($(id).onclick=f);
  on('vgo',()=>{if(V.side){V.then=null;closeV()}const n=s,t=TRIP.filter(q=>q.n===n);shut();t.length?openTrip(t,'trip',nextUp(n)):CONT.trip()});on('vrev',()=>{V.rev=1;paintV()});
  on('vyes',()=>mark(1));on('vno',()=>mark(0));on('vback',()=>move(-1));on('vsay',()=>{V.rep++;paintV()});
  on('vagain',closeV);on('vnext',step_);on('vskip',()=>closeV());
  on('vput',()=>{V.then=null;closeV();say('Back on the shelf.')});on('vuse',()=>{const id=V.item;V.then=null;closeV();if(st().bins){sel=id;document.querySelectorAll('.item').forEach(q=>q.classList.toggle('sel',q.dataset.i===id));say('Now tap where it goes.')}else drop(id)});
  speak()}
-function step_(){if(!V)return;if(!lastBeat())V.b++;else if(V.n<V.list.length-1){V.n++;V.b=0}else return closeV();paintV()}
-function mark(ok){const id=cid();missed=missed.filter(x=>x!==id);if(!ok)missed.push(id);save();if(V.n<V.list.length-1){V.n++;V.rev=0;paintV()}else closeV()}
+function step_(){if(!V)return;const p=nextP();if(!p)return closeV();Object.assign(V,p);paintV()}
+function mark(ok){const id=cid();missed=missed.filter(x=>x!==id);if(!ok)missed.push(id);save();const p=nextP();if(p){Object.assign(V,p,{rev:0});paintV()}else closeV()}
 /* ---------- voice ---------- */
 const au=new Audio();let sound=true;const hush=()=>{au.onended=null;au.pause();try{speechSynthesis.cancel()}catch{}};
 function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;
