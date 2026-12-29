@@ -46,7 +46,7 @@ const D={
  ['This black ore is cobalt, gripped by oxygen, with a little hydrogen.',w=>w.add('r0','CoO',500,220).add('r1','CoO',500,370).grid('h','H',290,295,6,1,84,0)],
  ['Each cobalt has lost three electrons. That gives it a three plus charge, so the negatively charged oxygens hold it very tightly.',w=>w.txt('a','cobalt: 3 plus',500,130).each('r*',o=>o.ty='CoO3')],
  ['Copper has slipped into some of the places. That is why we have to separate them later.',w=>w.add('u0','Cu',416,220,'2+').add('u1','Cu',584,370,'2+')]]]],
-'0:c':[['grap','What element is graphite composed of?','Carbon. It forms strong flat sheets, stacked with only a weak pull between them.','Any material built from layers with weak gaps can act as a shelf for small atoms. This is called intercalation.','A pencil writes because the sheets slide off onto the paper. Graphite comes from the Greek for "to write", just as autograph does.',[
+'0:c':[['grap','What makes graphite special?','Carbon. It forms strong flat sheets, stacked with only a weak pull between them.','Any material built from layers with weak gaps can act as a shelf for small atoms. This is called intercalation.','A pencil writes because the sheets slide off onto the paper. Graphite comes from the Greek for "to write", just as autograph does.',[
  ['Every carbon grips three neighbours with strong bonds. That makes a flat sheet.',w=>{w.hex=1}],
  ['The sheets stack up, but between one sheet and the next there is only a weak pull.',w=>(w.hex=0,w).add('s1','sheet',500,280).add('s0','sheet',500,160).add('s2','sheet',500,400)],
  ['So the sheets slide easily, and small things can slip in between.',w=>w.by('s0',70,0).by('s2',-70,0).add('l0','Li',330,220,'+',[60,220]).add('l1','Li',600,340,'+',[940,340])]]]],

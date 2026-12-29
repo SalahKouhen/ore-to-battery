@@ -102,9 +102,11 @@ SC.slide.b[3][1]=w=>w.gone('*').not('a').grid('q','Cu',150,330,8,3,100,80).grid(
 {const foil=(id,x,ty)=>ruin(id,x,w=>[3,3,2,1,1,2,4,4,3,1,0,1,2,3].forEach((n,i)=>seqN(n).forEach(j=>w.add('f'+i+'_'+j,ty,110+i*60,280+(j-(n-1)/2)*58))));
 foil('x_cufoil','The foil is uneven. Where it is too thin it tears, and where it is too thick it is dead weight.','Cu');foil('x_alfoil','The foil is uneven. Where it is too thin it tears, and where it is too thick it is dead weight.','Al')}
 /* two more pages after the aluminium question: how much energy, how much carbon dioxide */
-SC.hall.b.push(['How much electricity is that? Each gram of aluminium takes as much as a powerful kettle uses in about 18 seconds. A kilogram takes as much as that kettle uses in 5 hours.',
- w=>{w.gone('*').noarr('u').noz('n').noz('c').not('*').zone('k',110,120,2,70,'#ffc94a','').zone('m',110,320,780,70,'#ffc94a','').txt('a','1 gram: 18 seconds of kettle',300,95).txt('b','1 kilogram: 5 hours of kettle',500,295)}],
- ['How much carbon dioxide is that? The carbon block alone gives off about 1.2 grams for each gram of aluminium. About 14 grams of fresh lettuce, a few leaves, holds that much carbon. If the electricity comes from burning coal, that adds a lot more.',
- w=>{w.noz('k').noz('m').not('a').not('b');[0,1,2,3].forEach(j=>w.add('b'+j,'Al',230+(j%2)*84,230+(j>>1)*84));[0,1,2].forEach(j=>w.add('d'+j,'CO2',700,170+j*105));w.txt('a','4 aluminium',272,410).txt('b','3 carbon dioxide',700,470)}]);
+SC.hall.b.push(['How much electricity is that? For 1 kilogram of aluminium, you could leave a 1,000 watt kettle on for about 15 hours.',null],
+ ['How much carbon dioxide is that? For 1 kilogram of aluminium, the carbon block alone gives off about 1.2 kilograms. About 14 kilograms of fresh lettuce holds that much carbon. If the electricity comes from burning coal, that adds a lot more.',
+ w=>{w.gone('*').noarr('u').noz('n').noz('c');[0,1,2,3].forEach(j=>w.add('b'+j,'Al',230+(j%2)*84,230+(j>>1)*84));[0,1,2].forEach(j=>w.add('d'+j,'CO2',700,170+j*105));w.txt('a','4 aluminium',272,410).txt('b','3 carbon dioxide',700,470)}]);
+SPIC['hall-5']={fit:1,k:'kettle',cap:'1 kilogram of aluminium: about 15 hours of kettle.',alt:'A cartoon person sits waiting beside a steaming kettle while the hands of the clock on the wall spin round'};
+/* the question round asks this instead of the title */
+SC.grap.qz='What element is graphite composed of?';
 /* the map behind the globe button (map.js) */
 SC.g_map={id:'g_map',q:'Your journey so far',bare:1,geo:1,b:[['Tap a point to see the place.',null]]};

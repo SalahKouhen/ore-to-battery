@@ -32,7 +32,7 @@ let V=null,vt=0,missed=[],lastList=[];const cv=$('cv'),stageCv=Stage(cv),TV=!!wi
 const cid=()=>V.list[V.n],quiet=()=>TV||V.paused;
 const clipOf=()=>V.k==='quiz'?cid()+(V.rev?'-a':'-q'):V.k==='made'?null:cid()+'-'+V.b;
 const textOf=()=>spoken(rawText());
-const rawText=()=>V.k==='quiz'?(V.rev?SC[cid()].an:SC[cid()].q):V.k==='made'?'':SC[cid()].b[V.b][0];
+const rawText=()=>V.k==='quiz'?(V.rev?SC[cid()].an:SC[cid()].qz||SC[cid()].q):V.k==='made'?'':SC[cid()].b[V.b][0];
 const hint=()=>V?.k==='card';
 const lastBeat=()=>V.b>=SC[cid()].b.length-1;
 function open_(v){v=Object.assign({n:0,b:0,rep:0,paused:false},v);V=v;paintV()}
@@ -48,8 +48,8 @@ function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=t
  $('mol').hidden=false;const S1=V.k==='made'?null:SC[cid()],bt=S1&&V.k!=='quiz'?S1.b[V.b]:null;
  $('mol').dataset.k=hint()?'hint':V.k;$('mq').textContent=V.k==='made'?'You made: '+S[V.s??s].out[0]:V.k==='quiz'?'From memory':S1.q;
  $('mn').textContent=V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
- const pc=bt&&SPIC[cid()+'-'+V.b];cv.hidden=!!pc||V.k==='made'||(V.k==='quiz'&&!V.rev);$('mp').hidden=!pc;if(pc){const im=$('mp').querySelector('img');im.src=PHOTO[pc.k];im.alt=pc.alt;im.style.objectFit=pc.fit?'contain':'';$('mpc').innerHTML=`${rich(pc.cap)} Photo: <a href="${pc.url}" target="_blank" rel="noopener">${pc.by}</a>, ${pc.from||'Wikimedia Commons'}`}
- $('mc').className=bt?.[2]||'';$('mc').innerHTML=V.k==='made'||hint()?'':rich(V.k==='quiz'?(V.rev?S1.an:S1.q):bt[0].startsWith(S1.q+' ')?bt[0].slice(S1.q.length+1):bt[0].startsWith(S1.q+'. ')?bt[0].slice(S1.q.length+2):bt[0]);sources($('ms'),hint()?[]:pageIds());
+ const pc=bt&&SPIC[cid()+'-'+V.b];cv.hidden=!!pc||V.k==='made'||(V.k==='quiz'&&!V.rev);$('mp').hidden=!pc;if(pc){const im=$('mp').querySelector('img');im.src=PHOTO[pc.k];im.alt=pc.alt;im.style.objectFit=pc.fit?'contain':'';$('mpc').innerHTML=rich(pc.cap)+(!pc.url?'':` Photo: <a href="${pc.url}" target="_blank" rel="noopener">${pc.by}</a>, ${pc.from||'Wikimedia Commons'}`)}
+ $('mc').className=bt?.[2]||'';$('mc').innerHTML=V.k==='made'||hint()?'':rich(V.k==='quiz'?(V.rev?S1.an:S1.qz||S1.q):bt[0].startsWith(S1.q+' ')?bt[0].slice(S1.q.length+1):bt[0].startsWith(S1.q+'. ')?bt[0].slice(S1.q.length+2):bt[0]);sources($('ms'),hint()?[]:pageIds());
  $('md').innerHTML=V.k==='sc'||V.k==='card'?S1.b.map((_,i)=>`<i class="${i<=V.b?'on':''}"></i>`).join(''):'';
  if(!cv.hidden)V.k==='quiz'?stageCv.loop(cid()):stageCv.set(cid(),hint()?'hint':V.b);
  const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`;

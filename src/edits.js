@@ -6,7 +6,7 @@ const spoken=t=>String(t).replace(/__/g,'').replace(/ \((?:[A-Z][a-z]?[₀-₉]*
 const SCENES=D; /* D is reused as a name in the debug panel */
 const TEXT={};{
 const T=(id,get,set)=>TEXT[id]={get,set,was:get()};
-for(const id in SC){const c=SC[id],b=c.b,card=id.startsWith('i_');T(id+'-q',()=>c.q,v=>c.q=v);if(c.an&&!c.bare)T(id+'-a',()=>c.an,v=>c.an=v);
+for(const id in SC){const c=SC[id],b=c.b,card=id.startsWith('i_');T(id+'-q',()=>c.q,v=>c.q=v);if(c.qz)T(id+'-z',()=>c.qz,v=>c.qz=v);if(c.an&&!c.bare)T(id+'-a',()=>c.an,v=>c.an=v);
  c.part=b.map((x,i)=>i?x[0]:c.bare?(card?x[0].slice(c.q.length+2):x[0]):x[0].slice(c.q.length+1));
  b.forEach((x,i)=>{T(id+'-'+i,()=>c.part[i],v=>c.part[i]=v)})}
 if(typeof S!=='undefined'){S.forEach((x,n)=>{const p='s'+n+'.',F=(id,o,k)=>o[k]!==undefined&&typeof o[k]==='string'&&T(p+id,()=>o[k],v=>o[k]=v);

@@ -1802,15 +1802,10 @@
   "q": "The theoretical minimum energy requirement for this process is 6.23 kWh/(kg of Al), but it commonly requires 15.37 kWh.",
   "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=The%20theoretical%20minimum%20energy%20requirement%20for,commonly%20requires%2015.37%20kWh"
  },
- "kettlekw": {
-  "n": "Wikipedia: Kettle",
-  "q": "The heating element is typically fully enclosed, with a power rating of 2–3 kW.",
-  "u": "https://en.wikipedia.org/wiki/Kettle#:~:text=The%20heating%20element%20is%20typically%20fully,a%20power%20rating%20of"
- },
  "kettlecalc": {
-  "n": "Wikipedia: Kettle",
-  "q": "Worked out: 15.37 kWh per kg is 0.0154 kWh per gram. A 3 kW kettle uses that in 18 seconds, and 15.37 kWh in 5.1 hours.",
-  "u": "https://en.wikipedia.org/wiki/Kettle#:~:text=Worked%20out%3A%2015.37%20kWh%20per%20kg,kWh%20in%205.1%20hours",
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "Worked out: 15.37 kWh for each kilogram. A 1,000 watt kettle uses 1 kWh an hour, so that is a little over 15 hours.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=Worked%20out%3A%2015.37%20kWh%20for%20each,little%20over%2015%20hours",
   "t": 1
  },
  "hallco2": {
@@ -1825,7 +1820,7 @@
  },
  "co2calc": {
   "n": "Wikipedia: Hall–Héroult process",
-  "q": "Worked out from 2 Al2O3 + 3 C → 4 Al + 3 CO2: 132 g of carbon dioxide for 108 g of aluminium, so 1.22 g per gram. That holds 0.33 g of carbon. Lettuce is 5.1% dry matter, and leaves are 46.9% carbon when dry, so 14 g of lettuce holds the same.",
+  "q": "Worked out from 2 Al2O3 + 3 C → 4 Al + 3 CO2: 132 kg of carbon dioxide for 108 kg of aluminium, so 1.22 kg per kilogram. That holds 0.33 kg of carbon. Lettuce is 5.1% dry matter, and leaves are 46.9% carbon when dry, so 14 kg of lettuce holds the same.",
   "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=Worked%20out%20from%202,lettuce%20holds%20the%20same",
   "t": 1
  },

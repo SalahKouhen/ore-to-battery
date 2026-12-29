@@ -39,7 +39,7 @@ i_cryo | 0 cryois cryoname | 1 cryosol nacl
 mixed | 0 baux | 1 elling hallmelt | 2 closer bayerno
 lye | 0 hydroxide caustic | 1 bayerion | 2 bayerion solvshell | 3 bayerno radal radfe bauxred mudbase | 4 solvshell soap
 cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol
-hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 hallkwh kettlekw kettlecalc | 6 hallco2 hallcoal co2calc lettucew leafc
+hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 hallkwh kettlecalc | 6 hallco2 hallcoal co2calc lettucew leafc
 skinal | 0 oxide5 | 1 oxide5 | 2 rustred alpass | 3 alpass seidef | 4 ~pic
 f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc
 i_mill | 0 spher rotor | 1 gr3 spher
@@ -160,9 +160,7 @@ h.tc | = ~idea
 h.tox | = ~idea
 h.tcell | = ~idea
 h.tend | = ieause
-u.rotor | = rotor
-u.wall | = rotor
-u.cut | = ~idea
+p.kettle | = hallkwh kettlecalc
 g_map | 0 ~idea
 u.at_gre | = greenb
 u.at_kol | = usgsco coart

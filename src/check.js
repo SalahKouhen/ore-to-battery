@@ -3,7 +3,7 @@ let bad=[],clips={},n=0;const S0=process.argv[2];
 for(const id in SC){const c=SC[id];const w=new World();c.b.forEach((b,i)=>{n++;w.beat=i;clips[id+'-'+i]=b[0];try{b[1]&&b[1](w)}catch(e){bad.push(id+' '+i+' '+e.message)}
  for(const k in w.o){const o=w.o[k];if(!EL[o.ty]&&!MOL[o.ty])bad.push(id+' type '+o.ty);if(![o.x,o.y].every(Number.isFinite))bad.push(id+' nan '+k);if(o.a&&!o.path&&(o.x<20||o.x>980||o.y<15||o.y>550))bad.push(id+' '+i+' off '+k+' '+Math.round(o.x)+','+Math.round(o.y))}
  for(const k in w.r)if(w.r[k].length!==4)bad.push(id+' arr')});
- if(!c.bare){clips[id+'-q']='From memory. '+c.q;clips[id+'-a']=c.an}}
+ if(!c.bare){clips[id+'-q']='From memory. '+(c.qz||c.q);clips[id+'-a']=c.an}}
 for(const k in ITEM)if(!CARD[ITEM[k]])bad.push('card '+k);
 for(const k in clips)clips[k]=spoken(clips[k]);const words=Object.values(clips).join(' ').split(/\\s+/).length;({bad,clips,n,words})`);
 for(const k in out.clips)if(!out.clips[k].trim())delete out.clips[k]; /* texts emptied in the debug page have no narration */
