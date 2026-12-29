@@ -1,0 +1,9 @@
+import{open}from'./cdp.mjs';const SP=process.argv[2];const b=await open('http://localhost:8773/',1400,860,9421);await b.wait(700);
+const ids=JSON.parse(await b.ev(`JSON.stringify(Object.keys(MAP).filter(k=>/^g_t/.test(k)))`).catch(()=>'[]'));
+const L=['g_tli-0','g_tli-1','g_tco-0','g_tco-1','g_tcu-0','g_tcu-1','g_tcu-2','g_tal-0','g_tal-1','g_tal-2','g_tc-0','g_tc-1','g_tox-0','g_tox-1','g_tcell-0','g_tcell-1','g_tcell-2','g_tend-0','g_tend-1','u.routes','s0.out','s1.out','s2.out','s3.out','s4.out','s5.out','s6.out','s7.out','s8.out','s9.out','s10.out','s11.out'];let bad=[];
+for(const id of L){await b.ev(`document.getElementById('dbg').go('${id}')`);await b.wait(330);if(!await b.ev(`!!document.querySelector('#dl [data-id="${id}"]')`))bad.push(id)}
+console.log('jumps not on screen:',bad,'errors',b.errs);await b.ev(`document.getElementById('dbg').go('g_tcell-1')`);await b.wait(500);await b.shot(SP+'/db1.png');
+await b.ev(`(()=>{const t=document.querySelector('#dl [data-id="g_tcell-1"] .tx');t.value='Test words here.';t.dispatchEvent(new Event('input',{bubbles:true}))})()`);await b.wait(300);console.log('live edit:',await b.ev(`document.getElementById('gt').textContent`));
+await b.ev(`document.getElementById('dbg').go('s4.4.want')`);await b.wait(400);console.log(await b.ev(`[...document.querySelectorAll('#dl [data-id="s4.4.want"] a')].map(a=>a.getAttribute('href')).join('\\n')`));
+console.log('no source:',await b.ev(`(()=>{document.getElementById('dall').click();const f=document.getElementById('df');f.value='x';f.dispatchEvent(new Event('change',{bubbles:true}));return document.querySelector('#dl p').textContent})()`),await b.ev(`document.getElementById('dst').textContent`));await b.close();
+const p=await open('http://localhost:8773/papers/zhu.pdf#page=7&zoom=130,0,300',1200,900,9422);await p.wait(3000);await p.shot(SP+'/pdf.png');await p.close();

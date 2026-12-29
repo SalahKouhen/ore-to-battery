@@ -1,0 +1,6 @@
+/* photographs every step of the answer animations: node answers.mjs out.png breathe swim gift  (debug server on 8774) */
+import{open}from'./cdp.mjs';const[,,O,...L]=process.argv;const b=await open('http://localhost:8774/',1700,1000,+(process.env.PORT||9495));
+await b.ev(`(()=>{const h=document.createElement('div');h.id='sheet';h.style.cssText='position:fixed;inset:0;z-index:99;background:#000;display:none;grid-template-columns:repeat(5,1fr);gap:4px;color:#fff;font:15px sans-serif';document.body.append(h)})()`);
+const grab=n=>b.ev(`(()=>{const c=document.getElementById('cv'),d=document.createElement('div'),m=document.createElement('canvas');m.width=560;m.height=314;const k=Math.min(c.width/1000,c.height/560),W=1000*k,H=560*k;m.getContext('2d').drawImage(c,(c.width-W)/2,(c.height-H)/2,W,H,0,0,560,314);m.style.width='100%';d.append(m,'${n}');document.getElementById('sheet').append(d)})()`);
+for(const q of L){const[id,n='4']=q.split(':');await b.ev(`document.getElementById('dbg').go('${/-/.test(id)?id:id+'-a'}')`);await b.wait(/-/.test(id)?900:2500);for(let i=0;i<+n;i++){await grab(id+' '+(i+1));await b.wait(/-/.test(id)?450:2900)}}
+await b.ev(`document.getElementById('sheet').style.display='grid'`);await b.wait(200);await b.shot(O);console.log(b.errs);await b.close();process.exit()

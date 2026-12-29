@@ -1,0 +1,153 @@
+# text id (without the beat number) | beat: refs , beat: refs ...      (~ = no fact to check: a memory picture, an instruction or a how-to-think line)
+i_chal | 0 chalcname | 1 chalcis chalcgold
+i_spod | 0 spodis spodname | 1 spodis
+i_grap | 0 grwrite | 1 gr3
+i_baux | 0 baux | 1 baux bauxred
+i_hete | 0 hetname | 1 hetis hetcu
+spod | 0 spodis | 1 lithiumion spodis | 2 ionopp oreOS sitetra | 3 spodname spodis
+hete | 0 hetis | 1 hetis | 2 hetcu | 3 closer radcharge co3hard | 4 hetname koboldgame koboldja
+grap | 0 gr3 grcond | 1 gr3 | 2 gr3 intercal | 3 intercalis intercal | 4 grgraph grwrite gr3
+chal | 0 chalcis chalctet | 1 chalctet sulfidebond | 2 ionopp oreOS | 3 chalcname
+baux | 0 baux aloxide | 1 baux hydroxide closer | 2 bauxred baux | 3 coulomb radcharge | 4 bauxfound bauxred
+f_brine | 0 brinemost brineis rockshare uyunimirror | 1 brineis | 2 brinepond halite | 3 brinemonths solvshell | 4 pondnext pondsalt
+i_acid | 0 sulfuric | 1 sulfuric hswap
+i_water | 0 waterpol watershape | 1 solvshell
+i_soda | 0 sodaash | 1 li2co3low sodasol
+crush | 0 kinsurf | 1 surf | 2 surf kinsurf | 3 kinsurf dust
+roast | 0 decrep | 1 kilnT heatke | 2 decrep spodbeta | 3 heatke pottery egg | 4 ~pic
+trade | 0 sulfuric | 1 hswap | 2 hswap lisulf | 3 ionopp softener | 4 ~pic
+swim | 0 waterpol | 1 solvshell | 2 lisulf solvshell | 3 silica | 4 solvshell silica | 5 ~pic
+snow | 0 sodaash | 1 sodasol | 2 li2co3low closer | 3 limescale | 4 ~pic
+i_so2 | 0 so2mild | 1 so2red so2mild
+i_oil | 0 sxew saloxlig | 1 liquidcu
+tight3 | 0 co3hard | 1 co3hard hetis closer | 2 closer co3hard | 3 ~pic
+L:haem, the part of haemoglobin that holds the iron | = hemeiron heme heme4n
+gift | 0 so2mild co3hard | 1 so2red | 2 so2red acidox | 3 so2mild redox | 4 bloom closer | 5 ~pic
+claw | 0 cobaltox liquidcu | 1 claw saloxlig salox | 2 liquidcu chelorg | 3 chelorg mixsettle settlecalm | 4 hemeiron heme heme4n | 5 claw
+pinkfall | 0 cosalt | 1 cosalt closer | 2 cosalt li2co3low | 3 cosalt
+breathe | 0 cocalc | 1 cocalc | 2 cocalc | 3 co3o4 blackabs co3o4mix ivctdef | 4 quick quickf heatke
+f_lfp | 0 lfpnoco lfpenergy lfpcost | 1 lfpox | 2 lfpox lfpsafe | 3 redox lfpnoco | 4 ~pic
+i_sand | 0 o2electroneg silica | 1 smeltso2 slag
+i_bolt | 0 electropl | 1 electropl
+hold | 0 chalcshare | 1 smeltso2 elling | 2 elling | 3 ~pic
+smelt | 0 smeltso2 | 1 smeltso2 | 2 smeltso2 slag | 3 slag cu99 | 4 goldair elling | 5 ~pic
+plate | 0 cu99 lessnoble | 1 lessnoble | 2 electropl | 3 lessnoble anodeslime | 4 ionopp silverplate | 5 ~pic
+slide | 0 metalbond | 1 metalslide | 2 ionbrittle brittle2 | 3 metalshine metalhot metalshiny | 4 ~pic
+f_drum | 0 drum drumpat | 1 drum electropl | 2 electropl | 3 drumpat | 4 ~pic
+i_lye | 0 hydroxide caustic | 1 bayerion
+i_cryo | 0 cryois cryoname | 1 cryosol nacl
+mixed | 0 baux | 1 elling hallmelt | 2 closer bayerno | 3 ~pic
+lye | 0 hydroxide caustic | 1 bayerion | 2 bayerion solvshell | 3 bayerno bauxred mudbase | 4 solvshell soap | 5 ~pic
+cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol | 4 cryoname
+hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 ~pic
+skinal | 0 oxide5 | 1 oxide5 | 2 rustred alpass | 3 alpass seidef | 4 ~pic
+f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc | 5 ~pic
+i_mill | 0 spher | 1 gr3 spher
+i_pitch | 0 pitchis | 1 pitchcoat pitchclean
+doors | 0 edgeplane | 1 edgeplane | 2 edgeplane intercal | 3 edgeplane | 4 ~pic
+round | 0 flatlie | 1 spher | 2 spherrand | 3 spherrand edgeplane | 4 ~pic
+clean | 0 purhf | 1 purify | 2 purhf purify grcond | 3 ionopp | 4 ~pic
+coat | 0 pitchcoat | 1 seiirr pitchcoat | 2 pitchcoat pitchclean | 3 enamel | 4 ~pic
+f_coke | 0 petcoke graph3000 syng | 1 petcoke | 2 syng graph3000 | 3 graph3000 | 4 ~pic
+i_li2co3 | 0 lcoheat | 1 lcoheat
+i_co3o4 | 0 co3o4 co3o4mix | 1 cobaltox lcolayer
+i_air | 0 air21 | 1 o2electroneg
+bring | 0 lcoheat | 1 lcoheat | 2 lcoheat | 3 bakingsoda | 4 ~pic
+host | 0 antlayer lcoox | 1 lcoox cobaltox | 2 lcoox | 3 lcoox | 4 ~pic
+o2 | 0 co3o4mix lcoox | 1 o2electroneg | 2 lcoheat | 3 redox o2electroneg | 4 ~pic
+layers | 0 antmixed | 1 antcalc radcharge diffanneal | 2 antlayer | 3 libdis | 4 diffequil annealing | 5 ~pic
+i_pvdf | 0 zhubind pvdfside | 1 fneg pvdfstab
+i_c | 0 gr3 | 1 xulic6 grcond
+i_cb | 0 cbis | 1 cbbatt
+i_ox | 0 antlayer | 1 libdis zhucu
+i_sbr | 0 sbris rubchain | 1 sbrside
+cufoil | 0 zhualloy libovervolt | 1 zhualloy sdifoil | 2 zhucu | 3 zhucu | 4 zhusides
+rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw | 4 ~pic
+wire | 0 cbbatt | 1 cbbatt cbis grcond | 2 cbnet | 3 metalbond cbnet | 4 ~pic
+alfoil | 0 xuproton sdifoil | 1 zhucu cudiss | 2 zhuskin zhupass | 3 zhucu xual | 4 ~pic
+pvdf | 0 pvdfstab | 1 fneg cfstrong | 2 pvdfstab | 3 ptfe cfstrong | 4 ~pic
+i_pos | 0 zhubind zhusides | 1 libdis zhangtouch
+i_can | 0 libcase | 1 libcase mvtr
+i_neg | 0 zhusides sbrside | 1 zhusides xulic6
+i_sep | 0 zhangpe zhangpore | 1 zhangsep
+face | 0 zhusides | 1 conductor zhucu | 2 ~idea | 3 ~pic
+holes | 0 zhangpe band | 1 band | 2 zhangpore liradius | 3 zhangsep | 4 ~pic
+wait | 0 libdis | 1 zhangtouch dendr | 2 libdis | 3 libext | 4 ~pic
+seal | 0 diffusion | 1 mvtr | 2 metfilm | 3 metfilm vacdry
+i_salty | 0 nacl | 1 xuproton watersplit xuwater
+i_ely | 0 xusalt hexaf | 1 electrolytesalt libwater ely
+dry | 0 vacdry | 1 xuwater hexaf | 2 xuwater lipfwater | 3 bakevac boilvac | 4 xuwater | 5 ~pic
+salt | 0 xuions elydef | 1 weakan electrolytesalt | 2 pcshell | 3 xuions zhangsep | 4 xupull purewater | 5 ~pic
+nowalk | 0 conductor metalbond | 1 band elyecond | 2 libext libflow | 3 metalbond band | 4 ~pic
+i_seal | 0 gasform | 1 gasform
+follow | 0 libovervolt | 1 ionopp | 2 zhangsep | 3 ionopp | 4 ~pic
+skin | 0 xufirst seiself | 1 seiself seigas | 2 seigas seico3 | 3 peledheal | 4 ~pic
+stop | 0 peledlayer seipassiv | 1 peledtunnel | 2 seipassiv | 3 zhuskin peledlayer | 4 ~pic
+hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt | 3 libovervolt | 4 ~pic
+gas | 0 seigas | 1 pcshell | 2 gasform | 3 gasform | 4 ~pic
+f_thin | 0 peledthick hair goal | 1 peledthick | 2 peledlayer | 3 goal
+i_lamp | 0 lampis | 1 lampis joule
+open | 0 libext | 1 libext libflow | 2 libext | 3 ~pic
+glow | 0 lampis | 1 joule | 2 glowq | 3 joule heatke | 4 ~pic
+lost | 0 peledfirst | 1 peledsalt seico3 | 2 peledheal seicrack | 3 seico3 li2co3low | 4 ~pic
+drain | 0 cudiss | 1 cudiss | 2 overdis | 3 overdis dendr | 4 cudiss | 5 ~pic
+# workshop screens: s<stage-1>.<text>
+s0 | goal usgsli | no.cu chalcis | no.li spodis | no.c grwrite | no.al baux | no.co hetis | bin.li libflow | bin.co antlayer | bin.c xulic6 | bin.cu zhusides | bin.al zhusides
+s1 | goal spodis | 0.say decrep | 1.want kilnT | 1.low decrep | 1.high glass | 1.say decrep | 2.say hswap acid250 | 3.say lisulf | 4.say li2co3low
+s2 | goal hetcu | 1.say sxew cobaltox | 2.say chelorg liquidcu | 3.say cosalt | 4.want cocalc cooair | 4.low cooair | 4.high coo950 | 4.say cocalc co3o4
+s3 | goal chalcgold | 0.say chalcis | 1.say smeltso2 slag | 2.ask cu99b | 2.say cu99 electropl | 3.want zhucu10 cufoil10 cufoil7 | 3.low zhudead | 3.say paper cufoil10
+s4 | goal elling | 0.say bauxred | 1.say bayerion bayerno bayer | 2.ask hallmelt | 2.say cryosol hallT | 3.say hallsink hallcath | 4.want zhuthin alfoilpat alfoilpat2 | 4.say alfoilkitchen alfoilpat
+s5 | goal spher | 0.say flatlie | 1.say spher | 2.say purify | 3.say pitchcoat
+s6 | goal antlayer | 1.say antstart lcoheat | 2.say lcoheat | 3.want antcalc lcoheat | 3.low antmixed | 3.high antevap liloss | 3.say antlayer
+s7 | goal zhubind zhusides | no.pvdf pvdfstab | no.c zhusides | no.cb cbbatt | no.ox zhusides | no.sbr sbrside | bin.cu zhusides | bin.al zhusides
+s8 | 0.say zhusides | 1.say zhangpore zhangsep | 3.say libcase
+s9 | goal vacdry | no.water xuwater watersplit | 0.want bakeT | 0.low vacdry | 0.high zhangshut zhangshrink | 0.say bakevac | 1.say libdis xuions
+s10 | goal libovervolt | 0.say seigas | 1.ask gasform | 1.say gasform
+s11 | goal libext | 0.say libext | 1.say peledfirst seiuse
+g_li | 0 lilist litab | 1 lilist litab greenb spodis
+g_co | 0 usgsco | 1 usgsco cotab coart
+g_c | 0 usgsc | 1 usgsc qidashan luobei luobei2
+g_cu | 0 chile | 1 chile coppertab chuqui
+g_al | 0 guinea | 1 guinea bauxtab bauxred
+u.short | = zhangtouch xudend
+u.slid | = edgeplane intercal
+u.volts | = lib42
+u.skin | = peledlayer
+u.note | = ~idea
+g_tli | 0 litab usgsli | 1 bofref ganfeng xinyu
+g_tco | 0 cotab | 1 bofref usgscoref bofmine
+g_tcu | 0 coppertab | 1 bofref | 2 guixi guixipic
+g_tal | 0 bauxtab | 1 altab alpower | 2 alpic
+g_tc | 0 usgsc | 1 bofref
+g_tox | 0 ~idea | 1 ieachain huayou quzhou
+g_tcell | 0 ~idea | 1 ieachain ieacluster catlhq catlbig | 2 catlde catlpic
+g_tend | 0 ~idea | 1 ieause
+
+p.li_o | = phli_o
+p.li_m | = phli_m
+p.co_o | = phco_o chryso
+p.co_m | = phco_m
+p.c_o | = phc_o
+p.cu_o | = phcu_o
+p.cu_m | = phcu_m
+p.al_o | = phal_o
+p.al_m | = phal_m
+p.uyuni | = phuyuni uyunimirror
+p.glass | = kilnfuse kilncap kilnspots
+x_kiln | 0 glass kilnfuse
+x_coo | 0 coo950
+x_lco | 0 antevap
+x_sep | 0 zhangshut zhangshrink
+p.shrunk | = sepphoto sephalf
+u.heat | = kilnT
+u.time | = decrep
+
+h.li | = hintau
+h.co | = hintdrc hintdrceq
+h.c | = hintcn
+h.cu | = hintcl
+h.al | = hintgn hintgnsize
+h.tli | = hintcn
+h.tco | = ~idea
+h.tal | = bofref usgscoref
+p.ponds | = pondphoto

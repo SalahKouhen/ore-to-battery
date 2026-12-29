@@ -1,0 +1,3 @@
+import{open}from'./cdp.mjs';import fs from'fs';const L=Object.entries(JSON.parse(fs.readFileSync('C:/Users/kouhen/Projects/Ore_To_Battery_Game/sources/links.json'))).filter(([k,v])=>!v.p);const N=4,k=+process.argv[2];const seen=L.filter((_,i)=>i%N===k);const b=await open('about:blank',1200,700,9350+k);const bad=[];let ok=0;
+for(const[id,v]of seen){try{await b.send('Page.navigate',{url:'about:blank'});await b.send('Page.navigate',{url:v.u});let y=0,t='';for(let i=0;i<14;i++){await b.wait(350);try{[y,t]=await b.ev('[scrollY,document.title]')}catch{}if(y>0)break}if(y>0)ok++;else bad.push(id+' | '+t.slice(0,40)+' | '+v.u.slice(0,60))}catch(e){bad.push(id+' '+e.message)}}
+console.log(ok,'of',seen.length,'scrolled\n'+bad.join('\n'));await b.close();

@@ -1,0 +1,13 @@
+.dbg main{margin-right:calc(min(460px,44vw)/var(--z,1));max-width:none}.dbg #mol,.dbg #geo,.dbg #intro{right:min(460px,44vw)}
+#dbg{position:fixed;top:0;right:0;bottom:0;width:min(460px,44vw);z-index:40;overflow:auto;background:light-dark(#f5f4ef,#1b1a22);color:light-dark(#15151d,#f3f1f4);border-left:3px solid #ffb300;font-size:15px;line-height:1.45}
+#dtop{position:sticky;top:0;z-index:2;background:inherit;padding:10px 14px;border-bottom:1px solid #8886}#dtop b{font-size:17px}
+#dtop button,.dt button{font:500 14px Rubik,sans-serif;min-height:34px;padding:4px 10px;border:1px solid #8889;border-radius:6px;background:light-dark(#fff,#33313d);color:inherit;cursor:pointer;margin:4px 4px 0 0}#dtop button[aria-pressed=true]{background:#ffb300;color:#15151d}
+#dtop input,#dtop select{font:15px Rubik,sans-serif;min-height:34px;margin-top:6px;padding:4px 8px;border:1px solid #8889;border-radius:6px;background:light-dark(#fff,#33313d);color:inherit}#dq{width:58%}
+#dst{font-size:13px}#dst.bad{color:#c20f3c;font-weight:700}
+.dt{padding:12px 14px;border-bottom:1px solid #8886}.dt.ok{border-left:5px solid #2f9e55}.dt.ed{border-left:5px solid #ffb300}
+.dt h4{margin:0 0 4px;font-size:14px;font-weight:500;opacity:.8}.dt textarea{width:100%;font:16px/1.45 Rubik,sans-serif;padding:8px;border:1px solid #8889;border-radius:6px;background:light-dark(#fff,#26242f);color:inherit;resize:vertical;field-sizing:content;min-height:44px}
+.dt textarea.no{font-size:14px;margin-top:6px}.dt blockquote{margin:8px 0 0;padding:0 0 0 10px;border-left:3px solid #8888;font-size:14px}.dt a{color:light-dark(#0b4fc4,#9fc3ff);font-weight:500}.dt label{display:inline-flex;gap:6px;align-items:center;min-height:34px;margin-right:12px;cursor:pointer}.dt input[type=checkbox]{width:19px;height:19px}
+.none{color:light-dark(#b00020,#ff8d9c);font-weight:500;font-size:14px;margin:6px 0 0}.soft{opacity:.75;font-size:14px;margin:6px 0 0}
+
+.dt .dn{font-size:14px;margin:8px 0 0;padding:6px 10px;border-radius:6px;background:light-dark(#e3f3e6,#20382a)}.dbg #trips{z-index:4}.dbg #mol,.dbg #geo{z-index:20}.dbg #intro{z-index:21}
+#dbg[hidden],#dback[hidden]{display:none}#dback{position:fixed;right:10px;bottom:10px;z-index:60;font:500 14px Rubik,sans-serif;min-height:34px;padding:4px 12px;border:0;border-radius:6px;background:#ffb300;color:#15151d;cursor:pointer}

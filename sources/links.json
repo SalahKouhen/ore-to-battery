@@ -1,0 +1,1763 @@
+{
+ "spodname": {
+  "n": "Wikipedia: Spodumene",
+  "q": "The name is derived from the Greek spodumenos (σποδούμενος), meaning \"burnt to ashes\", owing to the opaque ash-grey appearance of material refined for use in industry.",
+  "u": "https://en.wikipedia.org/wiki/Spodumene#:~:text=The%20name%20is%20derived%20from%20the,for%20use%20in%20industry"
+ },
+ "spodis": {
+  "n": "Wikipedia: Spodumene",
+  "q": "Spodumene is a pyroxene mineral consisting of lithium aluminium inosilicate, LiAl(SiO3)2, and is a commercially important source of lithium.",
+  "u": "https://en.wikipedia.org/wiki/Spodumene#:~:text=Spodumene%20is%20a%20pyroxene%20mineral%20consisting,important%20source%20of%20lithium"
+ },
+ "spodbeta": {
+  "n": "Wikipedia: Spodumene",
+  "q": "The naturally occurring low-temperature form α-spodumene is in the monoclinic system, and the high-temperature β-spodumene crystallizes in the tetragonal system. α-Spodumene converts to β-spodumene at temperatures above 900 °C.",
+  "u": "https://en.wikipedia.org/wiki/Spodumene#:~:text=The%20naturally%20occurring%20low%2Dtemperature%20form,temperatures%20above%20900%20%C2%B0C"
+ },
+ "decrep": {
+  "n": "FEECO (makes lithium ore kilns): spodumene calcination",
+  "q": "Facilitated by calcination, decrepitation expands the spodumene’s crystal structure by about 30%, ultimately allowing the otherwise chemically inert ore to react with sulfuric acid.¹",
+  "u": "https://feeco.com/?p=28712#:~:text=Facilitated%20by%20calcination%2C%20decrepitation%20expands%20the,to%20react%20with%20sulfuric"
+ },
+ "kilnT": {
+  "n": "Minerals (journal), review of lithium extraction from spodumene",
+  "q": "During this step, α-spodumene undergoes a thermal treatment at temperatures between 1000 °C and 1100 °C for a duration of 0.5 to 2 h [54].",
+  "u": "https://www.mdpi.com/2075-163X/15/6/574#:~:text=During%20this%20step,0.5%20to%202%20h"
+ },
+ "glass": {
+  "n": "FEECO (makes lithium ore kilns): spodumene calcination",
+  "q": "Temperature control during calcination is crucial to the success of the process; if temperatures are allowed to approach anywhere near 1400°C, undesirable formations between the alpha spodumene and other silicates can occur (referred to as eutectics).¹",
+  "u": "https://feeco.com/?p=28712#:~:text=Temperature%20control%20during%20calcination%20is%20crucial,occur%20%28referred%20to%20as"
+ },
+ "hswap": {
+  "n": "Minerals (journal), review of lithium extraction from spodumene",
+  "q": "In this digestion process, hydrogen ions (H+) replace lithium ions (Li+), resulting in a compound that easily dissolves in water, facilitating lithium recovery.",
+  "u": "https://www.mdpi.com/2075-163X/15/6/574#:~:text=In%20this%20digestion%20process%2C%20hydrogen%20ions,water%2C%20facilitating%20lithium%20recovery"
+ },
+ "acid250": {
+  "n": "FEECO (makes lithium ore kilns): spodumene calcination",
+  "q": "This acid roasting step utilizes a kiln that operates at much lower temperatures – typically around 250°C.¹",
+  "u": "https://feeco.com/?p=28712#:~:text=This%20acid%20roasting%20step%20utilizes%20a,temperatures%20%E2%80%93%20typically%20around"
+ },
+ "lisulf": {
+  "n": "FEECO (makes lithium ore kilns): spodumene calcination",
+  "q": "The goal of the acid roasting step is to allow the lithium to be extracted from the mixture as water-soluble lithium sulfate, which is amenable to leaching.",
+  "u": "https://feeco.com/?p=28712#:~:text=The%20goal%20of%20the%20acid%20roasting,is%20amenable%20to%20leaching"
+ },
+ "li2co3low": {
+  "n": "Wikipedia: Lithium carbonate",
+  "q": "Insoluble in acetone, ammonia, alcohol[3]",
+  "u": "https://en.wikipedia.org/wiki/Lithium_carbonate#:~:text=Insoluble%20in%20acetone%2C%20ammonia"
+ },
+ "lithiumion": {
+  "n": "Wikipedia: Lithium",
+  "q": "Like the other alkali metals (which are sodium (Na), potassium (K), rubidium (Rb), caesium (Cs), and francium (Fr)), lithium has a single valence electron that, in the presence of solvents, is easily released to form Li+.[12] Because of this, lithium is a good conductor of heat and electricity as well as being chemically reactive, though it is the least reactive of the alkali metals.",
+  "u": "https://en.wikipedia.org/wiki/Lithium#:~:text=Like%20the%20other%20alkali%20metals%20%28which,of%20the%20alkali%20metals"
+ },
+ "ionopp": {
+  "n": "Wikipedia: Coulomb's law",
+  "q": "Like charges repel each other, and unlike charges attract each other.",
+  "u": "https://en.wikipedia.org/wiki/Coulomb's_law#:~:text=Like%20charges%20repel%20each%20other%2C%20and,charges%20attract%20each%20other"
+ },
+ "closer": {
+  "n": "Wikipedia: Coulomb's law",
+  "q": "The magnitude of the electrostatic force F between two point charges q1 and q2 is directly proportional to the product of the magnitudes of charges and inversely proportional to the square of the distance between them.",
+  "u": "https://en.wikipedia.org/wiki/Coulomb's_law#:~:text=The%20magnitude%20of%20the%20electrostatic%20force,the%20distance%20between%20them"
+ },
+ "oreOS": {
+  "n": "Wikipedia: Ore",
+  "q": "Minerals of interest are generally oxides, sulfides, silicates, or native metals such as copper or gold.",
+  "u": "https://en.wikipedia.org/wiki/Ore#:~:text=Minerals%20of%20interest%20are%20generally%20oxides,as%20copper%20or%20gold"
+ },
+ "hetname": {
+  "n": "Wikipedia: Heterogenite",
+  "q": "The name heterogenite came from Greek, \"of another kind\", as the mineral differs in composition from similar minerals.",
+  "u": "https://en.wikipedia.org/wiki/Heterogenite#:~:text=The%20name%20heterogenite%20came%20from%20Greek,composition%20from%20similar%20minerals"
+ },
+ "hetis": {
+  "n": "Wikipedia: Heterogenite",
+  "q": "Heterogenite is a natural tri-valent cobalt oxyhydroxide mineral.",
+  "u": "https://en.wikipedia.org/wiki/Heterogenite#:~:text=Heterogenite%20is%20a%20natural%20tri%2Dvalent%20cobalt%20oxyhydroxide%20mineral"
+ },
+ "hetcu": {
+  "n": "Wikipedia: Heterogenite",
+  "q": "Similar to most oxyhydroxides, heterogenite acts as a chemical 'sponge', trapping many trace elements such as Ni, Zn, V, As, Mo, and Pb.",
+  "u": "https://en.wikipedia.org/wiki/Heterogenite#:~:text=Similar%20to%20most%20oxyhydroxides%2C%20heterogenite%20acts,As%2C%20Mo%2C%20and%20Pb"
+ },
+ "kobold": {
+  "n": "Wikipedia: Cobalt",
+  "q": "The name cobalt derives from a type of ore considered a nuisance by 16th-century German silver miners, which in turn may have been named from a spirit or goblin held superstitiously responsible for it; this spirit is considered equivalent to the kobold (a household spirit) by some, or categorized as a gnome (mine spirit) by others.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt#:~:text=The%20name%20cobalt%20derives%20from%20a,%28mine%20spirit%29%20by%20others"
+ },
+ "co3hard": {
+  "n": "Cobalt extraction from Zebesha ore (White Rose repository), page 2",
+  "q": "However, efficient extraction of cobalt from primary and secondary sources is challenging because it predominantly exists in trivalent (Co (III) state which is sparingly soluble the acid medium.",
+  "u": "https://eprints.whiterose.ac.uk/id/eprint/238592/1/TMS%20Article%20Beatia%20Siame%20et%20al%2006102025%20%281%29.pdf#page=2",
+  "p": 2
+ },
+ "so2mild": {
+  "n": "Wikipedia: Sulfur dioxide",
+  "q": "Sulfur dioxide is a mild but useful reducing agent.",
+  "u": "https://en.wikipedia.org/wiki/Sulfur_dioxide#:~:text=Sulfur%20dioxide%20is%20a%20mild%20but%20useful%20reducing%20agent"
+ },
+ "sxew": {
+  "n": "Wikipedia: Solvent extraction and electrowinning",
+  "q": "Solvent extraction and electrowinning (SX/EW) is a two-stage hydrometallurgical process that first extracts and upgrades copper ions from low-grade leach solutions into a solvent containing a chemical that selectively reacts with and binds the copper in the solvent.",
+  "u": "https://en.wikipedia.org/wiki/Solvent_extraction_and_electrowinning#:~:text=Solvent%20extraction%20and%20electrowinning%20%28SX%2FEW%29%20is,copper%20in%20the%20solvent"
+ },
+ "liquidcu": {
+  "n": "KU Leuven: cobalt and nickel recovery with solvent extraction, page 13",
+  "q": "Among the different selective copper extractants, LIX 984 is a mixture of ketoand aldo- oximes that provides a remarkable trade-off between copper extraction selectivity from other dissolved cations and the adequate coordination strength to facilitate the stripping of copper.45 Hence, LIX 984 enabled selective copper extraction from the obtained PLS.",
+  "u": "https://lirias.kuleuven.be/retrieve/743366#page=13",
+  "p": 13
+ },
+ "salox": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "In some hydrometallurgical schemes, copper(II) is extracted from aqueous solution as by complexation to salicylaldoxime.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=In%20some%20hydrometallurgical%20schemes%2C%20copper%28II%29%20is,by%20complexation%20to%20salicylaldoxime"
+ },
+ "chelorg": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "The chelators bind the copper ions (and no other ions, ideally), the resulting complexes dissolve in the organic phase.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=The%20chelators%20bind%20the%20copper%20ions,in%20the%20organic%20phase"
+ },
+ "claw": {
+  "n": "Wikipedia: Chelation",
+  "q": "The word chelation is derived from Greek χηλή, chēlē, meaning 'claw', because the ligand molecule or molecules hold the metal atom like the claws of a crab.",
+  "u": "https://en.wikipedia.org/wiki/Chelation#:~:text=The%20word%20chelation%20is%20derived%20from,claws%20of%20a%20crab"
+ },
+ "heme": {
+  "n": "Wikipedia: Chelation",
+  "q": "Such chelating agents include the porphyrin rings in hemoglobin and chlorophyll.",
+  "u": "https://en.wikipedia.org/wiki/Chelation#:~:text=Such%20chelating%20agents%20include%20the%20porphyrin,in%20hemoglobin%20and%20chlorophyll"
+ },
+ "cosalt": {
+  "n": "Wikipedia: Cobalt(II) carbonate",
+  "q": "This pink paramagnetic solid is an intermediate in the hydrometallurgical purification of cobalt from its ores.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt(II)_carbonate#:~:text=This%20pink%20paramagnetic%20solid%20is%20an,cobalt%20from%20its%20ores"
+ },
+ "co3o4mix": {
+  "n": "Wikipedia: Cobalt(II,III) oxide",
+  "q": "As a mixed valence compound, its formula is sometimes written as Co2+Co3+2O4 and sometimes as CoO·Co2O3.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt(II,III)_oxide#:~:text=As%20a%20mixed%20valence%20compound%2C%20its,and%20sometimes%20as"
+ },
+ "coo950": {
+  "n": "Wikipedia: Cobalt(II) oxide",
+  "q": "Cobalt(II,III) oxide decomposes to cobalt(II) oxide at 950 °C:[8]",
+  "u": "https://en.wikipedia.org/wiki/Cobalt(II)_oxide#:~:text=Cobalt%28II%2CIII%29%20oxide%20decomposes%20to%20cobalt%28II%29%20oxide%20at%20950"
+ },
+ "ivct": {
+  "n": "Wikipedia: Intervalence charge transfer",
+  "q": "The intense blue color of Prussian blue is a consequence of an intervalence charge transfer band.",
+  "u": "https://en.wikipedia.org/wiki/Intervalence_charge_transfer#:~:text=The%20intense%20blue%20color%20of%20Prussian,intervalence%20charge%20transfer%20band"
+ },
+ "quick": {
+  "n": "Wikipedia: Quicklime",
+  "q": "This is accomplished by heating the material to above 825 °C (1,517 °F),[7][8] a process called calcination or lime-burning, to liberate a molecule of carbon dioxide (CO2), leaving quicklime behind.",
+  "u": "https://en.wikipedia.org/wiki/Quicklime#:~:text=This%20is%20accomplished%20by%20heating%20the,leaving%20quicklime%20behind"
+ },
+ "gr3": {
+  "n": "Wikipedia: Graphite",
+  "q": "Bonding between layers is relatively weak van der Waals bonds, which allows the graphene-like layers to be easily separated and to glide past each other.",
+  "u": "https://en.wikipedia.org/wiki/Graphite#:~:text=Bonding%20between%20layers%20is%20relatively%20weak,glide%20past%20each%20other"
+ },
+ "grwrite": {
+  "n": "Wikipedia: Graphite",
+  "q": "Abraham Gottlob Werner coined the name graphite (\"writing stone\") in 1789.",
+  "u": "https://en.wikipedia.org/wiki/Graphite#:~:text=Abraham%20Gottlob%20Werner%20coined%20the%20name,graphite%20%28%22writing%20stone%22%29%20in"
+ },
+ "grcond": {
+  "n": "Wikipedia: Graphite",
+  "q": "It can conduct electricity due to the vast electron delocalization within the carbon layers (a phenomenon called aromaticity).",
+  "u": "https://en.wikipedia.org/wiki/Graphite#:~:text=It%20can%20conduct%20electricity%20due%20to,%28a%20phenomenon%20called%20aromaticity%29"
+ },
+ "chalcname": {
+  "n": "Wikipedia: Chalcopyrite",
+  "q": "The name chalcopyrite comes from the Greek words chalkos, which means copper, and pyrites, which means striking fire.",
+  "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=The%20name%20chalcopyrite%20comes%20from%20the,which%20means%20striking%20fire"
+ },
+ "chalcis": {
+  "n": "Wikipedia: Chalcopyrite",
+  "q": "It has the chemical formula CuFeS2 and crystallizes in the tetragonal system.",
+  "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=It%20has%20the%20chemical%20formula,in%20the%20tetragonal%20system"
+ },
+ "chalctet": {
+  "n": "Wikipedia: Chalcopyrite",
+  "q": "In the crystal structure, each metal ion is tetrahedrally coordinated to 4 sulfur anions.",
+  "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=In%20the%20crystal%20structure%2C%20each%20metal,to%204%20sulfur%20anions"
+ },
+ "chalcgold": {
+  "n": "Wikipedia: Chalcopyrite",
+  "q": "It has a brassy to golden yellow color and a hardness of 3.5 to 4 on the Mohs scale.",
+  "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=It%20has%20a%20brassy%20to%20golden,on%20the%20Mohs%20scale"
+ },
+ "sulfidebond": {
+  "n": "Wikipedia: Electronegativity",
+  "q": "Tendency of an atom to attract a shared pair of electrons",
+  "u": "https://en.wikipedia.org/wiki/Electronegativity#:~:text=Tendency%20of%20an%20atom%20to%20attract,shared%20pair%20of%20electrons"
+ },
+ "baux": {
+  "n": "Wikipedia: Bauxite",
+  "q": "Bauxite consists mostly of aluminium minerals gibbsite (Al(OH)3), boehmite (γ-AlO(OH)), and diaspore (α-AlO(OH)), mixed with the two iron oxides goethite (FeO(OH)) and hematite (Fe2O3), the aluminium clay mineral kaolinite (Al2Si2O5(OH)4) and small amounts of anatase (TiO2) and ilmenite (FeTiO3 or FeO·TiO2).",
+  "u": "https://en.wikipedia.org/wiki/Bauxite#:~:text=Bauxite%20consists%20mostly%20of%20aluminium%20minerals,small%20amounts%20of%20anatase"
+ },
+ "bauxred": {
+  "n": "Wikipedia: Red mud",
+  "q": "The reddish colour is due to iron oxides that make up the main part of the red mud.",
+  "u": "https://en.wikipedia.org/wiki/Red_mud#:~:text=The%20reddish%20colour%20is%20due%20to,of%20the%20red%20mud"
+ },
+ "bauxname": {
+  "n": "Wikipedia: Bauxite",
+  "q": "The origin of the name stems from its discovery in 1821 by the French geologist Pierre Berthier near the village of Les Baux in Provence, Southern France.",
+  "u": "https://en.wikipedia.org/wiki/Bauxite#:~:text=The%20origin%20of%20the%20name%20stems,in%20Provence%2C%20Southern%20France"
+ },
+ "hydroxide": {
+  "n": "Wikipedia: Hydroxide",
+  "q": "Hydroxide (occasionally hydroxyl ion) is a diatomic anion with chemical formula OH−. It consists of an oxygen and hydrogen atom held together by a single covalent bond, and carries a negative electric charge.",
+  "u": "https://en.wikipedia.org/wiki/Hydroxide#:~:text=Hydroxide%20%28occasionally%20hydroxyl%20ion%29%20is%20a,a%20negative%20electric%20charge"
+ },
+ "bayer": {
+  "n": "Wikipedia: Bayer process",
+  "q": "In the Bayer process, bauxite ore is heated in a pressure vessel along with a sodium hydroxide solution (caustic soda) at a temperature of 150 to 200 °C (302 to 392 °F).",
+  "u": "https://en.wikipedia.org/wiki/Bayer_process#:~:text=In%20the%20Bayer%20process%2C%20bauxite%20ore,to%20392%20%C2%B0F%29"
+ },
+ "bayerno": {
+  "n": "Wikipedia: Bayer process",
+  "q": "The other components of Bauxite, however, do not dissolve.",
+  "u": "https://en.wikipedia.org/wiki/Bayer_process#:~:text=The%20other%20components%20of%20Bauxite%2C%20however%2C%20do%20not%20dissolve"
+ },
+ "bayerion": {
+  "n": "Wikipedia: Bayer process",
+  "q": "At these temperatures, the aluminium is dissolved as sodium aluminate (primarily [Al(OH)4]−) in an extraction process.",
+  "u": "https://en.wikipedia.org/wiki/Bayer_process#:~:text=At%20these%20temperatures%2C%20the%20aluminium%20is,in%20an%20extraction%20process"
+ },
+ "brinepond": {
+  "n": "Wikipedia: Lithium carbonate",
+  "q": "The process pumps lithium rich brine from below ground into shallow pans for evaporation.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_carbonate#:~:text=The%20process%20pumps%20lithium%20rich%20brine,shallow%20pans%20for%20evaporation"
+ },
+ "brinemonths": {
+  "n": "Review: mining, extracting and recycling battery metals",
+  "q": "This traditional process can take a few months.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11396088/#:~:text=This%20traditional%20process%20can%20take%20a%20few%20months"
+ },
+ "brineis": {
+  "n": "Wikipedia: Salar de Uyuni",
+  "q": "The brine is a saturated solution of sodium chloride, lithium chloride, and magnesium chloride in water.",
+  "u": "https://en.wikipedia.org/wiki/Salar_de_Uyuni#:~:text=The%20brine%20is%20a%20saturated%20solution,magnesium%20chloride%20in%20water"
+ },
+ "brinemost": {
+  "n": "Review: mining, extracting and recycling battery metals",
+  "q": "Most lithium exists in brines and is extracted via evaporation–precipitation in common industrial practice.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11396088/#:~:text=Most%20lithium%20exists%20in%20brines%20and,in%20common%20industrial%20practice"
+ },
+ "halite": {
+  "n": "Wikipedia: Evaporite",
+  "q": "At this point, the mineral gypsum begins to form, which is then followed by halite at 10%,[2] excluding carbonate minerals that tend not to be evaporites.",
+  "u": "https://en.wikipedia.org/wiki/Evaporite#:~:text=At%20this%20point%2C%20the%20mineral%20gypsum,not%20to%20be%20evaporites"
+ },
+ "solvshell": {
+  "n": "Wikipedia: Solvation shell",
+  "q": "If the metal ion is a cation, the electronegative oxygen atom of the water molecule would be attracted electrostatically to the positive charge on the metal ion.",
+  "u": "https://en.wikipedia.org/wiki/Solvation_shell#:~:text=If%20the%20metal%20ion%20is%20a,on%20the%20metal%20ion"
+ },
+ "watershape": {
+  "n": "Wikipedia: Properties of water",
+  "q": "The oxygen atom also has two lone pairs of electrons.",
+  "u": "https://en.wikipedia.org/wiki/Properties_of_water#:~:text=The%20oxygen%20atom%20also%20has%20two,lone%20pairs%20of%20electrons"
+ },
+ "waterpol": {
+  "n": "Wikipedia: Chemical polarity",
+  "q": "A water molecule, a commonly used example of polarity‍— two charges are present: a negative charge in the middle (red shade encompassing oxygen ion) and a positive charge at the ends (blue-purple shade encompassing hydrogen ions)",
+  "u": "https://en.wikipedia.org/wiki/Chemical_polarity#:~:text=A%20water%20molecule%2C%20a%20commonly%20used,shade%20encompassing%20hydrogen%20ions%29"
+ },
+ "sulfuric": {
+  "n": "Wikipedia: Sulfuric acid",
+  "q": "The product of this ionization is HSO−4, the bisulfate anion.",
+  "u": "https://en.wikipedia.org/wiki/Sulfuric_acid#:~:text=The%20product%20of%20this%20ionization%20is,the%20bisulfate%20anion"
+ },
+ "sodaash": {
+  "n": "Wikipedia: Sodium carbonate",
+  "q": "Historically, it was extracted from the ashes of plants grown in sodium-rich soils, and because the ashes of these sodium-rich plants were noticeably different from ashes of wood (once used to produce potash), sodium carbonate became known as \"soda ash\".[13] It is produced in large quantities from sodium chloride and limestone by the Solvay process, as well as by carbonating sodium hydroxide which is made using the chloralkali process.",
+  "u": "https://en.wikipedia.org/wiki/Sodium_carbonate#:~:text=Historically%2C%20it%20was%20extracted%20from%20the,using%20the%20chloralkali%20process"
+ },
+ "sodasol": {
+  "n": "Wikipedia: Sodium sulfate",
+  "q": "All forms are white solids that are highly soluble in water.",
+  "u": "https://en.wikipedia.org/wiki/Sodium_sulfate#:~:text=All%20forms%20are%20white%20solids%20that,highly%20soluble%20in%20water"
+ },
+ "surf": {
+  "n": "Wikipedia: Comminution",
+  "q": "Concomitant with size reduction, comminution increases the surface area of the solid.",
+  "u": "https://en.wikipedia.org/wiki/Comminution#:~:text=Concomitant%20with%20size%20reduction%2C%20comminution%20increases,area%20of%20the%20solid"
+ },
+ "heatke": {
+  "n": "Wikipedia: Temperature",
+  "q": "In classical thermodynamics and kinetic theory, temperature is a macroscopic state variable which reflects the average kinetic energy of the particles in a system, providing a quantitative measure of how energy is distributed among microscopic degrees of freedom.",
+  "u": "https://en.wikipedia.org/wiki/Temperature#:~:text=In%20classical%20thermodynamics%20and%20kinetic%20theory,microscopic%20degrees%20of%20freedom"
+ },
+ "pottery": {
+  "n": "Wikipedia: Pottery",
+  "q": "Pottery is made by forming a clay body into objects of a desired shape and heating them to high temperatures (600–1,400 °C) in a bonfire, pit, or kiln, which induces reactions that lead to permanent changes, including increasing the strength and rigidity of the object.",
+  "u": "https://en.wikipedia.org/wiki/Pottery#:~:text=Pottery%20is%20made%20by%20forming%20a,rigidity%20of%20the%20object"
+ },
+ "softener": {
+  "n": "Wikipedia: Water softening",
+  "q": "It shows sodium ions being released by the resin, and replaced with calcium ions captured from water.",
+  "u": "https://en.wikipedia.org/wiki/Water_softening#:~:text=It%20shows%20sodium%20ions%20being%20released,ions%20captured%20from%20water"
+ },
+ "silica": {
+  "n": "Wikipedia: Silicon dioxide",
+  "q": "Thus, SiO2 forms 3-dimensional network solids in which each silicon atom is covalently bonded in a tetrahedral manner to 4 oxygen atoms.",
+  "u": "https://en.wikipedia.org/wiki/Silicon_dioxide#:~:text=network%20solids%20in%20which%20each%20silicon,to%204%20oxygen%20atoms"
+ },
+ "limescale": {
+  "n": "Wikipedia: Limescale",
+  "q": "Limescale is a hard, chalky deposit, consisting mainly of calcium carbonate (CaCO3).",
+  "u": "https://en.wikipedia.org/wiki/Limescale#:~:text=Limescale%20is%20a%20hard%2C%20chalky%20deposit,mainly%20of%20calcium%20carbonate"
+ },
+ "bloom": {
+  "n": "Wikipedia: Bloomery",
+  "q": "Inside the furnace, carbon monoxide from the incomplete combustion of the charcoal reduces the iron oxides in the ore to metallic iron without melting the ore; this allows the bloomery to operate at lower temperatures than the melting temperature of the ore.",
+  "u": "https://en.wikipedia.org/wiki/Bloomery#:~:text=Inside%20the%20furnace%2C%20carbon%20monoxide%20from,temperature%20of%20the%20ore"
+ },
+ "cobaltox": {
+  "n": "Wikipedia: Cobalt",
+  "q": "Common oxidation states of cobalt include +2 and +3, although compounds with oxidation states ranging from −3 to +5 are also known.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt#:~:text=Common%20oxidation%20states%20of%20cobalt%20include,are%20also%20known"
+ },
+ "redox": {
+  "n": "Wikipedia: Redox",
+  "q": "The sodium atom is oxidized, and fluorine is reduced.",
+  "u": "https://en.wikipedia.org/wiki/Redox#:~:text=The%20sodium%20atom%20is%20oxidized%2C%20and%20fluorine%20is%20reduced"
+ },
+ "o2electroneg": {
+  "n": "Wikipedia: Oxygen",
+  "q": "It is highly reactive, a nonmetal, and a potent oxidizing agent that readily forms oxides with most elements as well as with other compounds.",
+  "u": "https://en.wikipedia.org/wiki/Oxygen#:~:text=It%20is%20highly%20reactive%2C%20a%20nonmetal,as%20with%20other%20compounds"
+ },
+ "air21": {
+  "n": "Wikipedia: Oxygen",
+  "q": "Dioxygen gas currently constitutes approximately 20.95% molar fraction of the Earth's atmosphere, though this has changed considerably over long periods of time in Earth's history.",
+  "u": "https://en.wikipedia.org/wiki/Oxygen#:~:text=Dioxygen%20gas%20currently%20constitutes%20approximately%2020.95%25,time%20in%20Earth%27s%20history"
+ },
+ "rustred": {
+  "n": "Wikipedia: Rust",
+  "q": "Surface rust is commonly flaky and friable, and provides no passivational protection to the underlying iron unlike other metals such as aluminum, copper, and tin which form stable oxide layers.",
+  "u": "https://en.wikipedia.org/wiki/Rust#:~:text=Surface%20rust%20is%20commonly%20flaky%20and,form%20stable%20oxide%20layers"
+ },
+ "oxide5": {
+  "n": "Wikipedia: Aluminium oxide",
+  "q": "Metallic aluminium is very reactive with atmospheric oxygen, and a thin passivation layer of aluminium oxide (~5 nm thickness) forms on any exposed aluminium surface almost instantly.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium_oxide#:~:text=Metallic%20aluminium%20is%20very%20reactive%20with,aluminium%20surface%20almost%20instantly"
+ },
+ "alpass": {
+  "n": "Wikipedia: Aluminium",
+  "q": "A fine powder of aluminium reacts explosively on contact with liquid oxygen; under normal conditions, however, aluminium forms a thin oxide layer (~5 nm at room temperature)[45] that protects the metal from further corrosion by oxygen, water, or dilute acid, a process termed passivation.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium#:~:text=A%20fine%20powder%20of%20aluminium%20reacts,a%20process%20termed%20passivation"
+ },
+ "smeltso2": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "CuFeS2 + 3 O2 → 2 FeO + 2 CuS + 2 SO2",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=CuFeS2%20%2B%203%20O2%20%E2%86%92%202%20FeO"
+ },
+ "slag": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "Copper sulfide and iron oxide can mix, but when sufficient silica is added, a separate slag layer is formed.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=Copper%20sulfide%20and%20iron%20oxide%20can,slag%20layer%20is%20formed"
+ },
+ "cu99": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "A-grade copper cathode is of 99.99% copper in sheets that are approximately 1 meter square; thickness and weight depend on manufacturer.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=A%2Dgrade%20copper%20cathode%20is%20of%2099.99%25,weight%20depend%20on%20manufacturer"
+ },
+ "anodeslime": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "More noble metals and less soluble elements such as silver, gold, selenium, and tellurium settle to the bottom of the cell as anode slime, which forms a salable by-product.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=More%20noble%20metals%20and%20less%20soluble,forms%20a%20salable%20by%2Dproduct"
+ },
+ "lessnoble": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "At the anode (oxidation reaction), copper and less noble metals dissolve.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=At%20the%20anode%20%28oxidation%20reaction%29%2C%20copper,less%20noble%20metals%20dissolve"
+ },
+ "silverplate": {
+  "n": "Wikipedia: Silver",
+  "q": "Western concert flutes are usually plated with or made out of sterling silver;[109] in fact, most silverware is only silver-plated rather than made out of pure silver; the silver is normally put in place by electroplating.",
+  "u": "https://en.wikipedia.org/wiki/Silver#:~:text=Western%20concert%20flutes%20are%20usually%20plated,in%20place%20by%20electroplating"
+ },
+ "goldair": {
+  "n": "Wikipedia: Gold",
+  "q": "Gold does not react with oxygen at any temperature[45] and, up to 100 °C, is resistant to attack from ozone:[46]",
+  "u": "https://en.wikipedia.org/wiki/Gold#:~:text=Gold%20does%20not%20react%20with%20oxygen,resistant%20to%20attack%20from"
+ },
+ "electropl": {
+  "n": "Wikipedia: Electroplating",
+  "q": "At the cathode, the Cu2+ is reduced to metallic copper by gaining two electrons.",
+  "u": "https://en.wikipedia.org/wiki/Electroplating#:~:text=At%20the%20cathode%2C%20the,by%20gaining%20two%20electrons"
+ },
+ "metalslide": {
+  "n": "Wikipedia: Metallic bonding",
+  "q": "The freedom of electrons to migrate also gives metal atoms, or layers of them, the capacity to slide past each other.",
+  "u": "https://en.wikipedia.org/wiki/Metallic_bonding#:~:text=The%20freedom%20of%20electrons%20to%20migrate,slide%20past%20each%20other"
+ },
+ "metalbond": {
+  "n": "Wikipedia: Metallic bonding",
+  "q": "Metallic bonding is a type of chemical bonding that arises from the electrostatic attractive force between conduction electrons (in the form of an electron cloud of delocalized electrons) and positively charged metal ions.",
+  "u": "https://en.wikipedia.org/wiki/Metallic_bonding#:~:text=Metallic%20bonding%20is%20a%20type%20of,positively%20charged%20metal%20ions"
+ },
+ "metalshine": {
+  "n": "Wikipedia: Metallic bonding",
+  "q": "Metallic bonding accounts for many physical properties of metals, such as strength, ductility, thermal and electrical resistivity and conductivity, opacity, and lustre.",
+  "u": "https://en.wikipedia.org/wiki/Metallic_bonding#:~:text=Metallic%20bonding%20accounts%20for%20many%20physical,conductivity%2C%20opacity%2C%20and%20lustre"
+ },
+ "drum": {
+  "n": "Wikipedia: Copper foil",
+  "q": "Electrodeposited (or electrolytic) is produced by electroplating copper onto a rolling drum in a highly controlled manner.",
+  "u": "https://en.wikipedia.org/wiki/Copper_foil#:~:text=Electrodeposited%20%28or%20electrolytic%29%20is%20produced%20by,a%20highly%20controlled%20manner"
+ },
+ "drumpat": {
+  "n": "Patent: copper foil for lithium batteries",
+  "q": "was fed between a titanium plate coated by iridium-containing components or iridium oxides as insoluble anode and titanium cathode drum and a direct current was applied between these two electrodes to allow the copper ions in the copper electrolyte solution continuously to be electrodeposited on the titanium cathode drum, and then the bare copper foil was detached and wound from the guide roller when a predetermined thickness was obtained.",
+  "u": "https://patents.google.com/patent/US11283080B2/en#:~:text=was%20fed%20between%20a%20titanium%20plate,predetermined%20thickness%20was%20obtained"
+ },
+ "cufoil10": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "The slurries were then coated on a copper foil (Furukawa Electric, Tokyo, Japan) with a thickness of 10 µm by the pilot scale coating and drying line LabCo from Kroenert GmbH & Co KG, Hamburg, Germany [41].",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=The%20slurries%20were%20then%20coated%20on"
+ },
+ "alfoilkitchen": {
+  "n": "Wikipedia: Aluminium foil",
+  "q": "Standard household foil is typically 0.016 mm (0.63 mils) thick, and heavy-duty household foil is typically 0.024 mm (0.94 mils).",
+  "u": "https://en.wikipedia.org/wiki/Aluminium_foil#:~:text=Standard%20household%20foil%20is%20typically%200.016,is%20typically%200.024%20mm"
+ },
+ "hallT": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "The process, conducted at an industrial scale, happens at 940–980 °C (1700–1800 °F) and produces aluminium with a purity of 99.5–99.8%.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=The%20process%2C%20conducted%20at%20an%20industrial,with%20a%20purity%20of"
+ },
+ "hallmelt": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "Although a molten aluminium salt could be used instead, aluminium oxide has a melting point of 2072 °C (3762 °F)[4] so electrolysing it is impractical.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=Although%20a%20molten%20aluminium%20salt%20could,electrolysing%20it%20is%20impractical"
+ },
+ "hallcath": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "This causes liquid aluminium to be deposited at the cathode, while the oxygen from the alumina combines with carbon from the anode to produce mostly carbon dioxide.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=This%20causes%20liquid%20aluminium%20to%20be,produce%20mostly%20carbon%20dioxide"
+ },
+ "hallsink": {
+  "n": "Wikipedia: Hall–Héroult process",
+  "q": "The aluminium sinks to the bottom of the electrolytic cell, where it is periodically collected.",
+  "u": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process#:~:text=The%20aluminium%20sinks%20to%20the%20bottom,it%20is%20periodically%20collected"
+ },
+ "cryoname": {
+  "n": "Wikipedia: Cryolite",
+  "q": "The name is derived from the Greek words cryos (Greek: κρύος, lit. 'frost'), and lithos (Greek: λίθος, lit. 'stone').",
+  "u": "https://en.wikipedia.org/wiki/Cryolite#:~:text=The%20name%20is%20derived%20from%20the,%27frost%27%29%2C%20and%20lithos%20%28Greek"
+ },
+ "cryois": {
+  "n": "Wikipedia: Cryolite",
+  "q": "Cryolite (Na3AlF6, sodium hexafluoroaluminate) is a rare mineral identified with the once-large deposit at Ivittuut on the southwest coast of Greenland, mined commercially until 1987.",
+  "u": "https://en.wikipedia.org/wiki/Cryolite#:~:text=sodium%20hexafluoroaluminate%29%20is%20a%20rare%20mineral,Greenland%2C%20mined%20commercially%20until"
+ },
+ "recyc": {
+  "n": "Wikipedia: Aluminium recycling",
+  "q": "Recycling scrap aluminium requires only 5% of the energy used to make new aluminium from the raw ore.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium_recycling#:~:text=Recycling%20scrap%20aluminium%20requires%20only%205%25,from%20the%20raw%20ore"
+ },
+ "cryosol": {
+  "n": "Wikipedia: Cryolite",
+  "q": "The difficulty of separating aluminium from oxygen in the oxide ores was overcome by the use of cryolite as a flux to dissolve the oxide mineral(s).",
+  "u": "https://en.wikipedia.org/wiki/Cryolite#:~:text=The%20difficulty%20of%20separating%20aluminium%20from,dissolve%20the%20oxide%20mineral%28s%29"
+ },
+ "spher": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "During spheroidization, the flakes are rolled like a snowball, or the edges are shaved off by mills with different beaters on the plates, using 15 to 20 mills connected in series for large-scale production [29,30].",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=During%20spheroidization%2C%20the%20flakes%20are%20rolled,series%20for%20large%2Dscale%20production"
+ },
+ "edgeplane": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "In anodes with a flake structure, the Li-ions can only intercalate via the edge planes.",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=In%20anodes%20with%20a%20flake%20structure,via%20the%20edge%20planes"
+ },
+ "flatlie": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "Therefore, the intercalation is limited due to the mostly horizontal alignment of basal planes parallel to the copper foil.",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=Therefore%2C%20the%20intercalation%20is%20limited%20due,to%20the%20copper%20foil"
+ },
+ "spherrand": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "The basal planes of spherical graphite exhibit a random orientation, which is why the diffusion resistance of Li ions is lower and more active material is utilized.",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=The%20basal%20planes%20of%20spherical%20graphite,active%20material%20is%20utilized"
+ },
+ "pitchcoat": {
+  "n": "Pitch coating of graphite anodes",
+  "q": "A carbon coating is applied to increase the initial coulombic efficiency (ICE) by reducing the initial irreversible capacity through the formation of a uniform surface, and the amorphous carbon on the surface provides a lithium diffusion pathway to improve the rate performance [17,18].",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9268190/#:~:text=A%20carbon%20coating%20is%20applied%20to,improve%20the%20rate%20performance"
+ },
+ "pitchclean": {
+  "n": "Pitch coating of graphite anodes",
+  "q": "This suggests that carbon coatings make a clean and smooth surface, so it was expected to improve initial coulombic efficiency.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9268190/#:~:text=This%20suggests%20that%20carbon%20coatings%20make,improve%20initial%20coulombic%20efficiency"
+ },
+ "purify": {
+  "n": "Purifying spherical graphite for batteries",
+  "q": "The analyses results indicate that the three-step process via H2SO4–NaOH–HCl cleaning can elevate the carbon content from 90% to above 99.9% while still maintaining the graphite structure and spherical morphology, thus enhancing the surface area of the material for anode application.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11278963/#:~:text=The%20analyses%20results%20indicate%20that%20the,material%20for%20anode%20application"
+ },
+ "purhf": {
+  "n": "Purifying spherical graphite for batteries",
+  "q": "Silicate impurities are the most difficult to handle in graphite, and HF is commonly used to remove this impurity group.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11278963/#:~:text=Silicate%20impurities%20are%20the%20most%20difficult,remove%20this%20impurity%20group"
+ },
+ "pitchis": {
+  "n": "Wikipedia: Coal tar pitch",
+  "q": "Coal tar is a viscous dark liquid that is a by-product of deriving coke and coal gas from coal.",
+  "u": "https://en.wikipedia.org/wiki/Coal_tar_pitch#:~:text=Coal%20tar%20is%20a%20viscous%20dark,coal%20gas%20from%20coal"
+ },
+ "petcoke": {
+  "n": "Wikipedia: Petroleum coke",
+  "q": "Petroleum coke, abbreviated coke, pet coke or petcoke, is a final carbon-rich solid material that derives from oil refining, and is one type of the group of fuels referred to as cokes.",
+  "u": "https://en.wikipedia.org/wiki/Petroleum_coke#:~:text=Petroleum%20coke%2C%20abbreviated%20coke%2C%20pet%20coke,referred%20to%20as%20cokes"
+ },
+ "syng": {
+  "n": "Wikipedia: Graphite",
+  "q": "Synthetic graphite has high purity and is usually produced by the thermal graphitization of hydrocarbon materials at temperatures in excess of 2,100 °C, most commonly through the Acheson process.",
+  "u": "https://en.wikipedia.org/wiki/Graphite#:~:text=Synthetic%20graphite%20has%20high%20purity%20and,through%20the%20Acheson%20process"
+ },
+ "graph3000": {
+  "n": "Batteries (journal): graphite from coke",
+  "q": "Structural characterization by XRD and TEM confirmed dramatically enhanced crystallinity after graphitization (graphitization degree increasing from ~13 for raw Pit to 95.7% for graphitized Pit at 3000 °C).",
+  "u": "https://www.mdpi.com/2313-0105/11/10/365#:~:text=Structural%20characterization%20by%20XRD%20and%20TEM,Pit%20at%203000%20%C2%B0C%29"
+ },
+ "lic6": {
+  "n": "Wikipedia: Graphite intercalation compound",
+  "q": "The LiC6 GIC, corresponding to alternating Li and graphene sheets, has a theoretical capacity of 372 mAh/g.",
+  "u": "https://en.wikipedia.org/wiki/Graphite_intercalation_compound#:~:text=GIC%2C%20corresponding%20to%20alternating%20Li%20and,capacity%20of%20372%20mAh%2Fg"
+ },
+ "intercal": {
+  "n": "Wikipedia: Intercalation (chemistry)",
+  "q": "Intercalation expands the van der Waals gap between sheets, which requires energy.",
+  "u": "https://en.wikipedia.org/wiki/Intercalation_(chemistry)#:~:text=Intercalation%20expands%20the%20van%20der%20Waals,sheets%2C%20which%20requires%20energy"
+ },
+ "lcoheat": {
+  "n": "Wikipedia: Lithium cobalt oxide",
+  "q": "Fully reduced lithium cobalt oxide can be prepared by heating a stoichiometric mixture of lithium carbonate (Li2CO3) and cobalt(II,III) oxide (Co3O4) or metallic cobalt at 600–800 °C (1,112–1,472 °F), then annealing the product at 900 °C (1,650 °F) for many hours, all under an oxygen atmosphere.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_cobalt_oxide#:~:text=Fully%20reduced%20lithium%20cobalt%20oxide%20can,under%20an%20oxygen%20atmosphere"
+ },
+ "lcolayer": {
+  "n": "Wikipedia: Lithium cobalt oxide",
+  "q": "The solid consists of layers of monovalent lithium cations (Li+) that lie between extended anionic sheets of cobalt and oxygen atoms, arranged as edge-sharing octahedra, with two faces parallel to the sheet plane.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_cobalt_oxide#:~:text=The%20solid%20consists%20of%20layers%20of,to%20the%20sheet%20plane"
+ },
+ "lcoox": {
+  "n": "Wikipedia: Lithium cobalt oxide",
+  "q": "The cobalt atoms are formally in the trivalent oxidation state (Co3+) and are sandwiched between two layers of oxygen atoms (O2−).",
+  "u": "https://en.wikipedia.org/wiki/Lithium_cobalt_oxide#:~:text=The%20cobalt%20atoms%20are%20formally%20in,layers%20of%20oxygen%20atoms"
+ },
+ "bakingsoda": {
+  "n": "Wikipedia: Baking powder",
+  "q": "It works by releasing carbon dioxide gas into a batter or dough through an acid–base reaction, causing bubbles in the wet mixture to expand and thus leavening the mixture.",
+  "u": "https://en.wikipedia.org/wiki/Baking_powder#:~:text=It%20works%20by%20releasing%20carbon%20dioxide,thus%20leavening%20the%20mixture"
+ },
+ "sbrside": {
+  "n": "iScience: Current and future lithium-ion battery manufacturing",
+  "q": "For the cathode, N-methyl pyrrolidone (NMP) is normally used to dissolve the binder, polyvinylidene fluoride (PVDF), and for the anode, the styrene-butadiene rubber (SBR) binder is dissolved in water with carboxymethyl cellulose (CMC).",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716/#:~:text=For%20the%20cathode%2C%20N%2Dmethyl%20pyrrolidone%20%28NMP%29"
+ },
+ "pvdfside": {
+  "n": "iScience: Current and future lithium-ion battery manufacturing",
+  "q": "For the cathode, N-methyl pyrrolidone (NMP) is normally used to dissolve the binder, polyvinylidene fluoride (PVDF), and for the anode, the styrene-butadiene rubber (SBR) binder is dissolved in water with carboxymethyl cellulose (CMC).",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716/#:~:text=For%20the%20cathode%2C%20N%2Dmethyl%20pyrrolidone%20%28NMP%29"
+ },
+ "pvdfstab": {
+  "n": "Review: battery binders",
+  "q": "The widely used binder is polyvinylidene fluoride (PVDF), which has a broad electrochemical window and remains stable in terms of electrochemical performance between 0 and 5 V, making it less susceptible to oxidation and failure by the cathode [16].",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12279689/#:~:text=The%20widely%20used%20binder%20is%20polyvinylidene,failure%20by%20the%20cathode"
+ },
+ "pvdfvdw": {
+  "n": "Review: battery binders",
+  "q": "Moreover, PVDF primarily generates adhesion through van der Waals forces, and this connection can be easily disrupted when the electrode volume changes during cycling [17], leading to structural damage and capacity loss of the cathode material [18, 19].",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12279689/#:~:text=Moreover%2C%20PVDF%20primarily%20generates%20adhesion%20through,of%20the%20cathode%20material"
+ },
+ "cfstrong": {
+  "n": "Wikipedia: Carbon–fluorine bond",
+  "q": "The bond is labeled as \"the strongest in organic chemistry,\"[1] because fluorine forms the strongest single bond to carbon.",
+  "u": "https://en.wikipedia.org/wiki/Carbon%E2%80%93fluorine_bond#:~:text=The%20bond%20is%20labeled%20as%20%22the,single%20bond%20to%20carbon"
+ },
+ "fneg": {
+  "n": "Wikipedia: Electronegativity",
+  "q": "By Pauling scale, caesium is the least electronegative element (0.79); fluorine is the most (3.98).",
+  "u": "https://en.wikipedia.org/wiki/Electronegativity#:~:text=By%20Pauling%20scale%2C%20caesium%20is%20the,fluorine%20is%20the%20most"
+ },
+ "ptfe": {
+  "n": "Wikipedia: Polytetrafluoroethylene",
+  "q": "It is non-reactive, partly because of the strength of carbon–fluorine bonds, so it is often used in containers and pipework for reactive and corrosive chemicals.",
+  "u": "https://en.wikipedia.org/wiki/Polytetrafluoroethylene#:~:text=It%20is%20non%2Dreactive%2C%20partly%20because%20of,reactive%20and%20corrosive%20chemicals"
+ },
+ "sbris": {
+  "n": "Wikipedia: Styrene-butadiene",
+  "q": "Styrene-butadiene or styrene-butadiene rubber (SBR) describe families of synthetic rubbers derived from styrene and butadiene (the version developed by Goodyear is called Neolite[1]).",
+  "u": "https://en.wikipedia.org/wiki/Styrene-butadiene#:~:text=Styrene%2Dbutadiene%20or%20styrene%2Dbutadiene%20rubber%20%28SBR%29%20describe,by%20Goodyear%20is%20called"
+ },
+ "rubchain": {
+  "n": "Wikipedia: Rubber elasticity",
+  "q": "Rubber's molecules are polymers, or large, chain-like molecules.",
+  "u": "https://en.wikipedia.org/wiki/Rubber_elasticity#:~:text=Rubber%27s%20molecules%20are%20polymers%2C%20or%20large%2C%20chain%2Dlike%20molecules"
+ },
+ "cbis": {
+  "n": "Wikipedia: Carbon black",
+  "q": "Carbon black (with subtypes acetylene black, channel black, furnace black, lamp black and thermal black) is a material produced by the incomplete combustion of coal tar, vegetable matter, or petroleum products—including fuel oil, fluid catalytic cracking tar, and ethylene cracking—in a limited supply of air.",
+  "u": "https://en.wikipedia.org/wiki/Carbon_black#:~:text=Carbon%20black%20%28with%20subtypes%20acetylene%20black,limited%20supply%20of%20air"
+ },
+ "cbbatt": {
+  "n": "Wikipedia: Carbon black",
+  "q": "Carbon black is a common conductive additive for lithium-ion batteries as the particles have small sizes and a large specific surface areas (SSA) which allow for the additive to be well distributed throughout the cathode or anode in addition to being cheap and long-lasting.",
+  "u": "https://en.wikipedia.org/wiki/Carbon_black#:~:text=Carbon%20black%20is%20a%20common%20conductive,being%20cheap%20and%20long%2Dlasting"
+ },
+ "cbnet": {
+  "n": "Batteries (journal): spherical graphite for anodes",
+  "q": "Secondly, the electrical conductivity of the coating is improved by forming an enhanced conductive network (Figure 7d).",
+  "u": "https://www.mdpi.com/2313-0105/9/6/305#:~:text=Secondly%2C%20the%20electrical%20conductivity%20of%20the,enhanced%20conductive%20network%20%28Figure"
+ },
+ "foilsides": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "On the macrostructral level (length scale 0.1–5 mm) almost all commercial lithium-ion batteries comprise foil current collectors (aluminium for cathode and copper for anode).",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=On%20the%20macrostructral%20level%20%28length%20scale,and%20copper%20for%20anode%29"
+ },
+ "cunoalloy": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "Copper is selected for the anode, because lithium does not alloy with it.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=Copper%20is%20selected%20for%20the%20anode,not%20alloy%20with%20it"
+ },
+ "sdifoil": {
+  "n": "Samsung SDI (battery maker): electrode foils",
+  "q": "[Copper can’t be used on the cathode because it oxidizes at high voltage, and aluminum can’t be used on the anode because it forms alloys at low voltage.]",
+  "u": "https://news.samsungsdi.com/global/articleView?seq=272#:~:text=can%E2%80%99t%20be%20used%20on%20the%20cathode,forms%20alloys%20at%20low"
+ },
+ "alf3": {
+  "n": "Warwick University review: corrosion of battery foils",
+  "q": "In LiPF6 based electrolytes the passive film is made up of an inner layer of air-formed Al2O3 and an outer layer of AlF3, which significantly contributes to aluminium’s corrosion resistance in LIB conditions [19, 23, 27, 75, 76, 81, 82].",
+  "u": "https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04#:~:text=based%20electrolytes%20the%20passive%20film%20is"
+ },
+ "cudiss": {
+  "n": "Warwick University review: corrosion of battery foils",
+  "q": "At these potentials, copper oxidation/dissolution is very likely to take place.",
+  "u": "https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04#:~:text=At%20these%20potentials%2C%20copper%20oxidation%2Fdissolution%20is,likely%20to%20take%20place"
+ },
+ "sepjob": {
+  "n": "Wikipedia: Separator (electricity)",
+  "q": "The main function of a separator is to keep the two electrodes apart to prevent electrical short circuits while also allowing the transport of ionic charge carriers that are needed to close the circuit during the passage of current in an electrochemical cell.",
+  "u": "https://en.wikipedia.org/wiki/Separator_(electricity)#:~:text=The%20main%20function%20of%20a%20separator,in%20an%20electrochemical%20cell"
+ },
+ "sepshut": {
+  "n": "Review: battery separators and safety",
+  "q": "Polyolefin separators can undergo shutdown or pore collapse when polyethylene (PE)‐rich domains soften near approximately 130–135°C, while polypropylene (PP)‐rich domains generally melt near approximately 160–165°C [112, 113].",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13336748/#:~:text=Polyolefin%20separators%20can%20undergo%20shutdown%20or,generally%20melt%20near%20approximately"
+ },
+ "seppore": {
+  "n": "KIT: review of battery separators, page 2",
+  "q": "The average pore size of commercial separators is 30–200 nm and less than 1 μm [13].",
+  "u": "https://publikationen.bibliothek.kit.edu/1000162410/157161045#page=2",
+  "p": 2
+ },
+ "seppoly": {
+  "n": "Wikipedia: Separator (electricity)",
+  "q": "Yoshino developed a microporous polyethylene membrane separator with a “fuse” function.",
+  "u": "https://en.wikipedia.org/wiki/Separator_(electricity)#:~:text=Yoshino%20developed%20a%20microporous%20polyethylene%20membrane,with%20a%20%E2%80%9Cfuse%E2%80%9D%20function"
+ },
+ "liradius": {
+  "n": "Wikipedia: Lithium",
+  "q": "Lithium also competes with bivalent magnesium ions, whose ionic radius (86 pm) is approximately that of the lithium ion[62] (90 pm).",
+  "u": "https://en.wikipedia.org/wiki/Lithium#:~:text=Lithium%20also%20competes%20with%20bivalent%20magnesium,that%20of%20the%20lithium"
+ },
+ "libdis": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "The battery was assembled in the discharged state, which made it safer and cheaper to manufacture.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=The%20battery%20was%20assembled%20in%20the,and%20cheaper%20to%20manufacture"
+ },
+ "libcase": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "Thus, a non-aqueous electrolyte is typically used, and a sealed container rigidly excludes moisture from the battery pack.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=Thus%2C%20a%20non%2Daqueous%20electrolyte%20is%20typically,from%20the%20battery%20pack"
+ },
+ "libext": {
+  "n": "Wikipedia: Electric battery",
+  "q": "Batteries are designed so that the energetically favorable redox reaction can occur only when electrons move through the external part of the circuit.",
+  "u": "https://en.wikipedia.org/wiki/Electric_battery#:~:text=Batteries%20are%20designed%20so%20that%20the,part%20of%20the%20circuit"
+ },
+ "libflow": {
+  "n": "Wikipedia: Electric battery",
+  "q": "When a battery is connected to an external electric load, those negatively charged electrons flow through the circuit and reach the positive terminal, thus causing a redox reaction by attracting positively charged ions, or cations.",
+  "u": "https://en.wikipedia.org/wiki/Electric_battery#:~:text=When%20a%20battery%20is%20connected%20to,charged%20ions%2C%20or%20cations"
+ },
+ "lib42": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "The charging procedure is performed at constant voltage with current-limiting circuitry (i.e., charging with constant current until a voltage of 4.2 V is reached in the cell and continuing with a constant voltage applied until the current drops close to zero).",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=The%20charging%20procedure%20is%20performed%20at,drops%20close%20to%20zero%29"
+ },
+ "libovervolt": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "During charging, an external electrical power source applies an over-voltage (a voltage greater than the cell's own voltage) to the cell, forcing electrons to flow from the positive to the negative electrode.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=During%20charging%2C%20an%20external%20electrical%20power,to%20the%20negative%20electrode"
+ },
+ "libwater": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "Thus, a non-aqueous electrolyte is typically used, and a sealed container rigidly excludes moisture from the battery pack.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=Thus%2C%20a%20non%2Daqueous%20electrolyte%20is%20typically,from%20the%20battery%20pack"
+ },
+ "mvtr": {
+  "n": "Wikipedia: Aluminium foil",
+  "q": "Lauber, had invented the endless rolling process, by which they discovered that aluminium foil could be used as a protective barrier.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium_foil#:~:text=Lauber%2C%20had%20invented%20the%20endless%20rolling,as%20a%20protective%20barrier"
+ },
+ "metfilm": {
+  "n": "Wikipedia: Metallised film",
+  "q": "Both metallized PET and PP have replaced foil laminates for products such as snack foods, coffee and candy, which do not require the superior barrier of aluminium foil.",
+  "u": "https://en.wikipedia.org/wiki/Metallised_film#:~:text=Both%20metallized%20PET%20and%20PP%20have,barrier%20of%20aluminium%20foil"
+ },
+ "watersplit": {
+  "n": "Wikipedia: Electrolysis of water",
+  "q": "2 H2O → O2 (g) + 4 H+(aq) + 4 e− (E⦵ = +1.23 V)[b]",
+  "u": "https://en.wikipedia.org/wiki/Electrolysis_of_water#:~:text=2%20H2O%20%E2%86%92%20O2"
+ },
+ "lipfwater": {
+  "n": "Wikipedia: Lithium hexafluorophosphate",
+  "q": "It hydrolyzes near 70 °C (158 °F)[3] according to the following equation forming highly toxic HF gas:",
+  "u": "https://en.wikipedia.org/wiki/Lithium_hexafluorophosphate#:~:text=It%20hydrolyzes%20near%2070%20%C2%B0C"
+ },
+ "vacdry": {
+  "n": "KIT: drying battery electrodes, page 2",
+  "q": "The side reactions cause the formation of gaseous hydrogen fluoride (HF) and other acidic decay products, which has many negative influences on the cell.",
+  "u": "https://publikationen.bibliothek.kit.edu/1000135772/133051866#page=2",
+  "p": 2
+ },
+ "bakevac": {
+  "n": "iScience: Current and future lithium-ion battery manufacturing",
+  "q": "The electrodes are then sent to the vacuum oven to remove the excess water.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716/#:~:text=The%20electrodes%20are%20then%20sent%20to,remove%20the%20excess%20water"
+ },
+ "boilvac": {
+  "n": "Wikipedia: Boiling point",
+  "q": "A liquid in a partial vacuum, i.e., under a lower pressure, has a lower boiling point than when that liquid is at atmospheric pressure.",
+  "u": "https://en.wikipedia.org/wiki/Boiling_point#:~:text=A%20liquid%20in%20a%20partial%20vacuum,is%20at%20atmospheric%20pressure"
+ },
+ "hexaf": {
+  "n": "Wikipedia: Lithium hexafluorophosphate",
+  "q": "Lithium hexafluorophosphate is an inorganic compound with the formula LiPF6.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_hexafluorophosphate#:~:text=Lithium%20hexafluorophosphate%20is%20an%20inorganic%20compound%20with%20the%20formula"
+ },
+ "weakan": {
+  "n": "Wikipedia: Non-coordinating anion",
+  "q": "Before the 1980s, tetrafluoroborate, hexafluorophosphate, and perchlorate were considered weakly coordinating anions.",
+  "u": "https://en.wikipedia.org/wiki/Non-coordinating_anion#:~:text=tetrafluoroborate%2C%20hexafluorophosphate%2C%20and%20perchlorate%20were%20considered%20weakly%20coordinating%20anions"
+ },
+ "pcshell": {
+  "n": "Wikipedia: Propylene carbonate",
+  "q": "Its high polarity allows it to create an effective solvation shell around lithium ions, thereby creating a conductive electrolyte.",
+  "u": "https://en.wikipedia.org/wiki/Propylene_carbonate#:~:text=Its%20high%20polarity%20allows%20it%20to,creating%20a%20conductive%20electrolyte"
+ },
+ "electrolytesalt": {
+  "n": "Review of the SEI (US Department of Energy), page 4",
+  "q": "It typically contains LiPF6 salt dissolved in a mixture of organic solvents, which contains the high dielectric ingredients, such as ethylene carbonate (EC), and low viscosity ingredients, such as dimethyl carbonate (DMC), diethyl carbonate (DEC), and ethylmethyl carbonate (EMC).",
+  "u": "https://www.osti.gov/servlets/purl/1501533#page=4",
+  "p": 4
+ },
+ "purewater": {
+  "n": "Wikipedia: Properties of water",
+  "q": "In pure water, sensitive equipment can detect a very slight electrical conductivity of 0.05501 ± 0.0001 μS/cm at 25.00 °C.",
+  "u": "https://en.wikipedia.org/wiki/Properties_of_water#:~:text=In%20pure%20water%2C%20sensitive%20equipment%20can,at%2025.00%20%C2%B0C"
+ },
+ "seidef": {
+  "n": "Wikipedia: Solid electrolyte interphase",
+  "q": "The layer is electrically insulating but conductive to lithium ions, which suppresses further electrolyte reduction while allowing the cell to operate.",
+  "u": "https://en.wikipedia.org/wiki/Solid_electrolyte_interphase#:~:text=The%20layer%20is%20electrically%20insulating%20but,the%20cell%20to%20operate"
+ },
+ "seiself": {
+  "n": "Wikipedia: Solid electrolyte interphase",
+  "q": "The solid electrolyte interphase (SEI) is a passivating layer that forms on the surface of negative electrodes in lithium-ion batteries through decomposition of the electrolyte during the first charging cycles.",
+  "u": "https://en.wikipedia.org/wiki/Solid_electrolyte_interphase#:~:text=The%20solid%20electrolyte%20interphase%20%28SEI%29%20is,the%20first%20charging%20cycles"
+ },
+ "seiirr": {
+  "n": "Peled and Menkin: review of the SEI (the protective skin)",
+  "q": "On the first charge of a lithium-ion battery, there is a loss of capacity called the “irreversible capacity loss” (QIR) mainly needed for the formation of the SEI.",
+  "u": "https://iopscience.iop.org/article/10.1149/2.1441707jes#:~:text=On%20the%20first%20charge%20of%20a"
+ },
+ "seitunnel": {
+  "n": "Review of the SEI (US Department of Energy), page 15",
+  "q": "transport mechanisms must be responsible for electron leakage through thicker SEI components on the order of 10–100 nm.",
+  "u": "https://www.osti.gov/servlets/purl/1501533#page=15",
+  "p": 15
+ },
+ "seipassiv": {
+  "n": "Review of the SEI (US Department of Energy), page 1",
+  "q": "The understanding of this passivation layer on negative electrodes started from its observation on lithium metal soaked in non-aqueous electrolyte by Dey.4 Peled5 introduced the concept of solid electrolyte interphase in 1979 as an electronically insulating and ionically conducting passivation layer, formed between the electrode and electrolyte, acting as a solid electrolyte; and thus, it is named as the SEI.",
+  "u": "https://www.osti.gov/servlets/purl/1501533#page=1",
+  "p": 1
+ },
+ "seicrack": {
+  "n": "Review of the SEI (US Department of Energy), page 4",
+  "q": "Fig. 3 SEI failure mechanisms for different anode materials. a The SEI is relatively stable on graphite electrode but still can crack due to the volume expansion and contraction during cycling; b more SEI mechanical failure is expected on Li storage metals, such as Si or Sn, due to larger volume change; and c the surface morphology change of metallic lithium is accompanied by new SEI formation in each cycle233 (Copyright: The Electrochemical Society)",
+  "u": "https://www.osti.gov/servlets/purl/1501533#page=4",
+  "p": 4
+ },
+ "seico3": {
+  "n": "Review of the SEI (US Department of Energy), page 2",
+  "q": "The SEI ﬁlm can be viewed as a multi-layered structure—an inorganic inner layer near the electrode/SEI interface (Li2CO3, LiF, and Li2O), that allows Li+ transport; and an organic (dilithium ethylene glycol dicarbonate (Li2EDC) and ROLi, where R depends on the solvent) outer layer, which is heterogeneous, porous, and permeable to both Li+ and electrolyte solvent molecules, near the SEI/electrolyte interface.6–8,22–24,30,31 The in-",
+  "u": "https://www.osti.gov/servlets/purl/1501533#page=2",
+  "p": 2
+ },
+ "seigas": {
+  "n": "Gas made on the first charge (US Department of Energy), page 1",
+  "q": "C2H4 evolution results from EC reduction to form lithium ethylene dicarbonate (LiEDC), and CO2 likely evolves from a slow chemical process that converts LiEDC, a dicarbonate, to lithium ethylene monocarbonate (LiEMC), a monocarbonate.",
+  "u": "https://www.osti.gov/pages/servlets/purl/1879455#page=1",
+  "p": 1
+ },
+ "gasform": {
+  "n": "iScience: Current and future lithium-ion battery manufacturing",
+  "q": "The gas generated from the formation process needs to be discharged for safety concerns.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716/#:~:text=The%20gas%20generated%20from%20the%20formation,discharged%20for%20safety%20concerns"
+ },
+ "hair": {
+  "n": "Wikipedia: Hair",
+  "q": "The diameter of human hair varies from 0.017 to 0.18 millimeters (0.00067 to 0.00709 in).",
+  "u": "https://en.wikipedia.org/wiki/Hair#:~:text=The%20diameter%20of%20human%20hair%20varies,to%200.00709%20in%29"
+ },
+ "goal": {
+  "n": "Wikipedia: Goal (sports)",
+  "q": "The goal structure is defined as a frame 24 feet (7.32 m) wide by 8 feet (2.44 m) tall.",
+  "u": "https://en.wikipedia.org/wiki/Goal_(sports)#:~:text=The%20goal%20structure%20is%20defined%20as,wide%20by%208%20feet"
+ },
+ "lampis": {
+  "n": "Wikipedia: Incandescent light bulb",
+  "q": "An incandescent light bulb, also known as an incandescent lamp or incandescent light globe, is an electric light that produces illumination by Joule heating a filament until it glows.",
+  "u": "https://en.wikipedia.org/wiki/Incandescent_light_bulb#:~:text=An%20incandescent%20light%20bulb%2C%20also%20known,filament%20until%20it%20glows"
+ },
+ "joule": {
+  "n": "Wikipedia: Joule heating",
+  "q": "When the charged particles collide with the quasi-particles in the conductor (i.e. the canonically quantized, ionic lattice oscillations in the harmonic approximation of a crystal), energy is being transferred from the electrons to the lattice (by the creation of further lattice oscillations).",
+  "u": "https://en.wikipedia.org/wiki/Joule_heating#:~:text=When%20the%20charged%20particles%20collide%20with,of%20further%20lattice%20oscillations%29"
+ },
+ "glowq": {
+  "n": "Wikipedia: Thermal radiation",
+  "q": "Kinetic energy is converted to electromagnetism due to charge-acceleration or dipole oscillation.",
+  "u": "https://en.wikipedia.org/wiki/Thermal_radiation#:~:text=Kinetic%20energy%20is%20converted%20to%20electromagnetism,charge%2Dacceleration%20or%20dipole%20oscillation"
+ },
+ "overdis": {
+  "n": "Scientific Reports: over-discharged lithium-ion batteries",
+  "q": "The internal short caused by Cu deposition occurs after the cell is overdischarged to SOC < −12% and becomes more severe during the overdischarge process.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4957210/#:~:text=The%20internal%20short%20caused%20by%20Cu,during%20the%20overdischarge%20process"
+ },
+ "band": {
+  "n": "Wikipedia: Valence and conduction bands",
+  "q": "If the Eg is sufficiently high, then the flow of electrons from valence to conduction band becomes negligible under normal conditions; these groups are called insulators.",
+  "u": "https://en.wikipedia.org/wiki/Valence_and_conduction_bands#:~:text=If%20the%20Eg%20is%20sufficiently%20high,groups%20are%20called%20insulators"
+ },
+ "conductor": {
+  "n": "Wikipedia: Electrical conductor",
+  "q": "In metals, which are commonly electrical conductors, the charge carriers are negatively charged electrons.",
+  "u": "https://en.wikipedia.org/wiki/Electrical_conductor#:~:text=In%20metals%2C%20which%20are%20commonly%20electrical,are%20negatively%20charged%20electrons"
+ },
+ "lfpsafe": {
+  "n": "Wikipedia: Lithium iron phosphate",
+  "q": "However, LFP batteries have better safety characteristics (including high temperature stability),[61] higher power density[60] and longer cycle life[62] than other Li-ion battery cathode chemistries.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate#:~:text=However%2C%20LFP%20batteries%20have%20better%20safety,Li%2Dion%20battery%20cathode%20chemistries"
+ },
+ "lfpcost": {
+  "n": "Wikipedia: Lithium iron phosphate battery",
+  "q": "Because of their low cost, high safety, low toxicity, long cycle life and other factors, LFP batteries are finding a number of roles in vehicle use, utility-scale stationary applications, and backup power.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery#:~:text=Because%20of%20their%20low%20cost%2C%20high,applications%2C%20and%20backup%20power"
+ },
+ "lfpnoco": {
+  "n": "Wikipedia: Lithium iron phosphate battery",
+  "q": "LFP contains neither nickel[18] nor cobalt, both of which are supply-constrained and expensive.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery#:~:text=LFP%20contains%20neither,are%20supply%2Dconstrained%20and%20expensive"
+ },
+ "annealing": {
+  "n": "Wikipedia: Crystallization",
+  "q": "Attributes of the resulting crystal can depend largely on factors such as temperature, air pressure, cooling rate, or solute concentration.",
+  "u": "https://en.wikipedia.org/wiki/Crystallization#:~:text=Attributes%20of%20the%20resulting%20crystal%20can,rate%2C%20or%20solute%20concentration"
+ },
+ "aloxide": {
+  "n": "Wikipedia: Aluminium oxide",
+  "q": "It is commonly called alumina and may also be called aloxide, aloxite, ALOX or alundum in various forms and applications.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium_oxide#:~:text=It%20is%20commonly%20called%20alumina%20and,various%20forms%20and%20applications"
+ },
+ "caustic": {
+  "n": "Wikipedia: Sodium hydroxide",
+  "q": "Sodium hydroxide, also known as caustic soda and, more generically, as lye,[2][3] is an inorganic compound with the formula NaOH.",
+  "u": "https://en.wikipedia.org/wiki/Sodium_hydroxide#:~:text=Sodium%20hydroxide%2C%20also%20known%20as%20caustic"
+ },
+ "soap": {
+  "n": "Wikipedia: Micelle",
+  "q": "A typical micelle in water forms an aggregate, with the hydrophilic \"head\" regions in contact with surrounding solvent, sequestering the hydrophobic single-tail regions in the micelle centre.",
+  "u": "https://en.wikipedia.org/wiki/Micelle#:~:text=A%20typical%20micelle%20in%20water%20forms,in%20the%20micelle%20centre"
+ },
+ "diffusion": {
+  "n": "Wikipedia: Vapor barrier",
+  "q": "A vapor barrier (or vapour barrier) is any material used for damp proofing, typically a plastic or foil sheet, that resists diffusion of moisture through the wall, floor, ceiling, or roof assemblies of buildings and of packaging to prevent interstitial condensation.",
+  "u": "https://en.wikipedia.org/wiki/Vapor_barrier#:~:text=A%20vapor%20barrier%20%28or%20vapour%20barrier%29,to%20prevent%20interstitial%20condensation"
+ },
+ "usgsli": {
+  "n": "US Geological Survey 2026: lithium, page 1",
+  "q": "Four brine operations in Argentina, seven mineral operations in Australia, one mineral operation in Brazil, two mineral operations in Canada, two brine operations Chile, nine mineral and six brine operations in China, two mineral operations in Mali, and five mineral operations in Zimbabwe accounted for the majority of world lithium production.",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf#page=1",
+  "p": 1
+ },
+ "usgsco": {
+  "n": "US Geological Survey 2026: cobalt, page 2",
+  "q": "Events, Trends, and Issues: Congo (Kinshasa) was the world’s leading source of mined cobalt and accounted for an estimated 73% of world total, followed by Indonesia, which accounted for 14%.",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf#page=2",
+  "p": 2
+ },
+ "usgsc": {
+  "n": "US Geological Survey 2026: graphite, page 1",
+  "q": "In 2025, China was the world’s leading natural graphite supplier, producing an estimated 82% of total world production.",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf#page=1",
+  "p": 1
+ },
+ "coart": {
+  "n": "Wikipedia: Cobalt",
+  "q": "Some 100,000 cobalt miners in Congo DRC use hand tools to dig hundreds of feet, with little planning and fewer safety measures, say workers and government and NGO officials, as well as The Washington Post reporters' observations on visits to isolated mines.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt#:~:text=Some%20100%2C000%20cobalt%20miners%20in%20Congo,visits%20to%20isolated%20mines"
+ },
+ "greenb": {
+  "n": "Wikipedia: Greenbushes mine",
+  "q": "It is the world's largest hard-rock lithium mine,[1][2] producing approximately 1.95 million tonnes (4.3 billion pounds) of lithium spodumene annually.",
+  "u": "https://en.wikipedia.org/wiki/Greenbushes_mine#:~:text=It%20is%20the%20world%27s%20largest%20hard%2Drock,of%20lithium%20spodumene%20annually"
+ },
+ "chuqui": {
+  "n": "Wikipedia: Chuquicamata",
+  "q": "Chuquicamata (/tʃuːkiːkəˈmɑːtə/ choo-kee-kə-MAH-tə; referred to as Chuqui for short) is the largest open pit copper mine in terms of excavated volume in the world.",
+  "u": "https://en.wikipedia.org/wiki/Chuquicamata#:~:text=referred%20to%20as%20Chuqui%20for%20short%29,volume%20in%20the%20world"
+ },
+ "chile": {
+  "n": "Wikipedia: Copper",
+  "q": "Chile, the world's largest copper producer, supplies the US with 70% of refined copper and alloy imports through 2024.",
+  "u": "https://en.wikipedia.org/wiki/Copper#:~:text=Chile%2C%20the%20world%27s%20largest%20copper%20producer,and%20alloy%20imports%20through"
+ },
+ "guinea": {
+  "n": "Wikipedia: Bauxite",
+  "q": "Guinea is the largest producer of bauxite, followed by Australia and China.",
+  "u": "https://en.wikipedia.org/wiki/Bauxite#:~:text=Guinea%20is%20the%20largest%20producer%20of,by%20Australia%20and%20China"
+ },
+ "kinsurf": {
+  "n": "Wikipedia: Chemical kinetics",
+  "q": "This means that the more finely divided a solid or liquid reactant the greater its surface area per unit volume and the more contact it with the other reactant, thus the faster the reaction.",
+  "u": "https://en.wikipedia.org/wiki/Chemical_kinetics#:~:text=This%20means%20that%20the%20more%20finely,the%20faster%20the%20reaction"
+ },
+ "dust": {
+  "n": "Wikipedia: Dust explosion",
+  "q": "To support rapid combustion, the dust must consist of very small particles with a high surface area to volume ratio, thereby making the collective or combined surface area of all the particles very large in comparison to a dust of larger particles.",
+  "u": "https://en.wikipedia.org/wiki/Dust_explosion#:~:text=To%20support%20rapid%20combustion%2C%20the%20dust,dust%20of%20larger%20particles"
+ },
+ "hemeiron": {
+  "n": "Wikipedia: Hemoglobin",
+  "q": "A heme group consists of an iron (Fe) ion held in a heterocyclic ring, known as a porphyrin.",
+  "u": "https://en.wikipedia.org/wiki/Hemoglobin#:~:text=A%20heme%20group%20consists%20of%20an,known%20as%20a%20porphyrin"
+ },
+ "ely": {
+  "n": "Wikipedia: Electrolyte",
+  "q": "The word electrolyte derives from Ancient Greek ήλεκτρο- (ēlectro-), prefix originally meaning amber but in modern contexts related to electricity, and λυτός (lytos), meaning \"able to be taken apart\".[7]",
+  "u": "https://en.wikipedia.org/wiki/Electrolyte#:~:text=The%20word%20electrolyte%20derives%20from%20Ancient,%22able%20to%20be%20taken"
+ },
+ "elydef": {
+  "n": "Wikipedia: Electrolyte",
+  "q": "A substance that dissociates into ions in solution or when molten acquires the capacity to conduct electricity.",
+  "u": "https://en.wikipedia.org/wiki/Electrolyte#:~:text=A%20substance%20that%20dissociates%20into%20ions,capacity%20to%20conduct%20electricity"
+ },
+ "nacl": {
+  "n": "Wikipedia: Electrolyte",
+  "q": "Molten salts can also be electrolytes as, for example, when sodium chloride is molten, the liquid conducts electricity.",
+  "u": "https://en.wikipedia.org/wiki/Electrolyte#:~:text=Molten%20salts%20can%20also%20be%20electrolytes,the%20liquid%20conducts%20electricity"
+ },
+ "enamel": {
+  "n": "Wikipedia: Vitreous enamel",
+  "q": "Enamel coatings applied to steel panels offer protection to the core material whether cladding road tunnels, underground stations, building superstructures or other applications.",
+  "u": "https://en.wikipedia.org/wiki/Vitreous_enamel#:~:text=Enamel%20coatings%20applied%20to%20steel%20panels,superstructures%20or%20other%20applications"
+ },
+ "metalhot": {
+  "n": "Wikipedia: Metal",
+  "q": "A metal (from Ancient Greek μέταλλον (métallon) 'mine, quarry, metal') is a material that, when polished or fractured, shows a lustrous appearance, and conducts electricity and heat relatively well.",
+  "u": "https://en.wikipedia.org/wiki/Metal#:~:text=A%20metal%20%28from%20Ancient%20Greek,and%20heat%20relatively%20well"
+ },
+ "metalshiny": {
+  "n": "Wikipedia: Metal",
+  "q": "Most metals are shiny and lustrous, at least when polished or fractured.",
+  "u": "https://en.wikipedia.org/wiki/Metal#:~:text=Most%20metals%20are%20shiny%20and%20lustrous,when%20polished%20or%20fractured"
+ },
+ "egg": {
+  "n": "Wikipedia: Denaturation (biochemistry)",
+  "q": "A classic example of denaturing in proteins comes from egg whites, which are typically largely egg albumins in water.",
+  "u": "https://en.wikipedia.org/wiki/Denaturation_(biochemistry)#:~:text=A%20classic%20example%20of%20denaturing%20in,egg%20albumins%20in%20water"
+ },
+ "elling": {
+  "n": "Wikipedia: Ellingham diagram",
+  "q": "The lower the position of a metal's line in the Ellingham diagram, the greater is the stability of its oxide.",
+  "u": "https://en.wikipedia.org/wiki/Ellingham_diagram#:~:text=The%20lower%20the%20position%20of%20a,stability%20of%20its%20oxide"
+ },
+ "diffanneal": {
+  "n": "Wikipedia: Atomic diffusion",
+  "q": "In chemical physics, atomic diffusion is a diffusion process whereby the random, thermally-activated movement of atoms in a solid results in the net transport of atoms.",
+  "u": "https://en.wikipedia.org/wiki/Atomic_diffusion#:~:text=In%20chemical%20physics%2C%20atomic%20diffusion%20is,net%20transport%20of%20atoms"
+ },
+ "diffequil": {
+  "n": "Wikipedia: Atomic diffusion",
+  "q": "In chemical physics, atomic diffusion is a diffusion process whereby the random, thermally-activated movement of atoms in a solid results in the net transport of atoms.",
+  "u": "https://en.wikipedia.org/wiki/Atomic_diffusion#:~:text=In%20chemical%20physics%2C%20atomic%20diffusion%20is,net%20transport%20of%20atoms"
+ },
+ "saloxlig": {
+  "n": "Wikipedia: Salicylaldoxime",
+  "q": "In this way the ligand is used as a recyclable extractant.",
+  "u": "https://en.wikipedia.org/wiki/Salicylaldoxime#:~:text=In%20this%20way%20the%20ligand%20is,as%20a%20recyclable%20extractant"
+ },
+ "drc63": {
+  "n": "Wikipedia: Cobalt",
+  "q": "The Democratic Republic of the Congo (DRC) currently produces 63% of the world's cobalt.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt#:~:text=The%20Democratic%20Republic%20of%20the%20Congo,of%20the%20world%27s%20cobalt"
+ },
+ "seiuse": {
+  "n": "Wikipedia: Solid electrolyte interphase",
+  "q": "The formation of the layer consumes lithium irreversibly and reduces first-cycle efficiency.",
+  "u": "https://en.wikipedia.org/wiki/Solid_electrolyte_interphase#:~:text=The%20formation%20of%20the%20layer%20consumes,and%20reduces%20first%2Dcycle%20efficiency"
+ },
+ "seirupt": {
+  "n": "Wikipedia: Solid electrolyte interphase",
+  "q": "Repeated rupture and reformation of the layer during cycling can also lead to the growth of needle-like lithium deposits known as dendrites, which can cause internal short circuits.",
+  "u": "https://en.wikipedia.org/wiki/Solid_electrolyte_interphase#:~:text=Repeated%20rupture%20and%20reformation%20of%20the,cause%20internal%20short%20circuits"
+ },
+ "co3o4": {
+  "n": "Wikipedia: Cobalt(II,III) oxide",
+  "q": "It is a black antiferromagnetic solid.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt(II,III)_oxide#:~:text=It%20is%20a%20black%20antiferromagnetic%20solid"
+ },
+ "cooair": {
+  "n": "Wikipedia: Cobalt(II,III) oxide",
+  "q": "Cobalt(II) oxide, CoO, converts to Co3O4 upon heating at around 600–700 °C (1,112–1,292 °F) in air.",
+  "u": "https://en.wikipedia.org/wiki/Cobalt(II,III)_oxide#:~:text=Cobalt%28II%29%20oxide%2C%20CoO%2C%20converts%20to,%C2%B0F%29%20in%20air"
+ },
+ "cocalc": {
+  "n": "Wikipedia: Cobalt(II) carbonate",
+  "q": "Heating the carbonate in air (calcining) is accompanied by partial oxidation:",
+  "u": "https://en.wikipedia.org/wiki/Cobalt(II)_carbonate#:~:text=Heating%20the%20carbonate%20in%20air%20%28calcining%29,accompanied%20by%20partial%20oxidation"
+ },
+ "ionbrittle": {
+  "n": "Wikipedia: Ductility",
+  "q": "The delocalized electrons allow metal atoms to slide past one another without being subjected to strong repulsive forces that would cause other materials to shatter.",
+  "u": "https://en.wikipedia.org/wiki/Ductility#:~:text=The%20delocalized%20electrons%20allow%20metal%20atoms,other%20materials%20to%20shatter"
+ },
+ "brittle2": {
+  "n": "Wikipedia: Ductility",
+  "q": "This brittleness primarily stems from their strong ionic or covalent bonds, which maintain the atoms in a rigid, densely packed arrangement.",
+  "u": "https://en.wikipedia.org/wiki/Ductility#:~:text=This%20brittleness%20primarily%20stems%20from%20their,rigid%2C%20densely%20packed%20arrangement"
+ },
+ "chalcshare": {
+  "n": "Wikipedia: Chalcopyrite",
+  "q": "Each sulfur anion is bonded to two copper atoms and two iron atoms.",
+  "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=Each%20sulfur%20anion%20is%20bonded%20to,and%20two%20iron%20atoms"
+ },
+ "lfpox": {
+  "n": "Wikipedia: Lithium iron phosphate battery",
+  "q": "2) and NMC, which release oxygen upon heating,[37][38] LFP generally has higher decomposition temperatures.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery#:~:text=and%20NMC%2C%20which%20release%20oxygen%20upon,has%20higher%20decomposition%20temperatures"
+ },
+ "lfpenergy": {
+  "n": "Wikipedia: Lithium iron phosphate battery",
+  "q": "The specific energy of LFP batteries is lower than that of other common lithium-ion battery types such as nickel manganese cobalt (NMC) and nickel cobalt aluminum (NCA).",
+  "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery#:~:text=The%20specific%20energy%20of%20LFP%20batteries"
+ },
+ "radcharge": {
+  "n": "Wikipedia: Ionic radius",
+  "q": "In general, ionic radius decreases with increasing positive charge and increases with increasing negative charge.",
+  "u": "https://en.wikipedia.org/wiki/Ionic_radius#:~:text=In%20general%2C%20ionic%20radius%20decreases%20with,with%20increasing%20negative%20charge"
+ },
+ "elyecond": {
+  "n": "Warwick University review: corrosion of battery foils",
+  "q": "These carbonates have low viscosity, poor electronic conductivity, good ionic conductivity and have relatively good chemical stability [39].",
+  "u": "https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04#:~:text=These%20carbonates%20have%20low%20viscosity%2C%20poor,relatively%20good%20chemical%20stability"
+ },
+ "mudbase": {
+  "n": "Wikipedia: Red mud",
+  "q": "Various stages of solid/liquid separation processes recycle as much sodium hydroxide as possible from the residue back into the Bayer Process, in order to reduce production costs and make the process as efficient as possible.",
+  "u": "https://en.wikipedia.org/wiki/Red_mud#:~:text=Various%20stages%20of%20solid%2Fliquid%20separation%20processes,as%20efficient%20as%20possible"
+ },
+ "dendr": {
+  "n": "Warwick University review: corrosion of battery foils",
+  "q": "Unfortunately, lithium metal does not plate and strip uniformly as a function of cycling and it forms dendrites at the electrode surface—as these grow, they may pierce the separator, coming into contact with the cathode and causing a potentially dangerous short circuit [39].",
+  "u": "https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04#:~:text=Unfortunately%2C%20lithium%20metal%20does%20not%20plate,potentially%20dangerous%20short%20circuit"
+ },
+ "so2red": {
+  "n": "Review: mining, extracting and recycling battery metals",
+  "q": "The reducing agent, like sodium meta-bisulfite (SMBS), will reduce the Co3+ ions to more soluble Co2+ ions [108].",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11396088/#:~:text=The%20reducing%20agent%2C%20like%20sodium%20meta%2Dbisulfite,ions%20to%20more%20soluble"
+ },
+ "cu99b": {
+  "n": "Wikipedia: Blister copper",
+  "q": "The purity of this product is 98%, it is known as blister because of the broken surface created by the escape of sulfur dioxide gas as blister copper pigs or ingots are cooled.",
+  "u": "https://en.wikipedia.org/wiki/Blister_copper#:~:text=The%20purity%20of%20this%20product%20is,or%20ingots%20are%20cooled"
+ },
+ "paper": {
+  "n": "Wikipedia: Paper",
+  "q": "Paper may be between 0.07 and 0.18 millimetres (0.0028 and 0.0071 in) thick.",
+  "u": "https://en.wikipedia.org/wiki/Paper#:~:text=Paper%20may%20be%20between%200.07%20and,and%200.0071%20in%29%20thick"
+ },
+ "cufoil7": {
+  "n": "Study: copper foil dissolving in battery electrolyte",
+  "q": "The measured ∼12 nm loss corresponds, on a purely geometric basis, to ∼0.2% of a typical 7–8 µm thick Cu foil used in commercial cells.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13556142/#:~:text=nm%20loss%20corresponds%2C%20on%20a%20purely,used%20in%20commercial%20cells"
+ },
+ "bakeT": {
+  "n": "iScience: Current and future lithium-ion battery manufacturing",
+  "q": "Current drying technology usually places the electrodes under a low-pressure environment with 60°C–150°C heating for over 12 h with the option of inert gas supply.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716/#:~:text=Current%20drying%20technology%20usually%20places%20the,of%20inert%20gas%20supply"
+ },
+ "inactive": {
+  "n": "Review: dry-made thick battery electrodes",
+  "q": "The limitation of materials innovation has shifted research attention to electrode design, particularly to thick and dense electrodes with high mass loadings, which can be applied to various battery systems such as lithium metal batteries (LMBs), all-solid-state batteries (ASSBs), and lithium–sulfur (Li–S) batteries.16,17 Thick and dense electrodes present a promising pathway to achieving higher gravimetric and volumetric energy densities by reducing inactive components such as current collectors and separators.18–20 For instance, transitioning from conventional electrode thicknesses (∼25 μm) to thick electrodes (∼200 μm) can increase the fraction of the cell occupied by active materials, thereby enhancing energy densities by reducing the stack count required in a battery pack (Fig. 1b).",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11950987/#:~:text=The%20limitation%20of%20materials%20innovation%20has,a%20battery%20pack%20%28Fig"
+ },
+ "liloss": {
+  "n": "Review: making battery cathode powders",
+  "q": "to compensate for the salt loss through evaporation at high temperatures.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12670365/#:~:text=to%20compensate%20for%20the%20salt%20loss,evaporation%20at%20high%20temperatures"
+ },
+ "lilist": {
+  "n": "Wikipedia: Lithium",
+  "q": "In 2025, world production from spodumene was around 290,000 t per annum outside the US, led by Australia at 92,000 t.",
+  "u": "https://en.wikipedia.org/wiki/Lithium#:~:text=world%20production%20from%20spodumene%20was%20around,Australia%20at%2092%2C000%20t"
+ },
+ "coppertab": {
+  "n": "US Geological Survey 2026: copper, page 2",
+  "q": "Mine production, 2025 estimate, thousand tonnes: Chile 5,300, world total 23,000 (23%).",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf#page=2",
+  "p": 2,
+  "t": 1
+ },
+ "bauxtab": {
+  "n": "US Geological Survey 2026: bauxite, page 2",
+  "q": "Bauxite mine production, 2025 estimate, thousand tonnes: Guinea 150,000, world total 440,000 (34%).",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf#page=2",
+  "p": 2,
+  "t": 1
+ },
+ "litab": {
+  "n": "US Geological Survey 2026: lithium, page 2",
+  "q": "Mine production, 2025, tonnes: Australia 92,000, world total 290,000 (32%). The US figure is left out of the total.",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf#page=2",
+  "p": 2,
+  "t": 1
+ },
+ "cotab": {
+  "n": "US Geological Survey 2026: cobalt, page 2",
+  "q": "Mine production, 2025 estimate, tonnes: Congo (Kinshasa) 230,000, world total 310,000 (74%).",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf#page=2",
+  "p": 2,
+  "t": 1
+ },
+ "qidashan": {
+  "n": "Wikipedia: Anshan",
+  "q": "Qidashan open cast iron ore mine, one of three large pits surrounding Anshan city",
+  "u": "https://en.wikipedia.org/wiki/Anshan#:~:text=Qidashan%20open%20cast%20iron%20ore%20mine,pits%20surrounding%20Anshan%20city"
+ },
+ "luobei": {
+  "n": "Science and Technology Daily (China): the Yunshan graphite mine",
+  "q": "That's the scene at the Yunshan Graphite Mining Area in Luobei county, Hegang city, Heilongjiang province, where 5G connectivity covers the entire open-pit mine like an invisible net.",
+  "u": "https://www.stdaily.com/web/English/2026-05/13/content_515342.html#:~:text=That%27s%20the%20scene%20at%20the%20Yunshan,like%20an%20invisible%20net"
+ },
+ "alfoilpat": {
+  "n": "Patent: aluminium foil for lithium battery electrodes (US 2020/0328426)",
+  "q": "For a corresponding embodiment of the aluminium foil, the latter has a thickness of 8 to 20 μm, preferably a maximum of 15 μm, in particular a maximum of 12 μm.",
+  "u": "https://patents.google.com/patent/US20200328426A1/en#:~:text=For%20a%20corresponding%20embodiment%20of%20the,a%20maximum%20of%2012"
+ },
+ "alfoilpat2": {
+  "n": "Patent: aluminium alloy foil for battery current collectors (CN 119895063)",
+  "q": "The thickness of the aluminum alloy foil for a battery collector according to the present invention is preferably 7 μm to 15 μm, more preferably 9 μm to 12 μm.",
+  "u": "https://patents.google.com/patent/CN119895063A/en#:~:text=The%20thickness%20of%20the%20aluminum%20alloy,more%20preferably%209"
+ },
+ "luobei2": {
+  "n": "Science and Technology Daily (China): the Yunshan graphite mine",
+  "q": "It's quiet at the world's largest intelligent graphite mine, where all-electric unmanned mining trucks travel steadily along the stepped mine roads, automatically handling loading, unloading and intelligent obstacle avoidance — all free of mechanical noises and human intervention.",
+  "u": "https://www.stdaily.com/web/English/2026-05/13/content_515342.html#:~:text=It%27s%20quiet%20at%20the%20world%27s%20largest,noises%20and%20human%20intervention"
+ },
+ "zhuthin": {
+  "n": "Zhu 2021, review of battery foils, page 5",
+  "q": "The thickness of Al foil current collector was reduced down to 10 μm in further development to achieve high energy density.",
+  "u": "/quote/zhuthin",
+  "p": 5,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhualloy": {
+  "n": "Zhu 2021, review of battery foils, page 5",
+  "q": "However, it is difficult to use Al for anodes because of the alloying reaction between Al and Li at low potentials close to 0 V vs.",
+  "u": "/quote/zhualloy",
+  "p": 5,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhucu": {
+  "n": "Zhu 2021, review of battery foils, page 7",
+  "q": "Though the dissolution of Cu at high potentials hinders Cu serving as the current collector for cathodes, the stable electrochemical behaviour of Cu at potentials below 3 V vs Li/Li+ as well as no alloying reactions with Li make Cu a good choice for current collectors at anodes because most anodes have low potentials.",
+  "u": "/quote/zhucu",
+  "p": 7,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhuskin": {
+  "n": "Zhu 2021, review of battery foils, page 4",
+  "q": "As shown in Fig. 2b, the passivation film consists of an air-formed Al2O3 layer with a thickness of 1.2–2.4 nm on the bottom and a thin layer of AlF3 with an estimated thickness of 1 nm on the top.",
+  "u": "/quote/zhuskin",
+  "p": 4,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhupass": {
+  "n": "Zhu 2021, review of battery foils, page 5",
+  "q": "The formation of passivation films on the Al surface enables Al to serve as the current collector for cathodes.",
+  "u": "/quote/zhupass",
+  "p": 5,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhubind": {
+  "n": "Zhu 2021, review of battery foils, page 4",
+  "q": "Polymeric binder, usually polyvinylidene difluoride (PVDF), is used to improve the integrity of the electrodes and adhesion between electrodes and current collectors.",
+  "u": "/quote/zhubind",
+  "p": 4,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhusides": {
+  "n": "Zhu 2021, review of battery foils, page 2",
+  "q": "Commercial current collectors are Al and Cu foils for cathodes and anodes, respectively [12].",
+  "u": "/quote/zhusides",
+  "p": 2,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhucu10": {
+  "n": "Zhu 2021, review of battery foils, page 9",
+  "q": "The Samsung 30Q LIB has a 10 μm Cu foil current collector, thinner than the Sony VTC5A (14 μm).",
+  "u": "/quote/zhucu10",
+  "p": 9,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhudead": {
+  "n": "Zhu 2021, review of battery foils, page 3",
+  "q": "Considering current collectors are essentially non-active materials in LIBs, reducing the thickness of current collectors can reduce the weight percentage and thus increase the energy density of LIBs.",
+  "u": "/quote/zhudead",
+  "p": 3,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
+ },
+ "zhangsep": {
+  "n": "Zhang 2007, review of separators, page 2",
+  "q": "The separator is a critical component in liquid electrolyte batteries, and is placed between the positive electrode and the negative electrode to prevent physical contact",
+  "u": "/quote/zhangsep",
+  "p": 2,
+  "d": "https://doi.org/10.1016/j.jpowsour.2006.10.065"
+ },
+ "zhangpore": {
+  "n": "Zhang 2007, review of separators, page 5",
+  "q": "Most of microporous polyolefin membranes used in Li-ion batteries have a thickness below 50 µm and an average pore size below 1 µm.",
+  "u": "/quote/zhangpore",
+  "p": 5,
+  "d": "https://doi.org/10.1016/j.jpowsour.2006.10.065"
+ },
+ "zhangpe": {
+  "n": "Zhang 2007, review of separators, page 3",
+  "q": "Nearly all microporous polymer membranes used in the current Li-ion batteries are based on semi-crystalline polyolefin materials, including polyethylene (PE) [3,4], polypropylene (PP)",
+  "u": "/quote/zhangpe",
+  "p": 3,
+  "d": "https://doi.org/10.1016/j.jpowsour.2006.10.065"
+ },
+ "zhangshut": {
+  "n": "Zhang 2007, review of separators, page 3",
+  "q": "For the PE–PP bilayer separators used currently in Li-ion batteries, they have ∼130 °C shutdown temperature and ∼165 °C melting temperature.",
+  "u": "/quote/zhangshut",
+  "p": 3,
+  "d": "https://doi.org/10.1016/j.jpowsour.2006.10.065"
+ },
+ "zhangtouch": {
+  "n": "Zhang 2007, review of separators, page 3",
+  "q": "Otherwise, the electrodes could come into direct contact and the resulting chemical reactions cause thermal runaway.",
+  "u": "/quote/zhangtouch",
+  "p": 3,
+  "d": "https://doi.org/10.1016/j.jpowsour.2006.10.065"
+ },
+ "zhangshrink": {
+  "n": "Zhang 2007, review of separators, page 3",
+  "q": "For example, the PE can shrink as much as 10% when exposed to a temperature of 120 °C for only 10 min.",
+  "u": "/quote/zhangshrink",
+  "p": 3,
+  "d": "https://doi.org/10.1016/j.jpowsour.2006.10.065"
+ },
+ "peledfirst": {
+  "n": "Peled 2017, review of the skin on the graphite, page 2",
+  "q": "On the first charge of a lithium-ion battery, there is a loss of capacity called the “irreversible capacity loss” (QIR) mainly needed for the formation of the SEI.",
+  "u": "/quote/peledfirst",
+  "p": 2,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "peledthick": {
+  "n": "Peled 2017, review of the skin on the graphite, page 11",
+  "q": "The typical thickness of the anode SEI in lithium and lithiumion batteries is in the range of 10–100 nm.",
+  "u": "/quote/peledthick",
+  "p": 11,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "peledlayer": {
+  "n": "Peled 2017, review of the skin on the graphite, page 2",
+  "q": "The layer acts as an interphase between the metal and the solution and has the properties of a solid electrolyte with high electronic resistivity.",
+  "u": "/quote/peledlayer",
+  "p": 2,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "peledheal": {
+  "n": "Peled 2017, review of the skin on the graphite, page 3",
+  "q": "The new anode surface, exposed to the electrolyte, immediately reacts with it to form a fresh thin protective film that slows further local corrosion.",
+  "u": "/quote/peledheal",
+  "p": 3,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "peledsalt": {
+  "n": "Peled 2017, review of the skin on the graphite, page 5",
+  "q": "LiF and Li2CO3 close to the electrode surface",
+  "u": "/quote/peledsalt",
+  "p": 5,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "peledtunnel": {
+  "n": "Peled 2017, review of the skin on the graphite, page 6",
+  "q": "calculated an SEI thickness of 45 ± 5Å on the carbon particles, consistent with the barrier thickness needed to prevent electron tunneling.",
+  "u": "/quote/peledtunnel",
+  "p": 6,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "xuwater": {
+  "n": "Xu 2004, review of battery electrolytes, page 12",
+  "q": "the P-F bond is rather labile toward hydrolysis by even trace amounts of moisture in nonaqueous solvents, producing a series of corrosive products (Scheme 5).",
+  "u": "/quote/xuwater",
+  "p": 12,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xudend": {
+  "n": "Xu 2004, review of battery electrolytes, page 3",
+  "q": "When dendrite growth pierces the separator and results in an internal short, thermal runaway and explosion ensue.",
+  "u": "/quote/xudend",
+  "p": 3,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xulic6": {
+  "n": "Xu 2004, review of battery electrolytes, page 27",
+  "q": "The most lithium-enriched intercalation compound of this family has a stoichiometry of LiC6",
+  "u": "/quote/xulic6",
+  "p": 27,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xuions": {
+  "n": "Xu 2004, review of battery electrolytes, page 16",
+  "q": "In liquid electrolytes, the transport of ions is realized via a two-step process: (1) the solvation and dissociation of ionic compounds (usually crystalline salts) by polar solvent molecules and (2) the migration of these solvated ions through the solvent media.",
+  "u": "/quote/xuions",
+  "p": 16,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xupull": {
+  "n": "Xu 2004, review of battery electrolytes, page 16",
+  "q": "During the solvation, the stability of the salt crystal lattice is energetically compensated by the coordination of solvent dipoles with the naked ions (especially cations); therefore, these ions should always migrate with a “solvation sheath” around them, which consists of a certain number of oriented solvent molecules.",
+  "u": "/quote/xupull",
+  "p": 16,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xufirst": {
+  "n": "Xu 2004, review of battery electrolytes, page 4",
+  "q": "(2) This reductive decomposition process occurs only during the first charge and is absent in the following cycles so that the carbonaceous anode can be cycled many times in the electrolyte, yielding stable capacity.",
+  "u": "/quote/xufirst",
+  "p": 4,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xusalt": {
+  "n": "Xu 2004, review of battery electrolytes, page 12",
+  "q": "Lithium Hexafluorophosphate (LiPF6) Among the numerous salts vying for lithium/ lithium ion batteries, LiPF6 was the obvious winner and was eventually commercialized.",
+  "u": "/quote/xusalt",
+  "p": 12,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xuproton": {
+  "n": "Xu 2004, review of battery electrolytes, page 5",
+  "q": "the strongly oxidizing cathodes (transition metal based oxides) rules out the use of any solvents that have active protons despite their excellent power in solvating salts",
+  "u": "/quote/xuproton",
+  "p": 5,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xual": {
+  "n": "Xu 2004, review of battery electrolytes, page 12",
+  "q": "the role of Al as a cathode substrate in the lithium-based battery industry is hard to replace, due to its light weight, resistance to oxidation at high potential, excellent processability, and low cost.",
+  "u": "/quote/xual",
+  "p": 12,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "xurock": {
+  "n": "Xu 2004, review of battery electrolytes, page 3",
+  "q": "Schematic description of a “(lithium ion) rocking-chair” cell that employs graphitic carbon as anode and transition metal oxide as cathode.",
+  "u": "/quote/xurock",
+  "p": 3,
+  "d": "https://doi.org/10.1021/cr030203g"
+ },
+ "antcalc": {
+  "n": "Antolini 2004, review of lithium cobalt oxide, page 2",
+  "q": "Solid state synthesis is a simple and inexpensive method of producing a ceramic powder, the precursor being simply ground and mixed together before being calcined at 850–900 °C.",
+  "u": "/quote/antcalc",
+  "p": 2,
+  "d": "https://doi.org/10.1016/j.ssi.2004.04.003"
+ },
+ "antevap": {
+  "n": "Antolini 2004, review of lithium cobalt oxide, page 1",
+  "q": "The prolonged calcination at elevated temperatures causes the inevitable coarsening of the powder and the evaporation of lithium species, which significantly impair the electrochemical properties of the product.",
+  "u": "/quote/antevap",
+  "p": 1,
+  "d": "https://doi.org/10.1016/j.ssi.2004.04.003"
+ },
+ "antlayer": {
+  "n": "Antolini 2004, review of lithium cobalt oxide, page 2",
+  "q": "layered structure, in which Co and Li planes alternate in the ABCABC oxygen stacking",
+  "u": "/quote/antlayer",
+  "p": 2,
+  "d": "https://doi.org/10.1016/j.ssi.2004.04.003"
+ },
+ "antmixed": {
+  "n": "Antolini 2004, review of lithium cobalt oxide, page 2",
+  "q": "the structure of LT-LiCoO2 is not ideally layered, and 6% of the cobalt ions resides in the octahedral (8a) sites of the lithium layers.",
+  "u": "/quote/antmixed",
+  "p": 2,
+  "d": "https://doi.org/10.1016/j.ssi.2004.04.003"
+ },
+ "antstart": {
+  "n": "Antolini 2004, review of lithium cobalt oxide, page 1",
+  "q": "Using this method, owing to insufficient mixing and the low reactivity of the starting materials, calcination at 850–900 °C for several hours is required to synthesize LiCoO2.",
+  "u": "/quote/antstart",
+  "p": 1,
+  "d": "https://doi.org/10.1016/j.ssi.2004.04.003"
+ },
+ "antpush": {
+  "n": "Antolini 2004, review of lithium cobalt oxide, page 6",
+  "q": "In layered LiCoO2, removal of lithium ions upon electrochemical cycling decreases the electrostatic shielding between O–Co–O sheets which leads to an increase in c/a ratio from 4.99 at full Li content to 5.13 in Li0.5CoO2 [81].",
+  "u": "/quote/antpush",
+  "p": 6,
+  "d": "https://doi.org/10.1016/j.ssi.2004.04.003"
+ },
+ "bofref": {
+  "n": "Bank of Finland, July 2026, on the IEA's minerals report",
+  "q": "China is the largest or second-largest refiner of key critical materials, including lithium (74 %), cobalt (76 %), battery-grade graphite (94 %), copper (47 %) and nickel (31 %).",
+  "u": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/#:~:text=China%20is%20the%20largest%20or%20second%2Dlargest,%25%29%20and%20nickel"
+ },
+ "bofmine": {
+  "n": "Bank of Finland, July 2026, on the IEA's minerals report",
+  "q": "For example, China’s global share of copper, cobalt and nickel ore production is only 2–8 %, though Chinese firms own many mines abroad.",
+  "u": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/#:~:text=For%20example%2C%20China%E2%80%99s%20global%20share%20of,own%20many%20mines%20abroad"
+ },
+ "usgscoref": {
+  "n": "US Geological Survey 2026: cobalt, page 2",
+  "q": "China remained the world leading producer of refined cobalt and the world leading consumer, primarily for the lithium-ion battery industry.",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf#page=2",
+  "p": 2
+ },
+ "ganfeng": {
+  "n": "Wikipedia: Ganfeng Lithium",
+  "q": "It is the largest lithium salt producer in China and the third largest in the world,[3] as well as the second largest lithium processor in the world (after the Chilean Sociedad Química y Minera).",
+  "u": "https://en.wikipedia.org/wiki/Ganfeng_Lithium#:~:text=It%20is%20the%20largest%20lithium%20salt,%28after%20the%20Chilean%20Sociedad"
+ },
+ "xinyu": {
+  "n": "Wikipedia: Ganfeng Lithium",
+  "q": "It was founded by Li Liangbin in 2000 and is headquartered in Xinyu, Jiangxi.",
+  "u": "https://en.wikipedia.org/wiki/Ganfeng_Lithium#:~:text=It%20was%20founded%20by%20Li%20Liangbin,headquartered%20in%20Xinyu%2C%20Jiangxi"
+ },
+ "guixi": {
+  "n": "Wikipedia: Jiangxi Copper",
+  "q": "Guixi Smelter: Located near Dexing, the Guixi Smelter is the only copper smelting facility in the world with annual production capacity exceeding one million tons per plant.",
+  "u": "https://en.wikipedia.org/wiki/Jiangxi_Copper#:~:text=Guixi%20Smelter%3A%20Located%20near%20Dexing%2C%20the,million%20tons%20per%20plant"
+ },
+ "guixipic": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: Guixi Smelter of Jiangxi Copper Corporation, 27 December 2016.",
+  "u": "https://commons.wikimedia.org/wiki/File:201612_Guixi_Smelter_of_Jiangxi_Copper_Corporation.jpg#:~:text=From%20the%20photo%27s%20page%3A%20Guixi%20Smelter,Copper%20Corporation%2C%2027%20December",
+  "t": 1
+ },
+ "altab": {
+  "n": "US Geological Survey 2026: aluminium, page 2",
+  "q": "Smelter production, 2025 estimate, thousand tonnes: China 45,000, world total 74,000 (61%).",
+  "u": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf#page=2",
+  "p": 2,
+  "t": 1
+ },
+ "alpower": {
+  "n": "Wikipedia: Aluminium",
+  "q": "Aluminium production is energy-intense, pushing producers to locate smelters in places where electric power is abundant and inexpensive.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium#:~:text=Aluminium%20production%20is%20energy%2Dintense%2C%20pushing%20producers,is%20abundant%20and%20inexpensive"
+ },
+ "alpic": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "Translated from the photo's Russian title: Shop of electrolysis baths for smelting aluminium at a current of 400 kA, in the Yulian industrial park in the city of Gongyi (China). Dated 5 July 2008.",
+  "u": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%85_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D0%B7%D0%BD%D1%8B%D1%85_%D0%B2%D0%B0%D0%BD%D0%BD_%D0%B4%D0%BB%D1%8F_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D0%B2%D0%BA%D0%B8_%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D1%8F_%D1%81_%D1%81%D0%B8%D0%BB%D0%BE%D0%B9_%D1%82%D0%BE%D0%BA%D0%B0_400_%D0%9A%D0%90_%D0%B2_%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE-%D0%B8%D0%BD%D0%BD%D0%BE%D0%B2%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5_%22%D0%AE%D0%B9%D0%BB%D1%8F%D0%BD%D1%8C%22_%D0%B2_%D0%B3._%D0%93%D1%83%D0%BD%D1%8A%D0%B8_(%D0%9A%D0%B8%D1%82%D0%B0%D0%B9).jpg#:~:text=Translated%20from%20the%20photo%27s%20Russian%20title,%28China%29.%20Dated%205%20July",
+  "t": 1
+ },
+ "ieachain": {
+  "n": "International Energy Agency 2026: making electric cars and batteries",
+  "q": "In 2025, China accounted for 70% of electric car production and over 80% of battery cell production, as well as about 85% of global production of cathode active material (CAM) and more than 90% of production of anode active material (AAM) used in electric car batteries.",
+  "u": "https://www.iea.org/reports/global-ev-outlook-2026/manufacturing-and-trade#:~:text=China%20accounted%20for%2070%25%20of%20electric,in%20electric%20car%20batteries"
+ },
+ "ieacluster": {
+  "n": "International Energy Agency 2026: making electric cars and batteries",
+  "q": "The concentration of both demand for and production of EVs and batteries in China has created a tightly clustered supply chain, all the way from critical mineral refining and component production to battery and EV manufacturing.",
+  "u": "https://www.iea.org/reports/global-ev-outlook-2026/manufacturing-and-trade#:~:text=The%20concentration%20of%20both%20demand%20for"
+ },
+ "ieause": {
+  "n": "International Energy Agency 2026: electric car batteries",
+  "q": "Regionally, EV battery deployment1 expanded in China (60% of global) and the European Union (almost 15%) in 2025, while it stagnated in the United States (10%).",
+  "u": "https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries#:~:text=Regionally%2C%20EV%20battery,in%20the%20United%20States"
+ },
+ "huayou": {
+  "n": "Wikipedia: Huayou Cobalt",
+  "q": "These units collectively contribute to various aspects of the industrial ecosystem related to new energy lithium batteries, including cobalt and nickel mineral development, refining processes, Li-ion battery cathode material production, as well as reusing and recycling.",
+  "u": "https://en.wikipedia.org/wiki/Huayou_Cobalt#:~:text=These%20units%20collectively%20contribute%20to%20various,as%20reusing%20and%20recycling"
+ },
+ "quzhou": {
+  "n": "Wikipedia: Huayou Cobalt",
+  "q": "On June 27, 2012, the construction of Huayou's cobalt new material project with an annual capacity of 10,000 tons in Huayou Quzhou commenced.",
+  "u": "https://en.wikipedia.org/wiki/Huayou_Cobalt#:~:text=the%20construction%20of%20Huayou%27s%20cobalt%20new,in%20Huayou%20Quzhou%20commenced"
+ },
+ "catlhq": {
+  "n": "Wikipedia: CATL",
+  "q": "It is headquartered in Ningde, Fujian province, where it maintains its flagship manufacturing hub.",
+  "u": "https://en.wikipedia.org/wiki/CATL#:~:text=It%20is%20headquartered%20in%20Ningde%2C%20Fujian,its%20flagship%20manufacturing%20hub"
+ },
+ "catlbig": {
+  "n": "Wikipedia: Ningde",
+  "q": "CATL (寧德時代), the world's biggest lithium-ion batteries manufacturer has its headquarters and production lines located in the Jiaocheng district of Ningde.",
+  "u": "https://en.wikipedia.org/wiki/Ningde#:~:text=the%20world%27s%20biggest%20lithium%2Dion%20batteries%20manufacturer,Jiaocheng%20district%20of%20Ningde"
+ },
+ "catlde": {
+  "n": "Wikipedia: CATL",
+  "q": "CATL operates fifteen battery manufacturing plants worldwide, in five countries:[55] China (Guiyang, Jining, Liyang, Luoyang, Ningde, Nanhui New City, Xiamen, Xining, Yibin, Yichun, Zhaoqing), Germany (Arnstadt), Hungary (Debrecen), Indonesia (Karawang), and Spain (Figueruelas).",
+  "u": "https://en.wikipedia.org/wiki/CATL#:~:text=CATL%20operates%20fifteen%20battery%20manufacturing%20plants,%28Karawang%29%2C%20and%20Spain%20%28Figueruelas%29"
+ },
+ "catlpic": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: CATL Arnstadt, 28 November 2021.",
+  "u": "https://commons.wikimedia.org/wiki/File:CATL_Arnstadt.jpg#:~:text=From%20the%20photo%27s%20page%3A%20CATL%20Arnstadt%2C%2028%20November",
+  "t": 1
+ },
+ "coulomb": {
+  "n": "Wikipedia: Coulomb's law",
+  "q": "The law states that the magnitude, or absolute value, of the attractive or repulsive electrostatic force between two point charges is directly proportional to the product of the magnitudes of their charges and inversely proportional to the square of the distance between them.",
+  "u": "https://en.wikipedia.org/wiki/Coulomb's_law#:~:text=The%20law%20states%20that%20the%20magnitude,the%20distance%20between%20them"
+ },
+ "intercalis": {
+  "n": "Wikipedia: Intercalation (chemistry)",
+  "q": "Intercalation is the reversible inclusion or insertion of a molecule (or ion) into layered materials with layered structures.",
+  "u": "https://en.wikipedia.org/wiki/Intercalation_(chemistry)#:~:text=Intercalation%20is%20the%20reversible%20inclusion%20or,materials%20with%20layered%20structures"
+ },
+ "grgraph": {
+  "n": "Wikipedia: Graphite",
+  "q": "It stems from γράφειν (\"graphein\"), meaning to write or draw in Ancient Greek.",
+  "u": "https://en.wikipedia.org/wiki/Graphite#:~:text=It%20stems%20from,draw%20in%20Ancient%20Greek"
+ },
+ "bauxfound": {
+  "n": "Wikipedia: Bauxite",
+  "q": "The origin of the name stems from its discovery in 1821 by the French geologist Pierre Berthier near the village of Les Baux in Provence, Southern France.",
+  "u": "https://en.wikipedia.org/wiki/Bauxite#:~:text=The%20origin%20of%20the%20name%20stems,in%20Provence%2C%20Southern%20France"
+ },
+ "koboldgame": {
+  "n": "Wikipedia: Kobold",
+  "q": "Kobolds also appear in many modern fantasy-themed games like Clash of Clans and Hearthstone, usually as a low-power or low-level enemy.",
+  "u": "https://en.wikipedia.org/wiki/Kobold#:~:text=Kobolds%20also%20appear%20in%20many%20modern,low%2Dpower%20or%20low%2Dlevel%20enemy"
+ },
+ "koboldja": {
+  "n": "Wikipedia: Kobold",
+  "q": "Thus, unsurprisingly, later writers have continued referring to mine spirits as \"kobolds\" or considered \"kobold\" to be both house spirit and mine spirit in a wider sense[95] (cf. § Literary references, § Fantasy novels and anime).",
+  "u": "https://en.wikipedia.org/wiki/Kobold#:~:text=Thus%2C%20unsurprisingly%2C%20later%20writers%20have%20continued,Fantasy%20novels%20and%20anime%29"
+ },
+ "sitetra": {
+  "n": "Wikipedia: Silicate mineral",
+  "q": "In most silicate minerals, silicon is tetrahedral, being surrounded by four oxides.",
+  "u": "https://en.wikipedia.org/wiki/Silicate_mineral#:~:text=In%20most%20silicate%20minerals%2C%20silicon%20is,surrounded%20by%20four%20oxides"
+ },
+ "rockshare": {
+  "n": "Mining (journal), 2026: the lithium industry of Western Australia",
+  "q": "Hard-rock production dominates with a 65% share of global production in 2024.",
+  "u": "https://www.mdpi.com/2673-6489/6/3/65#:~:text=Hard%2Drock%20production%20dominates%20with%20a%2065%25,of%20global%20production%20in"
+ },
+ "uyunimirror": {
+  "n": "Wikipedia: Salar de Uyuni",
+  "q": "Following rain, a thin layer of dead calm water transforms the flat into the world's largest mirror, 129 km (80 miles) across.",
+  "u": "https://en.wikipedia.org/wiki/Salar_de_Uyuni#:~:text=Following%20rain%2C%20a%20thin%20layer%20of,largest%20mirror%2C%20129%20km"
+ },
+ "phli_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: Spodumene. Locality: Walnut Hill Pegmatite Prospect, Huntington, Hampshire County, Massachusetts, USA. “A LARGE, 660-gram single, sharply terminated crystal of spodumene”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Spodumene-usa59abg.jpg#:~:text=A%20LARGE%2C%20660%2Dgram%20single%2C%20sharply,crystal%20of%20spodumene",
+  "t": 1
+ },
+ "phli_m": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Pieces of Lithium metal from the Dennis s.k collection”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Limetal.JPG#:~:text=Pieces%20of%20Lithium%20metal%20from,Dennis%20s.k%20collection",
+  "t": 1
+ },
+ "phco_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: Heterogenite, Chrysocolla. Locality: L'Etoile du Congo Mine, Lubumbashi, Democratic Republic of Congo. “warty-looking (in an attractive way!) black heterogenite, bubbled up richly upon a crust of bright blue chrysocolla”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Heterogenite-Chrysocolla-131666.jpg#:~:text=warty%2Dlooking%20%28in%20an%20attractive%20way%21%29,bright%20blue%20chrysocolla",
+  "t": 1
+ },
+ "phco_m": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Cobalt, Piece of an electrolytically made plate, 99.9 % pure”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Kobalt_13g.jpg#:~:text=Cobalt%2C%20Piece%20of%20an%20electrolytically,99.9%20%25%20pure",
+  "t": 1
+ },
+ "phc_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: Graphite. Locality: Old Beneis Farm, Marlborough, New Hampshire, USA. “A large, solid mass of elemental carbon or graphite”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg#:~:text=A%20large%2C%20solid%20mass%20of,carbon%20or%20graphite",
+  "t": 1
+ },
+ "phcu_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: Chalcopyrite. Locality: Ballard Mine, Baxter Springs, Kansas, USA. “An old Treece chalcopyrite specimen”, “with very sharp, bright brassy crystals to one centimeter”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Chalcopyrite-199453.jpg#:~:text=An%20old%20Treece%20chalcopyrite%20specimen",
+  "t": 1
+ },
+ "phcu_m": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Continuous casting copper disc (99.95% pure), macro etched, ∅ ≈83 mm.”",
+  "u": "https://commons.wikimedia.org/wiki/File:Cu-Scheibe.JPG#:~:text=Continuous%20casting%20copper%20disc%20%2899.95%25,%E2%88%85%20%E2%89%8883%20mm",
+  "t": 1
+ },
+ "phal_o": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “bauxite (hérault)”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Bauxite_h%C3%A9rault.JPG#:~:text=bauxite%20%28h%C3%A9rault%29",
+  "t": 1
+ },
+ "phal_m": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Aluminium ingot”.",
+  "u": "https://commons.wikimedia.org/wiki/File:Lingot_aluminium.jpg#:~:text=Aluminium%20ingot",
+  "t": 1
+ },
+ "phuyuni": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Salar de Uyuni-5”, by Otávio Nogueira.",
+  "u": "https://commons.wikimedia.org/wiki/File:Salar_de_Uyuni-5_(53641294827).jpg#:~:text=Salar%20de%20Uyuni%2D5",
+  "t": 1
+ },
+ "chryso": {
+  "n": "Wikipedia: Chrysocolla",
+  "q": "Chrysocolla (/ˌkrɪsəˈkɒlə/ KRIS-ə-KOL-ə) is a hydrous copper phyllosilicate mineral and mineraloid with the formula Cu",
+  "u": "https://en.wikipedia.org/wiki/Chrysocolla#:~:text=is%20a%20hydrous%20copper%20phyllosilicate%20mineral,with%20the%20formula%20Cu"
+ },
+ "hintau": {
+  "n": "Wikipedia: Australia",
+  "q": "Australia is sometimes considered the world's largest island[126] and is often dubbed the \"island continent\".[127] It has 35,877 km (22,293 mi) of coastline (excluding all offshore islands),[125] and claims an exclusive economic zone of 8,148,250 square kilometres (3,146,060 sq mi).",
+  "u": "https://en.wikipedia.org/wiki/Australia#:~:text=Australia%20is%20sometimes%20considered%20the%20world%27s,exclusive%20economic%20zone%20of"
+ },
+ "hintdrc": {
+  "n": "Wikipedia: Democratic Republic of the Congo",
+  "q": "The Democratic Republic of the Congo (DRC),[b] also known as the DR Congo, or Congo-Kinshasa,[c] and formerly named Zaire,[d] is a country in Central Africa.",
+  "u": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo#:~:text=The%20Democratic%20Republic%20of%20the%20Congo,country%20in%20Central%20Africa"
+ },
+ "hintdrceq": {
+  "n": "Wikipedia: Democratic Republic of the Congo",
+  "q": "It straddles the Equator, with one-third to the north and two-thirds to the south.",
+  "u": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo#:~:text=It%20straddles%20the%20Equator%2C%20with%20one%2Dthird,two%2Dthirds%20to%20the%20south"
+ },
+ "hintcl": {
+  "n": "Wikipedia: Chile",
+  "q": "A long and narrow coastal Southern Cone country on the west side of the Andes Mountains, Chile stretches over 4,300 km (2,670 mi) north to south, but only 350 km (217 mi) at its widest point east to west[103] and 64 km (40 mi) at its narrowest point east to west, with an average width of 175 km (109 mi).",
+  "u": "https://en.wikipedia.org/wiki/Chile#:~:text=A%20long%20and%20narrow%20coastal%20Southern,width%20of%20175%20km"
+ },
+ "hintgn": {
+  "n": "Wikipedia: Guinea",
+  "q": "Guinea,[a] officially the Republic of Guinea,[b] is a coastal country located in West Africa.",
+  "u": "https://en.wikipedia.org/wiki/Guinea#:~:text=officially%20the%20Republic%20of,located%20in%20West%20Africa"
+ },
+ "hintgnsize": {
+  "n": "Wikipedia: Guinea",
+  "q": "At the census held on 1 July 2025, Guinea had a population of over 17.5 million and an area of 245,857 square kilometres (94,926 sq mi).",
+  "u": "https://en.wikipedia.org/wiki/Guinea#:~:text=At%20the%20census%20held%20on%201,of%20245%2C857%20square%20kilometres"
+ },
+ "hintcn": {
+  "n": "Wikipedia: China",
+  "q": "China,[f] officially the People's Republic of China (PRC),[g] is a country in East Asia.",
+  "u": "https://en.wikipedia.org/wiki/China#:~:text=officially%20the%20People%27s%20Republic%20of%20China,country%20in%20East%20Asia"
+ },
+ "kilnfuse": {
+  "n": "Fosu and others 2021, Materials: heating spodumene concentrate",
+  "q": "At 1050 °C, melting and agglomeration of spodumene with impurities are observed (Figure 7h).",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658623/#:~:text=At%201050%20%C2%B0C%2C%20melting%20and%20agglomeration,impurities%20are%20observed%20%28Figure"
+ },
+ "kilncap": {
+  "n": "Fosu and others 2021, Materials: heating spodumene concentrate",
+  "q": "SEM and spot elemental determination of powdered (a–d) and polished sample (e–h) residues obtained after concentrate treatment in air at 900 °C (a,e), 950 °C (b,f), 1000 °C (c,g), 1050 °C (d,h) and melting and agglomeration occurring in square ”A” (i).",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658623/#:~:text=SEM%20and%20spot%20elemental%20determination%20of,in%20square%20%E2%80%9DA%E2%80%9D%20%28i%29"
+ },
+ "kilnspots": {
+  "n": "Fosu and others 2021, Materials: heating spodumene concentrate",
+  "q": "We observe several regions of dark and light grey as well as dotted white regions with each coloration corresponding to a mineral phase which are fused together in Figure 7i due to melting.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658623/#:~:text=We%20observe%20several%20regions%20of%20dark,due%20to%20melting"
+ },
+ "mixsettle": {
+  "n": "Wikipedia: Mixer-settler",
+  "q": "A mixer settler consists of a first stage that mixes the phases together followed by a quiescent settling stage that allows the phases to separate by gravity.",
+  "u": "https://en.wikipedia.org/wiki/Mixer-settler#:~:text=A%20mixer%20settler%20consists%20of%20a,to%20separate%20by%20gravity"
+ },
+ "settlecalm": {
+  "n": "Wikipedia: Mixer-settler",
+  "q": "The settler is a calm pool downstream of the mixer where the liquids are allowed to separate by gravity.",
+  "u": "https://en.wikipedia.org/wiki/Mixer-settler#:~:text=The%20settler%20is%20a%20calm%20pool,to%20separate%20by%20gravity"
+ },
+ "heme4n": {
+  "n": "Wikipedia: Hemoglobin",
+  "q": "The iron ion, which is the site of oxygen binding, coordinates with the four nitrogen atoms in the center of the ring, which all lie in one plane.",
+  "u": "https://en.wikipedia.org/wiki/Hemoglobin#:~:text=The%20iron%20ion%2C%20which%20is%20the,lie%20in%20one%20plane"
+ },
+ "sepphoto": {
+  "n": "Hwang and others 2024, Polymers: how separators shrink in heat",
+  "q": "(c) Thermal shrinkage: photographs of the bare PP separator and PAA/Al2O3-coated separators after heat treatment at 150 °C for 0.5 h.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436061/#:~:text=%28c%29%20Thermal%20shrinkage%3A%20photographs%20of%20the,%C2%B0C%20for%200.5%20h"
+ },
+ "sephalf": {
+  "n": "Hwang and others 2024, Polymers: how separators shrink in heat",
+  "q": "To measure the rate at which the separators underwent thermal shrinkage at high temperatures, we exposed the separators to a high temperature for half an hour.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436061/#:~:text=To%20measure%20the%20rate%20at%20which,for%20half%20an%20hour"
+ },
+ "blackabs": {
+  "n": "Wikipedia: Black",
+  "q": "Black is a color[2] that results from the absence or complete absorption of visible light.",
+  "u": "https://en.wikipedia.org/wiki/Black#:~:text=Black%20is%20a,absorption%20of%20visible%20light"
+ },
+ "ivctdef": {
+  "n": "Wikipedia: Intervalence charge transfer",
+  "q": "In chemistry, intervalence charge transfer, often abbreviated IVCT or even IT, is a type of charge-transfer band that is associated with mixed valence compounds.",
+  "u": "https://en.wikipedia.org/wiki/Intervalence_charge_transfer#:~:text=In%20chemistry%2C%20intervalence%20charge%20transfer%2C%20often,with%20mixed%20valence%20compounds"
+ },
+ "quickf": {
+  "n": "Wikipedia: Quicklime",
+  "q": "Calcium oxide is usually made by the thermal decomposition of materials, such as limestone or seashells, that contain calcium carbonate (CaCO3; mineral calcite) in a lime kiln.",
+  "u": "https://en.wikipedia.org/wiki/Quicklime#:~:text=Calcium%20oxide%20is%20usually%20made%20by,in%20a%20lime%20kiln"
+ },
+ "pondnext": {
+  "n": "Wikipedia: Lithium carbonate",
+  "q": "The supernatant, with ever increasing concentration of dissolved solids, is transferred successively to the sylvinite (sodium potassium chloride) pan, the carnallite (potassium magnesium chloride) pan and finally a pan designed to maximize the concentration of lithium chloride.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_carbonate#:~:text=The%20supernatant%2C%20with%20ever%20increasing%20concentration,concentration%20of%20lithium%20chloride"
+ },
+ "pondsalt": {
+  "n": "Wikipedia: Lithium carbonate",
+  "q": "In the first pan, halite (sodium chloride or common salt) crystallizes.",
+  "u": "https://en.wikipedia.org/wiki/Lithium_carbonate#:~:text=In%20the%20first%20pan%2C%20halite%20%28sodium,or%20common%20salt%29%20crystallizes"
+ },
+ "pondphoto": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "A natural-color HLS time series of Chile’s Salar de Atacama spanning from March 3, 2025 to February 21, 2026, revealing the evaporation and shifting colors of its lithium ponds over time.",
+  "u": "https://commons.wikimedia.org/wiki/File:Lithium_Ponds_of_Chile%27s_Salar_de_Atacama_(SVS15006).jpg#:~:text=A%20natural%2Dcolor%20HLS%20time%20series%20of,lithium%20ponds%20over%20time"
+ },
+ "acidox": {
+  "n": "Wikipedia: Basic oxide",
+  "q": "A basic oxide can either react with water to form a base, or with an acid to form a salt and water in a neutralization reaction.",
+  "u": "https://en.wikipedia.org/wiki/Basic_oxide#:~:text=A%20basic%20oxide%20can%20either%20react,in%20a%20neutralization%20reaction"
+ }
+}

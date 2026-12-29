@@ -1,0 +1,19 @@
+# other people's copyrighted papers and saved web pages
+papers/
+sources/cache/
+sources/papers_marked/
+sources/marks.json
+sources/pages.json
+# Python libraries, installed separately
+sources/lib/
+__pycache__/
+# personal working notes, backups and debug edits
+HANDOFF.md
+old/
+edits.json
+# made by the build
+src/index2.html
+src/debug.html
+test/*.html
+# full-size photos and alternatives that are not in the game
+sources/photos/

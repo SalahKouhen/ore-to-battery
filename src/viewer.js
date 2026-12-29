@@ -1,0 +1,74 @@
+/* ---------- drawing the atoms ---------- */
+const partsOf=ty=>MOL[ty]?(MOL[ty].p||MOL[ty]):[[ty,0,0]];
+function worldAt(id,b){const w=new World();if(b==='hint'){(HINT[id]||SC[id].b[0][1])(w);w.t={};Object.values(w.z).forEach(z=>z[5]='');return w}if(b==='a'){const L=loopOf(id),z=buildW(L,L.length-1);L.forEach((_,i)=>{const y=buildW(L,i);for(const k in y.t)z.t[k+i]=y.t[k]});return z}SC[id].b.slice(0,b+1).forEach((x,i)=>{w.beat=i;x[1]&&x[1](w)});return w}
+const Stage=cv=>{const g=cv.getContext('2d');let live={},w=null,raf=0,last=0,sc='',sb=-1,t3=0,cy=null;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const along=(pts,u)=>{const L=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1])),T=L.reduce((a,c)=>a+c,0);let d=(u%1)*T;for(let i=0;i<L.length;i++){if(d<=L[i]){const q=d/(L[i]||1);return[pts[i][0]+(pts[i+1][0]-pts[i][0])*q,pts[i][1]+(pts[i+1][1]-pts[i][1])*q]}d-=L[i]}return pts[pts.length-1]};
+ const text=(s,x,y,z,c='#fff',a='center')=>{g.font=`500 ${z}px Rubik,system-ui,sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y)};
+ const atom=(e,x,y)=>{const[c,r]=EL[e];g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.lineWidth=2.5;g.strokeStyle='#0a1030';g.stroke();g.beginPath();g.arc(x-r*.48,y-r*.55,r*.17,0,7);g.fillStyle='#ffffff90';g.fill();text(e==='e'?'−':e,x,y+1,e==='e'?22:r*.95,/^(Li|C|Co|Fe|N)$/.test(e)?'#fff':'#0a1030')};
+ /* one graphite sheet in three dimensions: seen from above, the camera swings down to the side, waits, and swings back */
+ const HX=(()=>{const a=66,P=[],B=[];for(let j=-4;j<=4;j++)for(let k=-5;k<=5;k++){const x=k*a*1.732+(j&1?a*.866:0),y=j*a*1.5;[[x,y-a/2],[x,y+a/2]].forEach(p=>Math.abs(p[0])<400&&Math.abs(p[1])<235&&P.push(p))}P.forEach((p,i)=>P.forEach((q,j)=>j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<a*1.1&&B.push([i,j])));const n=P.map((_,i)=>B.filter(b=>b.includes(i)).length),ok=i=>n[i]>1,m=[];const Z=P.filter((p,i)=>ok(i)&&(m[i]=m.filter(x=>x!==undefined).length,1));return{P:Z,B:B.filter(b=>b.every(ok)).map(b=>b.map(i=>m[i]))}})();
+ function hex3(t){const e=(t-t3)/1000,m=u=>{u=cl(u);return u*u*(3-2*u)},f=calm?+(e>3.5&&e<8.5):(m((e-2.5)/2.8)-m((e-8.3)/2.8)),a=f*Math.PI/2,C=Math.cos(a),D=Math.sin(a),Q=HX.P.map(([x,y])=>{const k=1/(1-y*D/1500);return[500+x*k,275+y*C*k,y*D,k]});
+  g.strokeStyle='#e9ecf8';HX.B.forEach(([i,j])=>{g.lineWidth=8*Q[i][3];g.beginPath();g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.stroke()});
+  Q.slice().sort((p,q)=>p[2]-q[2]).forEach(q=>{g.save();g.translate(q[0],q[1]);g.scale(q[3]*.9,q[3]*.9);atom('C',0,0);g.restore()});
+  g.globalAlpha=Math.abs(f-.5)*2;text(f<.5?'from above':'from the side',500,f<.5?545:380,24,'#ffe45c');g.globalAlpha=1}
+ function light(t){const[x,y0,y1,T]=w.light,s=(t-t3)/1000,u=(s%T)/T*2,n=Math.floor(s/T)%6,h=y0+(y1-y0+130)*Math.min(1.2,u);g.lineWidth=7;g.strokeStyle=['#ff5a4d','#ff9a3c','#ffe45c','#5fd96a','#5ab4ff','#c58bff'][n];g.beginPath();let on=0;for(let y=Math.max(y0,h-130);y<=Math.min(y1,h);y+=3){const q=x+Math.sin(y/9)*12;on?g.lineTo(q,y):g.moveTo(q,y);on=1}g.stroke()}
+ const put=nw=>{for(const q in live)live[q].wi=0;if(nw.hex||nw.tm)t3=performance.now();let n=0;for(const q in nw.o){const o=nw.o[q];if(!live[q]){const f=o.from||[o.x,o.y];live[q]={x:f[0],y:f[1],al:0,ty:o.ty,ch:o.ch,wi:0,j:0,h:(n*37)%11}}n++}w=nw;if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+ const turnTo=c=>{const nw=buildW(c.L,c.i);c.t=performance.now()+(nw.hex?11500:c.i===c.L.length-1?4200:2900);put(nw)};
+ function frame(t){raf=requestAnimationFrame(frame);if(!w)return;if(cy&&t>=cy.t){cy.i=(cy.i+1)%cy.L.length;if(!cy.i)live={};turnTo(cy)}const dt=Math.min(.05,(t-last)/1000);last=t;const W=cv.clientWidth,H=cv.clientHeight,D=Math.min(2,devicePixelRatio||1);if(!W)return;if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+  const k=Math.min(W/1000,H/560)*D;g.setTransform(1,0,0,1,0,0);g.fillStyle='#12267a';g.fillRect(0,0,cv.width,cv.height);g.setTransform(k,0,0,k,(cv.width-1000*k)/2,(cv.height-560*k)/2);
+  for(const q in w.z){const[x,y,a,b,c,l]=w.z[q];g.fillStyle=c;g.fillRect(x,y,a,b);if(l)text(l,x+a/2,y+b-20,24,/^#(f|e|d0|c9|9a)/i.test(c)?'#0a1030':'#fff')}
+  for(const id in live){const o=w.o[id],v=live[id];const al=o&&o.a?1:0;v.al+=(al-v.al)*Math.min(1,dt*4);if(!o&&v.al<.02){delete live[id];continue}if(o){v.ty=o.ty;v.ch=o.ch;v.j+=((calm?0:o.j)-v.j)*dt*3;let tx=o.x,ty=o.y;if(o.way&&o.wb===w.beat&&v.wi<o.way.length){[tx,ty]=o.way[v.wi];if(Math.hypot(tx-v.x,ty-v.y)<40)v.wi++}if(o.fn){[tx,ty]=o.fn((t-t3)/1000);v.x=tx;v.y=ty}if(o.path&&!calm){[tx,ty]=along(o.path,t/1000/o.d+(o.ph||0));const s=Math.hypot(tx-v.x,ty-v.y);if(s>260){v.x=tx;v.y=ty}}const e=1-Math.exp(-dt*(o.path?7:2.1));v.x+=(tx-v.x)*e;v.y+=(ty-v.y)*e}}
+  const draw=(v,id)=>{if(v.al<.02)return;g.globalAlpha=v.al;if(w.o[id]?.cable){g.lineWidth=6;g.strokeStyle='#e9ecf8';g.beginPath();g.moveTo(v.x,0);g.lineTo(v.x,v.y-46);g.stroke()}const m=MOL[v.ty],P=partsOf(v.ty),h=v.h,jt=(i,z)=>Math.sin(t/1000*(5+(h+i*3)%4)+h+i*2+z)*v.j,to=live[w.o[id]?.face],an=to?Math.atan2(v.y-to.y,v.x-to.x)-Math.PI/2:0,ca=Math.cos(an),sa=Math.sin(an);const Q=P.map((p,i)=>[p[0],v.x+p[1]*ca-p[2]*sa+jt(i,0),v.y+p[1]*sa+p[2]*ca+jt(i,1.7),p[3]]);
+   if(P.length>1){const B=m.bonds||(m.chain?P.slice(1).map((_,i)=>[i,i+1]):m.loop?P.map((_,i)=>[i,(i+1)%P.length]):v.ty==='sol'?[[0,1],[0,2],[0,3],[2,4],[3,5],[4,5]]:P.slice(1).map((_,i)=>[0,i+1]));g.lineWidth=9;g.strokeStyle='#e9ecf8';g.beginPath();B.forEach(([a,b])=>{g.moveTo(Q[a][1],Q[a][2]);g.lineTo(Q[b][1],Q[b][2])});g.stroke()}
+   Q.forEach(q=>atom(q[0],q[1],q[2]));Q.forEach(q=>{if(q[3]){const r=EL[q[0]][1],x=q[1]+r*.8,y=q[2]-r*.8;g.beginPath();g.arc(x,y,14,0,7);g.fillStyle='#ffe45c';g.fill();text(q[3],x,y+1,16,'#0a1030')}});if(v.ch){const r=P.length>1?Math.max(...P.map(p=>Math.abs(p[1])))+20:EL[v.ty][1];const x=v.x+r*.85,y=v.y-(P.length>1?34:r*.85);if(v.ty!=='e'){g.beginPath();g.arc(x,y,15,0,7);g.fillStyle=/−/.test(v.ch)?'#a5ecff':'#ffe45c';g.fill();text(v.ch,x,y+1,18,'#0a1030')}}g.globalAlpha=1};
+  const big=[],small=[];for(const id in live)(partsOf(live[id].ty).length>6?big:small).push(id);big.concat(small).forEach(id=>draw(live[id],id));
+  if(w.hex)hex3(t);
+  if(w.light)light(t);
+  for(const q in w.r){const[a,b,c,d]=w.r[q],n=Math.atan2(d-b,c-a);g.strokeStyle=g.fillStyle='#ffe45c';g.lineWidth=7;g.beginPath();g.moveTo(a,b);g.lineTo(c-14*Math.cos(n),d-14*Math.sin(n));g.stroke();g.beginPath();g.moveTo(c,d);g.lineTo(c-26*Math.cos(n-.5),d-26*Math.sin(n-.5));g.lineTo(c-26*Math.cos(n+.5),d-26*Math.sin(n+.5));g.fill()}
+  for(const q in w.t){const[s,x,y]=w.t[q];text(s,x,y,28,'#ffe45c')}}
+ return{loop(id){if(cy&&cy.id===id)return;live={};sc='loop';sb=-1;cy={id,L:loopOf(id),i:0,t:0};turnTo(cy)},set(id,b){cy=null;if(id!==sc){live={};sc=id;sb=-1}sb=b;put(worldAt(id,b))},stop(){cy=null;cancelAnimationFrame(raf);raf=0;w=null;live={};sc=''}}};
+/* ---------- the close-up panel: scenes, ingredient cards, memory questions ---------- */
+let V=null,vt=0,missed=[],lastList=[];const cv=$('cv'),stageCv=Stage(cv),TV=!!window.SRV&&location.pathname==='/tv';
+const cid=()=>V.list[V.n],quiet=()=>TV||V.paused;
+const clipOf=()=>V.k==='quiz'?cid()+(V.rev?'-a':'-q'):V.k==='made'?null:cid()+'-'+V.b;
+const textOf=()=>spoken(rawText());
+const rawText=()=>V.k==='quiz'?(V.rev?SC[cid()].an:SC[cid()].q):V.k==='made'?'':SC[cid()].b[V.b][0];
+const hint=()=>V?.k==='card';
+const lastBeat=()=>V.b>=SC[cid()].b.length-1;
+function open_(v){v=Object.assign({n:0,b:0,rep:0,paused:false},v);V=v;paintV()}
+function shut(){clearTimeout(vt);hush();V=null;$('mol').hidden=true;$('geo').hidden=true;stageCv.stop()}
+/* what follows when a list of pages is finished, by its tag t */
+const CONT={p:()=>{if(done())endStage();else if(step()?.u)discharge();else if(step()?.c&&ion[0]>=1)say(U.skin)},trip:()=>load(s===S.length-1?0:s+1)};
+function closeV(){const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card')record();arrows()}
+const play=list=>{if(!list.length){CONT.p();record();arrows();return}lastList=list;open_({k:'sc',list,t:'p'})};
+const nextUp=n=>n===S.length-1?'Start again from the ores':'Next: '+S[n+1].t;
+function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=true;stageCv.stop();arrows();return}
+ record();arrows();
+ if(V.k==='geo'){$('mol').hidden=true;stageCv.stop();paintGeo();return}$('geo').hidden=true;
+ $('mol').hidden=false;const S1=V.k==='made'?null:SC[cid()],bt=S1&&V.k!=='quiz'?S1.b[V.b]:null;
+ $('mol').dataset.k=hint()?'hint':V.k;$('mq').textContent=V.k==='made'?'You made: '+S[V.s??s].out[0]:V.k==='quiz'?'From memory':S1.q;
+ $('mn').textContent=V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
+ const pc=bt&&SPIC[cid()+'-'+V.b];cv.hidden=!!pc||V.k==='made'||(V.k==='quiz'&&!V.rev);$('mp').hidden=!pc;if(pc){const im=$('mp').querySelector('img');im.src=PHOTO[pc.k];im.alt=pc.alt;im.style.objectFit=pc.fit?'contain':'';$('mpc').innerHTML=`${rich(pc.cap)} Photo: <a href="${pc.url}" target="_blank" rel="noopener">${pc.by}</a>, ${pc.from||'Wikimedia Commons'}`}
+ $('mc').className=bt?.[2]||'';$('mc').innerHTML=V.k==='made'||hint()?'':rich(V.k==='quiz'?(V.rev?S1.an:S1.q):bt[0].startsWith(S1.q+' ')?bt[0].slice(S1.q.length+1):bt[0].startsWith(S1.q+'. ')?bt[0].slice(S1.q.length+2):bt[0]);sources($('ms'),hint()?[]:pageIds());
+ $('md').innerHTML=V.k==='sc'||V.k==='card'?S1.b.map((_,i)=>`<i class="${i<=V.b?'on':''}"></i>`).join(''):'';
+ if(!cv.hidden)V.k==='quiz'?stageCv.loop(cid()):stageCv.set(cid(),hint()?'hint':V.b);
+ const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`;
+ $('mb').innerHTML=TV?'':V.k==='ruin'?B('vagain','Try again'):V.k==='made'?B('vgo',TRIP.find(t=>t.n===s)?.btn||nextUp(s)):V.k==='quiz'?(V.rev?B('vyes','I knew it')+B('vno','Ask me again later','alt'):B('vrev','Show me the answer')):hint()?B('vuse',st().bins?'Choose where it goes':'Use it')+B('vput','Put it back','alt'):B('vback','Back','alt')+B('vsay','Again','alt')+(B('vnext',lastBeat()?(V.n<V.list.length-1?'Next why':'Got it'):'Next')+(V.fact?B('vskip','Skip','alt'):''));
+ const on=(id,f)=>$(id)&&($(id).onclick=f);
+ on('vgo',()=>{if(V.side){V.then=null;closeV()}const n=s,t=TRIP.filter(q=>q.n===n);shut();t.length?openTrip(t,'trip',nextUp(n)):CONT.trip()});on('vrev',()=>{V.rev=1;paintV()});
+ on('vyes',()=>mark(1));on('vno',()=>mark(0));on('vback',()=>move(-1));on('vsay',()=>{V.rep++;paintV()});
+ on('vagain',closeV);on('vnext',step_);on('vskip',()=>closeV());
+ on('vput',()=>{V.then=null;closeV();say('Back on the shelf.')});on('vuse',()=>{const id=V.item;V.then=null;closeV();if(st().bins){sel=id;document.querySelectorAll('.item').forEach(q=>q.classList.toggle('sel',q.dataset.i===id));say('Now tap where it goes.')}else drop(id)});
+ speak()}
+function step_(){if(!V)return;if(!lastBeat())V.b++;else if(V.n<V.list.length-1){V.n++;V.b=0}else return closeV();paintV()}
+function mark(ok){const id=cid();missed=missed.filter(x=>x!==id);if(!ok)missed.push(id);save();if(V.n<V.list.length-1){V.n++;V.rev=0;paintV()}else closeV()}
+/* ---------- voice ---------- */
+const au=new Audio();let sound=true;const hush=()=>{au.onended=null;au.pause();try{speechSynthesis.cancel()}catch{}};
+function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;
+ if(!c||hint()||V.paused||!textOf().trim())return;
+ if(window.SRV){if(TV){au.src='/a/'+c+'.mp3?'+(window.DURV||'');let fb=0;const other=()=>{if(!fb&&V===me){fb=1;try{const u=new SpeechSynthesisUtterance(textOf());u.lang='en-GB';speechSynthesis.speak(u)}catch{}}};au.onerror=other;au.play().catch(()=>{})}return}
+ if(sound&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(textOf());const v=speechSynthesis.getVoices().filter(x=>/^en/.test(x.lang));u.voice=v.find(x=>/natural|neural|premium|enhanced/i.test(x.name)&&/GB/.test(x.lang))||v.find(x=>/natural|neural|google uk/i.test(x.name))||v.find(x=>/GB/.test(x.lang))||v[0]||null;u.rate=.95;speechSynthesis.speak(u)}}
+/* ---------- end of a stage: remember it, one fun fact at a time, then move on ---------- */
+function endStage(){const list=stageList(s),old=missed.filter(x=>!list.includes(x)).slice(0,3);open_({k:'quiz',list:[...old,...list],t:'q'})}
+CONT.q=()=>{const f=factsFor(s);f.length?open_({k:'sc',list:f,fact:1,t:'f'}):CONT.f()};
+CONT.f=()=>{max=Math.max(max,Math.min(s+1,S.length-1));if(s===S.length-1)max=S.length;save();nav();open_({k:'made',list:stageList(s)})};

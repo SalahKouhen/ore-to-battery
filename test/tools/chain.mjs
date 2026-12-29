@@ -1,0 +1,9 @@
+import{open}from'./cdp.mjs';const O=process.argv[2];const b=await open('http://localhost:8774/?play',1920,940,9493);
+const S=()=>b.ev(`(()=>{const v=i=>{const e=document.getElementById(i);return e&&!e.hidden},T=i=>document.getElementById(i).textContent;if(v('intro'))return document.getElementById('iw')?'CONTENTS ['+T('istart')+']':'TITLE';if(v('geo'))return 'GLOBE '+T('gq').slice(20,34)+' | '+T('gt').slice(0,34)+' | '+(document.getElementById('gp').hidden?'globe':'photo')+' | '+[...document.querySelectorAll('#gb button')].map(x=>x.textContent).join(',');if(v('mol'))return T('mq')+' | '+T('mc').slice(0,30);return 'WORKSHOP '+T('task').slice(0,16)})()`);
+const c=async(q,t=250)=>{const r=await b.ev(`(()=>{const e=[...document.querySelectorAll('${q}')].find(x=>x.getBoundingClientRect().width);if(!e)return 'MISSING ';if(e.disabled)return 'DISABLED ';e.click();return ''})()`);await b.wait(t);return r};
+const A=async(d,n)=>{for(let i=0;i<n;i++){const w=await b.ev(`document.getElementById('intro').hidden?(document.getElementById('geo').hidden?(document.getElementById('mol').hidden?'#top':'#mol'):'#geo'):'#intro'`);console.log(' ',d,await c(`${w} .arr button[data-d="${d}"]`)+await S())}};
+await c('#ts',1300);console.log(await S());await A(-1,1);await c('#ts',1300);await c('#istart');console.log(await S());
+for(let i=0;i<5;i++){await c('#gshow',1300);await c('#gphoto');await c('#gnext')}console.log('forward done:',await S());
+console.log('back all the way');await A(-1,12);await b.shot(O+'/ch_title.png');console.log('forward again');await c('#ts',1300);console.log('  ',await S());await b.shot(O+'/ch_cont.png');await A(1,12);
+console.log('stage arrows from the workshop');await A(-2,3);await c('#ts',1300);await A(1,1);await A(2,1);
+console.log('errors',b.errs);await b.close();process.exit()

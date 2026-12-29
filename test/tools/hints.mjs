@@ -1,0 +1,8 @@
+import{open}from'./cdp.mjs';const O=process.argv[2];const b=await open('http://localhost:8774/?start',1920,1000,9493);const T=()=>b.ev(`document.getElementById('gt').innerText`),ids=()=>b.ev(`[...document.querySelectorAll('#dl [data-id]')].map(x=>x.dataset.id+':'+x.querySelectorAll('blockquote').length).join(' ')`);
+const ty=(id,v)=>b.ev(`(()=>{const t=document.querySelector('#dl [data-id="${id}"] .tx');t.value=${JSON.stringify(v)};t.dispatchEvent(new Event('input',{bubbles:true}))})()`),rs=id=>b.ev(`document.querySelector('#dl [data-id="${id}"] .rs').click()`);
+await b.ev(`document.getElementById('istart').click()`);await b.wait(600);console.log('panel',await ids());
+const r=JSON.parse(await b.ev(`(()=>{const q=document.getElementById('gcv').getBoundingClientRect();return JSON.stringify([q.left,q.top,q.width,q.height])})()`));
+await b.click(r[0]+6,r[1]+6);await b.wait(300);console.log('outside tap:',await T());await b.click(r[0]+r[2]/2,r[1]+r[3]/2);await b.wait(400);console.log('tap:',await T());await b.shot(O+'/hint.png');
+await ty('h.li','Hint: TEST');await b.wait(200);console.log('hint edited:',await T());await ty('h.li','');await b.wait(200);console.log('hint emptied:',await T());await rs('h.li');
+for(const id of['h.co','h.al','h.tli','h.tal','m.wrong','m.sea','m.yes']){await b.ev(`document.getElementById('dbg').go('${id}')`);await b.wait(350);console.log(id,'|',await T(),'| in panel',await b.ev(`!!document.querySelector('#dl [data-id="${id}"]')`))}
+console.log('globe without hint trip:',await b.ev(`document.getElementById('dbg').go('g_tcu-0')`),await ids());console.log('errors',b.errs);await b.close();

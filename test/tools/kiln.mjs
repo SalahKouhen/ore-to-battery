@@ -1,0 +1,7 @@
+import{open}from'./cdp.mjs';const O=process.argv[2];const b=await open('http://localhost:8774/',+process.argv[3]||1920,+process.argv[4]||940,9498);
+await b.ev(`document.getElementById('dbg').go('s1.1.ask')`);await b.ev(`document.getElementById('dplay').click()`);await b.wait(300);
+const T=()=>b.ev(`document.getElementById('kv').textContent+' | '+document.getElementById('hl').textContent+' | '+document.getElementById('say').textContent+' | held '+document.getElementById('ho').style.width+' | '+document.getElementById('stoke').textContent+' | scroll '+(document.documentElement.scrollHeight-innerHeight)`);
+console.log('start',await T());for(let i=0;i<60;i++){const t=await b.ev(`+document.getElementById('kv').textContent.replace(/\\D/g,'')`);if(t<1020)await b.ev(`document.getElementById('stoke').click()`);await b.wait(110);if(i===45){console.log('mid',await T());await b.shot(O+'/kiln_mid.png')}}
+for(let i=0;i<70;i++){if(await b.ev(`!document.getElementById('mol').hidden`))break;await b.ev(`document.getElementById('stoke')?.click()`);await b.wait(90)}
+await b.wait(500);console.log(await b.ev(`document.getElementById('mq').textContent+' | '+document.getElementById('mc').textContent+' | '+[...document.querySelectorAll('#mb button')].map(x=>x.textContent)`));await b.shot(O+'/kiln_ruin.png');
+await b.ev(`document.getElementById('vagain')?.click()`);await b.wait(300);console.log('again',await T());console.log(b.errs);await b.close();process.exit()

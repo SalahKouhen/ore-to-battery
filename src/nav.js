@@ -1,0 +1,82 @@
+/* ---------- back and forward through one timeline of the whole game ---------- */
+/* hist: every state the player has been in, in the order of the game; at: the one on show.
+   An entry holds the workshop (s stage, i step, p what has been placed and in which order, e lithium ions, o order of the steps)
+   and the page over it (k kind, l list, n and b place in it, t what comes after). Section s=-3 title, -2 contents, -1 globe, 0 to 11 workshops.
+   Going back really puts the game back in that state. Doing the same again walks along the timeline; doing something else
+   replaces what came after it in that workshop. Ingredient cards and replays (V.side) are detours and are not on it. */
+let hist=[],at=-1;
+const BASE=S.map(x=>x.any?x.steps.map(a=>a.d):0),NIL=Array(8).fill(0);
+const stageKeys=n=>S[n].bins?S[n].items.map(q=>q[0]):n===10?['one','c','seal']:S[n].steps.map(a=>a.d||(a.k?'k':'u'));
+const stageList=n=>stageKeys(n).flatMap(k=>scenesFor(n+':'+k));
+const ent=(w,k,l,n,b,t)=>({s:w.s,i:w.i,p:w.p.map(q=>[...q]),e:w.e.some(x=>x)?[...w.e]:0,o:w.o,k,l,n,b,t:t||0});
+const GLOBE={s:-1,i:0,p:[],e:NIL,o:0};
+const ek=e=>e?JSON.stringify([e.s,e.i,e.p,e.e,e.o,e.k,e.l,e.n,e.b,e.t]):'';
+const shopNow=()=>({s,i,p:Object.entries(placed),e:ion,o:BASE[s]?S[s].steps.map(a=>a.d):0});
+/* the state on show, or null in between two states and on detours */
+function nowAt(){if(intro)return intro.real?ent({...GLOBE,s:intro.p?-2:-3},intro.p?'c':'t',0,0,0):null;
+ if(!V)return done()||step()?.u?null:ent(shopNow(),'shop',0,0,0);
+ if(V.side||V.k==='card')return null;
+ const g=V.k==='geo'&&!gOf().trip,e=ent(g?GLOBE:shopNow(),V.k,V.list||0,V.n,V.b,V.t);if(V.k==='geo'&&V.g?.hit)e.h=1;return e}
+const settledAt=()=>{const e=nowAt();return!!e&&ek(e)===ek(hist[at])};
+function record(){if(TV)return;const e=nowAt();if(!e)return;const k=ek(e);
+ if(ek(hist[at])===k){if(e.h)hist[at].h=1;return}
+ let j=ek(hist[at+1])===k?at+1:hist.findIndex(h=>ek(h)===k);
+ if(j<0){hist=hist.filter((h,q)=>q<=at||h.s!==e.s);j=at+1;hist.splice(j,0,e)}at=j;save()}
+/* a stage as it goes when played straight through */
+function synth(n,order){const o=[],pages=(w,k,l,t)=>l.forEach((id,q)=>(k==='quiz'?[0]:SC[id].b).forEach((_,b)=>o.push(ent(w,k,l,q,b,t))));
+ if(n<0){pages(GLOBE,'geo',GEO.map(g=>'g_'+g.k));o.forEach(e=>e.h=1);return o}
+ const x=S[n],w={s:n,i:0,p:[],e:Array(8).fill(n===11?1:0),o:BASE[n]},shop=()=>o.push(ent(w,'shop',0,0,0));shop();
+ if(x.bins){const L=order||x.items.map(q=>q[0]);L.forEach((id,q)=>{w.p.push([id,x.to?.[id]||id]);pages(w,'sc',scenesFor(n+':'+id),'p');if(q<L.length-1)shop()})}
+ else x.steps.forEach((a,q)=>{const d=BASE[n]?BASE[n][q]:a.d;if(n===10&&a.c){w.e[0]=1;pages(w,'sc',scenesFor('10:one'),'p');shop();w.e.fill(1)}
+  if(a.u)w.e.fill(0,1);w.i++;if(d)w.p.push([d,1]);pages(w,'sc',scenesFor(n+':'+(d||(a.k?'k':a.c?'c':'u'))),'p');if(x.steps[q+1]&&!x.steps[q+1].u)shop()});
+ pages(w,'quiz',stageList(n),'q');pages(w,'sc',factsFor(n),'f');o.push(ent(w,'made',stageList(n),0,0));pages(w,'geo',TRIP.filter(t=>t.n===n).map(t=>'g_'+t.k),'trip');return o}
+/* stages that were jumped over get their pages too, so that back never skips one */
+function fill(n){for(let q=-1;q<n;q++)if(!hist.some(h=>h.s===q)){const j=hist.findIndex(h=>h.s>q);hist.splice(j<0?hist.length:j,0,...synth(q))}}
+const START=()=>[ent({...GLOBE,s:-3},'t',0,0,0),ent({...GLOBE,s:-2},'c',0,0,0)];
+const okE=e=>e&&typeof e==='object'&&Array.isArray(e.p)&&e.s>=-1&&e.s<S.length&&['shop','sc','quiz','made','geo'].includes(e.k)&&(e.k==='shop'||Array.isArray(e.l)&&e.l.every(x=>SC[x])&&(e.k==='made'||e.n<e.l.length&&e.b<SC[e.l[e.n]].b.length))&&(e.s<0||e.i<=(S[e.s].steps?.length||0))&&(e.t!=='f'||e.l.every(x=>factsFor(e.s).includes(x)))/* a fun fact that has moved to another workshop */;
+/* older saves were a list of "section|kind|scene|page": keep the finished stages, and the order in which the ores were sorted */
+function readHist(h){h=Array.isArray(h)?h:[];if(typeof h[0]==='string'){const sc=h.filter(x=>x.startsWith('0|sc|')).map(x=>x.split('|')[2]),pos=q=>{const j=sc.indexOf(scenesFor('0:'+q)[0]);return j<0?99:j},have=new Set(h.map(x=>+x.split('|')[0]));
+  h=[];if(max||geo)h.push(...synth(-1).filter(e=>max||e.n<geo));for(let n=0;n<max;n++)if(have.has(n))h.push(...synth(n,n?0:stageKeys(0).sort((a,b)=>pos(a)-pos(b))))}
+ return[...START(),...h.filter(okE)]}
+/* put the game into the state of entry j */
+function show(j){const e=hist[j];shut();hideIntro();halt();at=j;
+ if(e.s<-1){openIntro(e.k==='c'?1:0,1);return}
+ s=Math.max(e.s,0);i=e.i;placed=Object.fromEntries(e.p);ion=e.e?[...e.e]:[...NIL];if(e.o)S[s].steps.forEach((a,q)=>a.d=e.o[q]);draw();
+ const x=st(),p=e.p[e.p.length-1];say(x.bins?(p?yesSay(p[0]):SAY0):i?x.steps[i-1].say:'');save();
+ if(e.k==='shop'){arrows();return}
+ V={k:e.k,list:e.l,n:e.n,b:e.b,rep:0,paused:false,t:e.t,fact:e.t==='f'?1:0};if(e.t==='trip')V.end=nextUp(s);if(e.k==='geo')V.g=geoView(e.h);if(e.t==='p')lastList=e.l;paintV()}
+const SAY0='Tap an item to look inside it, or drag it to where it goes.',yesSay=id=>'Yes. '+st().items.find(q=>q[0]===id)[1]+' goes there.';
+const halt=()=>{cancelAnimationFrame(anim);anim=0;cancelAnimationFrame(gturn);clearTimeout(timer);drag=null;sel=null;kv=0};
+const geoView=h=>{const g=gOf();return g.trip?(V.b?tripEnd(g):gview(V.n)):V.b||h?{...gview(V.n),lon:g.at[0],lat:g.at[1],z:Math.max(gview(V.n).z,1.5),hit:g.c,msg:V.b?'':yes()}:gview(V.n)};
+/* a page whose own button says to go on, with nothing left to answer */
+const canNext=()=>V&&(V.k==='sc'||V.k==='made'||V.k==='geo'&&(V.b>0||!gOf().trip&&!!V.g?.hit));
+const press=()=>{const b=(V.k==='geo'?['gphoto','gnext']:['vnext','vgo']).map(q=>$(V.k==='geo'?'gb':'mb').querySelector('#'+q)).find(b=>b);b?.click()};
+/* what an arrow does now: a function, or null when there is nowhere to go. d: -2 back a stage, -1 back a page, 1 on a page, 2 on a stage */
+function way(d){
+ if(intro&&!intro.real)return d<0?(intro.p?()=>{intro.p=0;paintIntro()}:null):intro.p?closeIntro:()=>{intro.p=1;paintIntro()};
+ if(V&&(V.side||V.k==='card')){const off=()=>{V.then=null;closeV()};if(Math.abs(d)===2)return()=>{off();way(d)?.()};if(V.k==='card')return d<0?off:null;
+  const to=(n,b)=>()=>{V.n=n;V.b=b;V.rev=0;if(V.k==='geo')V.g=geoView();paintV()},len=n=>V.k==='quiz'||V.k==='made'?1:SC[V.list[n]].b.length;
+  if(d<0)return V.k==='made'?off:V.b>0?to(V.n,V.b-1):V.n>0?to(V.n-1,len(V.n-1)-1):off;
+  return V.k==='made'?off:V.b<len(V.n)-1?to(V.n,V.b+1):V.n<V.list.length-1?to(V.n+1,0):off}
+ if(!hist.length||at<0)return null;const ok=settledAt(),c=hist[at].s,go=j=>j>=0&&j<hist.length?()=>show(j):null,first=q=>hist.findIndex(h=>h.s===q);
+ if(d===-1)return go(ok?at-1:at);
+ if(d===-2)return go(at>first(c)||!ok?first(c):at?first(hist[at-1].s):-1);
+ if(d===1){if(ok&&hist[at+1]?.s===c)return go(at+1);if(canNext())return press;if(ok&&at<hist.length-1)return go(at+1);return c===-2?()=>openGeo(0):null}
+ const q=c+1;if(first(q)>=0)return go(first(q));if(q===-1)return()=>{hideIntro();openGeo(0)};
+ if(q<S.length&&q<=max&&(q||max||geo>=GEO.length))return()=>{hideIntro();load(q)};
+ return at<hist.length-1?go(hist.length-1):null}
+const move=d=>{const f=way(d);f&&f()};
+const AR={'-2':['Back a whole stage','M30 10 14 24 30 38M46 10 30 24 46 38'],'-1':['Back one page','M32 10 16 24 32 38'],1:['Forward one page','M16 10 32 24 16 38'],2:['Forward a whole stage','M2 10 18 24 2 38M18 10 34 24 18 38']};
+function arrows(){document.querySelectorAll('.arr').forEach(el=>{const f=el.contains(document.activeElement)&&document.activeElement.dataset.d;el.innerHTML=TV?'':[-2,-1,1,2].map(d=>`<button data-d="${d}" aria-label="${AR[d][0]}" title="${AR[d][0]}" ${way(d)?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${AR[d][1]}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('');if(f)el.querySelector(`[data-d="${f}"]:not(:disabled)`)?.focus()})}
+document.addEventListener('click',e=>{const b=e.target.closest('.arr button');if(b)move(+b.dataset.d)});
+/* ---------- small numbered links to the sources ---------- */
+function sources(el,ids){if(TV){el.innerHTML='';return}const L=[...new Set(ids.flatMap(i=>SRC[i]||[]))];el.innerHTML=L.length?'Sources: '+L.map((r,j)=>`<a href="${LINK[r][1]}" target="_blank" rel="noopener" title="${LINK[r][0]}" aria-label="Source ${j+1}: ${LINK[r][0]}">${j+1}</a>`).join(' '):''}
+const pageIds=()=>{const id=V.k==='made'?null:cid();return!id?[`s${V.s??s}.out`]:V.k==='quiz'?(V.rev?[id+'-a']:[]):[id+'-'+V.b]};
+const shopIds=()=>{const p='s'+s+'.',x=st();return x.bins?Object.keys(x.no).map(k=>p+'no.'+k):[p+'goal',...(i?[p+(i-1)+'.say']:[]),...['ask','want','low','high'].map(k=>p+i+'.'+k)]};
+/* the workshop is laid out for 1160 px and grows to fill a bigger window (a TV), text and all, but never so much that the page has to scroll.
+   Within one workshop it can only shrink, so that the size does not jump about. */
+function fit(same){if(TV)return;const R=document.documentElement,lo=innerWidth<860?1:.9,p=document.getElementById('dbg'),w=innerWidth-(p&&!p.hidden?p.offsetWidth:0),set=z=>{fit.z=z;R.style.setProperty('--z',z.toFixed(3))};
+ if(same!==1||fit.s!==s){fit.s=s;set(cl(Math.min(w/1160,innerHeight/620),1,2.4))}
+ const over=()=>R.scrollHeight>innerHeight;if(fit.z>lo&&over()){let a=lo,b=fit.z;for(let k=0;k<7;k++){const m=(a+b)/2;set(m);over()?b=m:a=m}set(a)}
+ const n=document.querySelector('main .note'),l=n.getBoundingClientRect().left;R.style.setProperty('--gl',Math.max(0,78-l)/fit.z+'px')}
+addEventListener('resize',fit);new ResizeObserver(()=>fit(1)).observe(document.querySelector('main'));

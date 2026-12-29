@@ -1,0 +1,13 @@
+import{open}from'./cdp.mjs';const b=await open('http://localhost:8774/?play',1920,940,9493);
+const st=()=>b.ev(`(()=>{const v=id=>{const e=document.getElementById(id);return e&&!e.hidden},w=v('intro')?'intro':v('geo')?'geo':v('mol')?'mol':'shop',o=document.getElementById(w)||document;if(w==='intro')return 'CONTENTS';const el=w==='shop'?document.getElementById('top'):o;return w+' | '+(w==='geo'?document.getElementById('gq').textContent+' / '+document.getElementById('gt').textContent.slice(0,30):w==='mol'?document.getElementById('mq').textContent+' / '+document.getElementById('mc').textContent.slice(0,38):document.getElementById('task').innerText.slice(0,20))+' | arrows '+[...el.querySelectorAll('.arr button')].map(x=>x.disabled?'-':x.dataset.d).join(' ')+' | btns '+[...(w==='shop'?[]:document.getElementById(w==='geo'?'gb':'mb').querySelectorAll('button'))].map(x=>(x.disabled?'(off)':'')+x.textContent+'#'+x.id).join(', ')+' | hist '+JSON.parse(localStorage.getItem('ore-to-battery-debug-2')).hist.length})()`);
+const c=async(q,t=450)=>{const r=await b.ev(`(()=>{const e=[...document.querySelectorAll('${q}')].find(x=>x.getBoundingClientRect().width);if(!e)return 'MISSING';if(e.disabled)return 'DISABLED';e.click();return 'ok'})()`);await b.wait(t);console.log('click',q,r,'->',await st())};
+await c('#ts');await c('#istart');
+if(process.argv[2]==='skip')await c('#gskip');else for(let i=0;i<5;i++){await b.ev(`document.getElementById('gshow').click()`);await b.wait(1300);await b.ev(`document.getElementById('gphoto').click()`);await b.wait(150);await b.ev(`document.getElementById('gnext').click()`);await b.wait(250)}
+console.log(await st());
+if(process.argv[3]==='reload'){await b.send('Page.reload');await b.wait(2000);await b.ev(`document.getElementById('dplay').click()`);console.log('reloaded',await st())}
+const drag=async()=>{const P=async q=>JSON.parse(await b.ev(`(()=>{const r=document.querySelector('${q}').getBoundingClientRect();return JSON.stringify([r.left+r.width/2,r.top+r.height/2])})()`));const a=await P('.item[data-i=li]'),t=await P('.bin[data-bin=li]');await b.drag(a[0],a[1],t[0],t[1]);await b.wait(1500)};
+await drag();console.log('after placing',await st());
+const A=d=>c(`#mol .arr button[data-d="${d}"],#geo .arr button[data-d="${d}"],#top .arr button[data-d="${d}"]`);
+await c('#vback');await c('#pnext');await c('#vnext');console.log('--- page 2, << twice');await A(-2);await A(-2);await A(-2);await c('#istart');await A(2);await A(2);console.log('--- < all the way');for(let i=0;i<9;i++)await A(-1);
+await b.ev(`document.getElementById('istart')?.click()`);for(let i=0;i<9;i++)await A(1);
+console.log('errors',b.errs);await b.close();process.exit()

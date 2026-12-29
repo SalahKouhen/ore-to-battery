@@ -1,0 +1,3 @@
+import{open}from'./cdp.mjs';const b=await open('http://localhost:8774/',1920,940,9493);
+await b.ev(`localStorage.setItem('ore-to-battery-debug-2',JSON.stringify({s:0,max:1,missed:[],geo:5,hist:['0|sc|spod|0','0|sc|spod|1','0|sc|spod|2']}))`);await b.send('Page.navigate',{url:'http://localhost:8774/'});await b.wait(1800);
+await b.ev(`document.querySelector('#top .arr button[data-d="-1"]').click()`);await b.wait(400);console.log('old save, one back from the workshop:',await b.ev(`document.getElementById('gq').textContent+' / '+document.getElementById('gt').textContent.slice(0,40)`));console.log(b.errs);await b.close();process.exit()

@@ -1,0 +1,45 @@
+feeco.com | FEECO (makes lithium ore kilns): spodumene calcination
+mdpi.com/2075-163X | Minerals (journal), review of lithium extraction from spodumene
+eprints.whiterose | Cobalt extraction from Zebesha ore (White Rose repository)
+PMC11396088 | Review: mining, extracting and recycling battery metals
+lirias.kuleuven | KU Leuven: cobalt and nickel recovery with solvent extraction
+US20200328426A1 | Patent: aluminium foil for lithium battery electrodes (US 2020/0328426)
+CN119895063A | Patent: aluminium alloy foil for battery current collectors (CN 119895063)
+stdaily.com | Science and Technology Daily (China): the Yunshan graphite mine
+patents.google | Patent: copper foil for lithium batteries
+mdpi.com/2313-0105/9/6/305 | Batteries (journal): spherical graphite for anodes
+mdpi.com/2313-0105/11/10/365 | Batteries (journal): graphite from coke
+1000135772 | KIT: drying battery electrodes
+1000162410 | KIT: review of battery separators
+PMC9268190 | Pitch coating of graphite anodes
+PMC11278963 | Purifying spherical graphite for batteries
+PMC8050716 | iScience: Current and future lithium-ion battery manufacturing
+PMC12279689 | Review: battery binders
+PMC12670365 | Review: making battery cathode powders
+PMC13336748 | Review: battery separators and safety
+PMC13556142 | Study: copper foil dissolving in battery electrolyte
+PMC11950987 | Review: dry-made thick battery electrodes
+PMC4957210 | Scientific Reports: over-discharged lithium-ion batteries
+samsungsdi | Samsung SDI (battery maker): electrode foils
+2515-7655/ac0c04 | Warwick University review: corrosion of battery foils
+2.1441707jes | Peled and Menkin: review of the SEI (the protective skin)
+1501533 | Review of the SEI (US Department of Energy)
+1879455 | Gas made on the first charge (US Department of Energy)
+mcs2026-lithium | US Geological Survey 2026: lithium
+mcs2026-cobalt | US Geological Survey 2026: cobalt
+mcs2026-graphite | US Geological Survey 2026: graphite
+mcs2026-copper | US Geological Survey 2026: copper
+mcs2026-bauxite | US Geological Survey 2026: bauxite
+paper:zhu | Zhu 2021, review of battery foils
+paper:zhang | Zhang 2007, review of separators
+paper:antolini | Antolini 2004, review of lithium cobalt oxide
+paper:peled | Peled 2017, review of the skin on the graphite
+paper:xu | Xu 2004, review of battery electrolytes
+bofit.fi | Bank of Finland, July 2026, on the IEA's minerals report
+iea.org/reports/global-ev-outlook-2026/manufacturing | International Energy Agency 2026: making electric cars and batteries
+iea.org/reports/global-ev-outlook-2026/electric-vehicle | International Energy Agency 2026: electric car batteries
+mcs2026-aluminum | US Geological Survey 2026: aluminium
+commons.wikimedia.org | Wikimedia Commons, the photo's own page
+mdpi.com/2673-6489 | Mining (journal), 2026: the lithium industry of Western Australia
+PMC8658623 | Fosu and others 2021, Materials: heating spodumene concentrate
+PMC11436061 | Hwang and others 2024, Polymers: how separators shrink in heat

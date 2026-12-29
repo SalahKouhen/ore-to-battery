@@ -1,0 +1,8 @@
+import{open}from'./cdp.mjs';const SP=process.argv[2];const b=await open('http://localhost:8774/',1400,860,9491);await b.wait(1200);
+const T=id=>b.ev(`document.getElementById('${id}').innerHTML`),go=async id=>{await b.ev(`document.getElementById('dbg').go('${id}')`);await b.wait(330)};
+console.log('start',await T('task').then(x=>x.slice(0,60)),await T('dst'),'?s',await b.ev(`document.querySelectorAll('#nav b').length`));
+const bad=[];for(const id of ['g_li-1','g_al-1','g_tli-1','g_tcu-2','spod-2','spod-3','grap-0','hete-1','baux-4','f_brine-0','s0.no.li','s0.bin.li','s0.t','s4.4.want','u.note','s8.out','L:cobalt: 3 plus']){await go(id);if(!await b.ev(`!!document.querySelector('#dl [data-id="${id}"]')`))bad.push(id)}console.log('not on screen',bad);
+await go('spod-3');console.log(await T('mc'));await b.shot(SP+'/w1.png');await go('grap-4');console.log(await T('mc'));
+await go('f_brine-0');await b.ev(`document.getElementById('vback').click()`);await b.wait(300);console.log('max not moved by jumping; nav ?:',await b.ev(`[...document.querySelectorAll('#nav b')].map(x=>x.textContent).join('')`));
+await go('s0.t');await b.ev(`document.querySelector('.item').click()`);await b.wait(200);await b.ev(`document.getElementById('vuse').click()`);await b.wait(200);await b.ev(`document.querySelector('.bin[data-bin=al]').click()`);await b.wait(300);console.log('hint:',await T('say'));await b.shot(SP+'/w2.png');
+await b.ev(`document.getElementById('dall').click();(f=>{f.value='dn';f.dispatchEvent(new Event('change',{bubbles:true}))})(document.getElementById('df'))`);await b.wait(300);await b.shot(SP+'/w3.png');console.log(b.errs);await b.close();

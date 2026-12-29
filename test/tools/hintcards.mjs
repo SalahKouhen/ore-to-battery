@@ -1,0 +1,6 @@
+import{open}from'./cdp.mjs';const O=process.argv[2];const b=await open('http://localhost:8774/?play',1920,940,9493);const c=q=>b.ev(`document.querySelector('${q}').click()`);
+await c('#ts');await c('#istart');await c('#gskip');await b.wait(400);const S=()=>b.ev(`(()=>{const m=document.getElementById('mol');return (m.hidden?'closed':document.getElementById('mq').textContent)+' | text: "'+document.getElementById('mc').textContent.slice(0,60)+'" | '+[...document.querySelectorAll('#mb button')].map(x=>x.textContent).join(', ')+' | scroll '+(m.scrollHeight-m.clientHeight)})()`);
+for(const i of['li','co','c','cu','al']){await c(`.item[data-i=${i}]`);await b.wait(1500);console.log(i,await S());await b.shot(O+'/hc_'+i+'.png');await c('#vput');await b.wait(150)}
+await c('.item[data-i=al]');await b.wait(200);await c('#vuse');await b.wait(200);await c('.bin[data-bin=al]');await b.wait(900);console.log('placed ->',await S());
+await b.ev(`document.getElementById('dbg').go('s1.t')`);await b.wait(400);await c('.item[data-i=acid]');await b.wait(300);console.log('workshop 2 acid:',await S());await c('#vnext');await b.wait(300);console.log('   next:',await S());await c('#vback');await b.wait(300);console.log('   back:',await S());
+console.log('errors',b.errs);await b.close();process.exit()

@@ -1,0 +1,335 @@
+# id | source key | a fragment of the supporting sentence (the script pulls out the whole sentence, word for word)
+spodname | w:Spodumene | burnt to ash
+spodis | w:Spodumene | pyroxene mineral consisting
+spodbeta | w:Spodumene | 900 °C
+decrep | https://feeco.com/?p=28712 | 30%
+kilnT | https://www.mdpi.com/2075-163X/15/6/574 | 1000
+glass | https://feeco.com/?p=28712 | approach anywhere near
+hswap | https://www.mdpi.com/2075-163X/15/6/574 | replace
+acid250 | https://feeco.com/?p=28712 | 250
+lisulf | https://feeco.com/?p=28712 | water-soluble
+li2co3low | w:Lithium_carbonate | solub
+lithiumion | w:Lithium | single valence electron
+ionopp | w:Coulomb's_law | unlike charges attract
+closer | w:Coulomb's_law | inversely proportional to the square
+oreOS | w:Ore | generally oxides, sulfides
+hetname | w:Heterogenite | of another
+hetis | w:Heterogenite | natural tri-valent
+hetcu | w:Heterogenite | chemical 'sponge'
+kobold | w:Cobalt | kobold
+co3hard | https://eprints.whiterose.ac.uk/id/eprint/238592/1/TMS%20Article%20Beatia%20Siame%20et%20al%2006102025%20%281%29.pdf | sparingly
+so2mild | w:Sulfur_dioxide | mild but useful reducing agent
+sxew | w:Solvent_extraction_and_electrowinning | first extracts and upgrades copper
+liquidcu | https://lirias.kuleuven.be/retrieve/743366 | LIX 984 enabled selective
+salox | w:Copper_extraction | complexation to salicylaldoxime
+chelorg | w:Copper_extraction | The chelators bind the copper ions
+claw | w:Chelation | claw
+heme | w:Chelation | hemoglobin
+cosalt | w:Cobalt(II)_carbonate | pink
+co3o4mix | w:Cobalt(II,III)_oxide | mixed valence
+coo950 | w:Cobalt(II)_oxide | 950
+ivct | w:Intervalence_charge_transfer | color
+quick | w:Quicklime | carbon dioxide
+gr3 | w:Graphite | van der Waals
+grwrite | w:Graphite | writing stone
+grcond | w:Graphite | within the
+chalcname | w:Chalcopyrite | striking fire
+chalcis | w:Chalcopyrite | chemical formula CuFeS
+chalctet | w:Chalcopyrite | bonded to|coordinat
+chalcgold | w:Chalcopyrite | gold
+sulfidebond | w:Electronegativity | attract
+baux | w:Bauxite | aluminium hydrox|gibbsite
+bauxred | w:Red_mud | iron oxide
+bauxname | w:Bauxite | Les Baux
+hydroxide | w:Hydroxide | diatomic anion
+bayer | w:Bayer_process | sodium hydroxide
+bayerno | w:Bayer_process | not dissolve|do not dissolve|insoluble
+bayerion | w:Bayer_process | sodium aluminate|Al(OH)4
+brinepond | w:Lithium_carbonate | shallow pans
+brinemonths | pmc:PMC11396088 | can take a few months
+brineis | w:Salar_de_Uyuni | saturated solution of sodium chloride
+brinemost | pmc:PMC11396088 | Most lithium exists in brines
+halite | w:Evaporite | followed by halite
+solvshell | w:Solvation_shell | electronegative oxygen atom of the water
+watershape | w:Properties_of_water | two lone pairs of electrons
+waterpol | w:Chemical_polarity | A water molecule, a commonly used
+sulfuric | w:Sulfuric_acid | sulfate anion
+sodaash | w:Sodium_carbonate | extracted from the ashes
+sodasol | w:Sodium_sulfate | highly soluble in water
+surf | w:Comminution | increases the surface area
+heatke | w:Temperature | reflects the average kinetic energy
+pottery | w:Pottery | induces reactions
+softener | w:Water_softening | sodium ions
+silica | w:Silicon_dioxide | covalently bonded in a tetrahedral
+limescale | w:Limescale | consisting mainly of calcium carbonate
+bloom | w:Bloomery | carbon monoxide from the incomplete
+cobaltox | w:Cobalt | Common oxidation states of cobalt
+redox | w:Redox | The sodium atom is oxidized|rusting|Oxidation is the loss
+o2electroneg | w:Oxygen | potent oxidizing agent
+air21 | w:Oxygen | 20.95%
+rustred | w:Rust | flaky and friable
+oxide5 | w:Aluminium_oxide | almost instantly
+alpass | w:Aluminium | process termed passivation
+smeltso2 | w:Copper_extraction | FeO
+slag | w:Copper_extraction | slag
+cu99 | w:Copper_extraction | 99.99
+anodeslime | w:Copper_extraction | anode slime
+lessnoble | w:Copper_extraction | less noble
+silverplate | w:Silver | silver-plated
+goldair | w:Gold | does not react with oxygen
+electropl | w:Electroplating | Cu2+ is reduced to metallic copper
+metalslide | w:Metallic_bonding | freedom of electrons to migrate
+metalbond | w:Metallic_bonding | delocali
+metalshine | w:Metallic_bonding | lustre|luster|reflect
+drum | w:Copper_foil | drum
+drumpat | https://patents.google.com/patent/US11283080B2/en | detached and wound from the guide roller
+cufoil10 | https://www.mdpi.com/2313-0105/9/6/305 | with a thickness of 10 µm
+alfoilkitchen | w:Aluminium_foil | 0.016
+hallT | w:Hall–Héroult_process | 940
+hallmelt | w:Hall–Héroult_process | 2072|2,072
+hallcath | w:Hall–Héroult_process | liquid aluminium to be deposited at the cathode
+hallsink | w:Hall–Héroult_process | sinks to the bottom of the electrolytic
+cryoname | w:Cryolite | Greek
+cryois | w:Cryolite | sodium hexafluoroaluminate
+recyc | w:Aluminium_recycling | 5%
+cryosol | w:Cryolite | solvent|dissolv
+spher | https://www.mdpi.com/2313-0105/9/6/305 | snow
+edgeplane | https://www.mdpi.com/2313-0105/9/6/305 | can only intercalate via the edge
+flatlie | https://www.mdpi.com/2313-0105/9/6/305 | Therefore, the intercalation is limited
+spherrand | https://www.mdpi.com/2313-0105/9/6/305 | exhibit a random orientation
+pitchcoat | pmc:PMC9268190 | A carbon coating is applied to increase
+pitchclean | pmc:PMC9268190 | clean and smooth surface
+purify | pmc:PMC11278963 | 99.9
+purhf | pmc:PMC11278963 | HF|hydrofluoric
+pitchis | w:Coal_tar_pitch | viscous dark liquid
+petcoke | w:Petroleum_coke | final carbon-rich solid material
+syng | w:Graphite | Synthetic graphite
+graph3000 | https://www.mdpi.com/2313-0105/11/10/365 | 95.7%
+lic6 | w:Graphite_intercalation_compound | LiC
+intercal | w:Intercalation_(chemistry) | Intercalation expands
+lcoheat | w:Lithium_cobalt_oxide | 900 °C
+lcolayer | w:Lithium_cobalt_oxide | layers
+lcoox | w:Lithium_cobalt_oxide | trivalent|Co3+
+bakingsoda | w:Baking_powder | releasing carbon dioxide gas
+sbrside | pmc:PMC8050716 | SBR
+pvdfside | pmc:PMC8050716 | PVDF
+pvdfstab | pmc:PMC12279689 | 5 V
+pvdfvdw | pmc:PMC12279689 | van der Waals
+cfstrong | w:Carbon–fluorine_bond | the strongest in organic chemistry
+fneg | w:Electronegativity | fluorine is the most
+ptfe | w:Polytetrafluoroethylene | strength of carbon–fluorine bonds
+sbris | w:Styrene-butadiene | families of synthetic rubbers
+rubchain | w:Rubber_elasticity | large, chain-like
+cbis | w:Carbon_black | incomplete combustion
+cbbatt | w:Carbon_black | common conductive additive
+cbnet | https://www.mdpi.com/2313-0105/9/6/305 | forming an enhanced conductive network
+foilsides | w:Lithium-ion_battery | aluminium for cathode and copper for anode
+cunoalloy | w:Lithium-ion_battery | lithium does not alloy with it
+sdifoil | https://news.samsungsdi.com/global/articleView?seq=272 | forms alloys at low voltage
+alf3 | https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04 | outer layer of AlF3
+cudiss | https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04 | copper oxidation/dissolution is very likely
+sepjob | w:Separator_(electricity) | keep the two electrodes apart
+sepshut | pmc:PMC13336748 | 130
+seppore | https://publikationen.bibliothek.kit.edu/1000162410/157161045 | average pore size of commercial
+seppoly | w:Separator_(electricity) | microporous polyethylene
+liradius | w:Lithium | approximately that of the lithium ion
+libdis | w:Lithium-ion_battery | discharged state
+libcase | w:Lithium-ion_battery | sealed container
+libext | w:Electric_battery | only when electrons move through the external
+libflow | w:Electric_battery | flow through the circuit and reach
+lib42 | w:Lithium-ion_battery | until a voltage of 4.2 V
+libovervolt | w:Lithium-ion_battery | over-voltage
+libwater | w:Lithium-ion_battery | non-aqueous
+mvtr | w:Aluminium_foil | protective barrier
+metfilm | w:Metallised_film | snack foods
+watersplit | w:Electrolysis_of_water | 1.23
+lipfwater | w:Lithium_hexafluorophosphate | HF
+vacdry | https://publikationen.bibliothek.kit.edu/1000135772/133051866 | hydrofluoric|HF
+bakevac | pmc:PMC8050716 | vacuum oven
+boilvac | w:Boiling_point | partial vacuum
+hexaf | w:Lithium_hexafluorophosphate | inorganic compound
+weakan | w:Non-coordinating_anion | were considered weakly coordinating
+pcshell | w:Propylene_carbonate | effective solvation shell around lithium
+electrolytesalt | https://www.osti.gov/servlets/purl/1501533 | typically contains LiPF6 salt
+purewater | w:Properties_of_water | conductivity
+seidef | w:Solid_electrolyte_interphase | insulat
+seiself | w:Solid_electrolyte_interphase | passivat|self
+seiirr | https://iopscience.iop.org/article/10.1149/2.1441707jes | On the first charge of a lithium-ion battery
+seitunnel | https://www.osti.gov/servlets/purl/1501533 | on the order of 10–100 nm
+seipassiv | https://www.osti.gov/servlets/purl/1501533 | electronically insulating and ionically conducting
+seicrack | https://www.osti.gov/servlets/purl/1501533 | SEI failure mechanisms
+seico3 | https://www.osti.gov/servlets/purl/1501533 | multi-layered structure
+seigas | https://www.osti.gov/pages/servlets/purl/1879455 | C2H4 evolution results from
+gasform | pmc:PMC8050716 | Another degassing step|gas generated from the formation
+hair | w:Hair | 0.017 to 0.18
+goal | w:Goal_(sports) | 7.32
+lampis | w:Incandescent_light_bulb | Joule heating a filament
+joule | w:Joule_heating | collide with the quasi-particles
+glowq | w:Thermal_radiation | charge-acceleration
+overdis | pmc:PMC4957210 | The internal short caused by Cu deposition
+band | w:Valence_and_conduction_bands | these groups are called insulators
+conductor | w:Electrical_conductor | charge carriers are negatively charged electrons
+lfpsafe | w:Lithium_iron_phosphate | better safety characteristics
+lfpcost | w:Lithium_iron_phosphate_battery | Because of their low cost
+lfpnoco | w:Lithium_iron_phosphate_battery | contains neither nickel
+annealing | w:Crystallization | cooling rate
+aloxide | w:Aluminium_oxide | commonly called alumina
+caustic | w:Sodium_hydroxide | caustic
+soap | w:Micelle | hydrophilic
+diffusion | w:Vapor_barrier | resists diffusion of moisture
+usgsli | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf | seven mineral operations in Australia
+usgsco | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf | world’s leading source of mined cobalt
+usgsc | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf | leading natural graphite supplier
+coart | w:Cobalt | use hand tools
+greenb | w:Greenbushes_mine | hard-rock lithium mine
+chuqui | w:Chuquicamata | is the largest open pit copper mine in terms
+chile | w:Copper | supplies the US with 70%
+guinea | w:Bauxite | Guinea is the largest producer
+kinsurf | w:Chemical_kinetics | the more finely divided
+dust | w:Dust_explosion | To support rapid combustion
+hemeiron | w:Hemoglobin | porphyrin.
+ely | w:Electrolyte | able to be taken apart
+elydef | w:Electrolyte | dissociates into ions in solution
+nacl | w:Electrolyte | sodium chloride is molten
+enamel | w:Vitreous_enamel | offer protection to the core
+metalhot | w:Metal | conducts electricity and heat relatively well
+metalshiny | w:Metal | Most metals are shiny
+egg | w:Denaturation_(biochemistry) | egg whites, which are
+elling | w:Ellingham_diagram | The lower the position of a metal
+diffanneal | w:Atomic_diffusion | thermally-activated movement
+diffequil | w:Atomic_diffusion | thermally-activated movement
+saloxlig | w:Salicylaldoxime | recyclable extractant
+drc63 | w:Cobalt | currently produces 63%
+seiuse | w:Solid_electrolyte_interphase | consumes lithium irreversibly
+seirupt | w:Solid_electrolyte_interphase | Repeated rupture
+co3o4 | w:Cobalt(II,III)_oxide | It is a black
+cooair | w:Cobalt(II,III)_oxide | upon heating at around 600
+cocalc | w:Cobalt(II)_carbonate | accompanied by partial oxidation
+ionbrittle | w:Ductility | delocalized electrons allow metal atoms to slide
+brittle2 | w:Ductility | This brittleness primarily stems
+chalcshare | w:Chalcopyrite | bonded to two copper atoms and two iron
+lfpox | w:Lithium_iron_phosphate_battery | release oxygen upon heating
+lfpenergy | w:Lithium_iron_phosphate_battery | specific energy of LFP batteries is lower
+radcharge | w:Ionic_radius | decreases with increasing positive charge
+elyecond | https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04 | poor electronic conductivity, good ionic
+mudbase | w:Red_mud | solid/liquid separation processes
+dendr | https://iopscience.iop.org/article/10.1088/2515-7655/ac0c04 | potentially dangerous short circuit
+so2red | pmc:PMC11396088 | to more soluble Co2+
+cu99b | w:Blister_copper | The purity of this product is 98%
+paper | w:Paper | between 0.07 and 0.18
+cufoil7 | pmc:PMC13556142 | typical 7–8 µm thick Cu foil
+bakeT | pmc:PMC8050716 | 60°C–150°C heating
+inactive | pmc:PMC11950987 | by reducing inactive components
+liloss | pmc:PMC12670365 | to compensate for the salt loss through evaporation
+lilist | w:Lithium | led by Australia at
+coppertab | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf | =Mine production, 2025 estimate, thousand tonnes: Chile 5,300, world total 23,000 (23%).
+bauxtab | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf | =Bauxite mine production, 2025 estimate, thousand tonnes: Guinea 150,000, world total 440,000 (34%).
+litab | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf | =Mine production, 2025, tonnes: Australia 92,000, world total 290,000 (32%). The US figure is left out of the total.
+cotab | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf | =Mine production, 2025 estimate, tonnes: Congo (Kinshasa) 230,000, world total 310,000 (74%).
+qidashan | w:Anshan | Qidashan open cast iron ore mine
+luobei | https://www.stdaily.com/web/English/2026-05/13/content_515342.html | covers the entire open-pit mine
+alfoilpat | https://patents.google.com/patent/US20200328426A1/en | the latter has a thickness of 8 to 20 μm
+alfoilpat2 | https://patents.google.com/patent/CN119895063A/en | is preferably 7 μm to 15 μm
+luobei2 | https://www.stdaily.com/web/English/2026-05/13/content_515342.html | along the stepped mine roads
+zhuthin | paper:zhu | was reduced down to 10
+zhualloy | paper:zhu | it is difficult to use Al for anodes
+zhucu | paper:zhu | Though the dissolution of Cu at high potentials >> Though the
+zhuskin | paper:zhu | the passivation film consists of
+zhupass | paper:zhu | enables Al to serve as the current collector
+zhubind | paper:zhu | Polymeric binder, usually
+zhusides | paper:zhu | foils for cathodes and anodes, respectively
+zhucu10 | paper:zhu | Samsung 30Q LIB has a 10
+zhudead | paper:zhu | Considering current collectors are essentially
+zhangsep | paper:zhang | is placed between the positive electrode and the negative electrode >> The separator is << physical contact
+zhangpore | paper:zhang | average pore size below
+zhangpe | paper:zhang | Nearly all microporous polymer membranes >> Nearly all << (PP)
+zhangshut | paper:zhang | shutdown temperature and >> For the PE << melting temperature.
+zhangtouch | paper:zhang | could come into direct contact and
+zhangshrink | paper:zhang | can shrink as much as 10%
+peledfirst | paper:peled | On the first charge of a lithium-ion battery
+peledthick | paper:peled | The typical thickness of the anode SEI
+peledlayer | paper:peled | has the properties of a solid electrolyte with high electronic
+peledheal | paper:peled | to form a fresh thin protective film
+peledsalt | paper:peled | describe and demonstrate the SEI >> LiF and Li2CO3 close << electrode surface
+peledtunnel | paper:peled | needed to prevent electron tunneling >> calculated an SEI << electron tunneling.
+xuwater | paper:xu | bond is rather labile toward hydrolysis >> the P-F bond << (Scheme 5).
+xudend | paper:xu | When dendrite growth pierces
+xulic6 | paper:xu | The most lithium-enriched intercalation >> The most lithium-enriched << LiC6
+xuions | paper:xu | the transport of ions is realized
+xupull | paper:xu | stability of the salt crystal lattice
+xufirst | paper:xu | occurs only during the first charge
+xusalt | paper:xu | Among the numerous salts vying
+xuproton | paper:xu | rules out the use of any solvents that have active protons >> the strongly oxidizing cathodes << solvating salts
+xual | paper:xu | the role of Al as a cathode substrate >> the role of Al
+xurock | paper:xu | cell that employs graphitic carbon as anode
+antcalc | paper:antolini | the precursor being simply ground
+antevap | paper:antolini | evaporation of lithium species
+antlayer | paper:antolini | Co and Li planes alternate >> layered structure, in which << stacking
+antmixed | paper:antolini | is not ideally layered >> the structure of LT
+antstart | paper:antolini | owing to insufficient mixing
+antpush | paper:antolini | decreases the electrostatic shielding
+bofref | https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/ | second-largest refiner of key critical materials
+bofmine | https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/ | ore production is only
+usgscoref | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf | world leading producer of refined cobalt
+ganfeng | w:Ganfeng_Lithium | largest lithium salt producer in China
+xinyu | w:Ganfeng_Lithium | is headquartered in Xinyu
+guixi | w:Jiangxi_Copper | only copper smelting facility in the world
+guixipic | https://commons.wikimedia.org/wiki/File:201612_Guixi_Smelter_of_Jiangxi_Copper_Corporation.jpg | =From the photo's page: Guixi Smelter of Jiangxi Copper Corporation, 27 December 2016.
+altab | https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf | =Smelter production, 2025 estimate, thousand tonnes: China 45,000, world total 74,000 (61%).
+alpower | w:Aluminium | pushing producers to locate smelters
+alpic | https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%85_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D0%B7%D0%BD%D1%8B%D1%85_%D0%B2%D0%B0%D0%BD%D0%BD_%D0%B4%D0%BB%D1%8F_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D0%B2%D0%BA%D0%B8_%D0%B0%D0%BB%D1%8E%D0%BC%D0%B8%D0%BD%D0%B8%D1%8F_%D1%81_%D1%81%D0%B8%D0%BB%D0%BE%D0%B9_%D1%82%D0%BE%D0%BA%D0%B0_400_%D0%9A%D0%90_%D0%B2_%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE-%D0%B8%D0%BD%D0%BD%D0%BE%D0%B2%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5_%22%D0%AE%D0%B9%D0%BB%D1%8F%D0%BD%D1%8C%22_%D0%B2_%D0%B3._%D0%93%D1%83%D0%BD%D1%8A%D0%B8_(%D0%9A%D0%B8%D1%82%D0%B0%D0%B9).jpg | =Translated from the photo's Russian title: Shop of electrolysis baths for smelting aluminium at a current of 400 kA, in the Yulian industrial park in the city of Gongyi (China). Dated 5 July 2008.
+ieachain | https://www.iea.org/reports/global-ev-outlook-2026/manufacturing-and-trade | over 80% of battery cell production
+ieacluster | https://www.iea.org/reports/global-ev-outlook-2026/manufacturing-and-trade | tightly clustered supply chain
+ieause | https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries | Regionally, EV battery deployment
+huayou | w:Huayou_Cobalt | battery cathode material production
+quzhou | w:Huayou_Cobalt | in Huayou Quzhou commenced
+catlhq | w:CATL | headquartered in Ningde
+catlbig | w:Ningde | biggest lithium-ion batteries manufacturer
+catlde | w:CATL | Germany (Arnstadt)
+catlpic | https://commons.wikimedia.org/wiki/File:CATL_Arnstadt.jpg | =From the photo's page: CATL Arnstadt, 28 November 2021.
+coulomb | w:Coulomb's_law | proportional to the product of the magnitudes of their charges and inversely
+intercalis | w:Intercalation_(chemistry) | reversible inclusion or insertion
+grgraph | w:Graphite | meaning to write or draw
+bauxfound | w:Bauxite | Pierre Berthier
+koboldgame | w:Kobold | Clash of Clans
+koboldja | w:Kobold | anime
+sitetra | w:Silicate_mineral | tetrahedr
+rockshare | https://www.mdpi.com/2673-6489/6/3/65 | 65% share of global production in 2024
+uyunimirror | w:Salar_de_Uyuni | thin layer of dead calm water
+
+# the ore, metal and salt flat photos: what each photo page says it shows
+phli_o | https://commons.wikimedia.org/wiki/File:Spodumene-usa59abg.jpg | =From the photo's page: Spodumene. Locality: Walnut Hill Pegmatite Prospect, Huntington, Hampshire County, Massachusetts, USA. “A LARGE, 660-gram single, sharply terminated crystal of spodumene”.
+phli_m | https://commons.wikimedia.org/wiki/File:Limetal.JPG | =From the photo's page: “Pieces of Lithium metal from the Dennis s.k collection”.
+phco_o | https://commons.wikimedia.org/wiki/File:Heterogenite-Chrysocolla-131666.jpg | =From the photo's page: Heterogenite, Chrysocolla. Locality: L'Etoile du Congo Mine, Lubumbashi, Democratic Republic of Congo. “warty-looking (in an attractive way!) black heterogenite, bubbled up richly upon a crust of bright blue chrysocolla”.
+phco_m | https://commons.wikimedia.org/wiki/File:Kobalt_13g.jpg | =From the photo's page: “Cobalt, Piece of an electrolytically made plate, 99.9 % pure”.
+phc_o | https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg | =From the photo's page: Graphite. Locality: Old Beneis Farm, Marlborough, New Hampshire, USA. “A large, solid mass of elemental carbon or graphite”.
+phcu_o | https://commons.wikimedia.org/wiki/File:Chalcopyrite-199453.jpg | =From the photo's page: Chalcopyrite. Locality: Ballard Mine, Baxter Springs, Kansas, USA. “An old Treece chalcopyrite specimen”, “with very sharp, bright brassy crystals to one centimeter”.
+phcu_m | https://commons.wikimedia.org/wiki/File:Cu-Scheibe.JPG | =From the photo's page: “Continuous casting copper disc (99.95% pure), macro etched, ∅ ≈83 mm.”
+phal_o | https://commons.wikimedia.org/wiki/File:Bauxite_h%C3%A9rault.JPG | =From the photo's page: “bauxite (hérault)”.
+phal_m | https://commons.wikimedia.org/wiki/File:Lingot_aluminium.jpg | =From the photo's page: “Aluminium ingot”.
+phuyuni | https://commons.wikimedia.org/wiki/File:Salar_de_Uyuni-5_(53641294827).jpg | =From the photo's page: “Salar de Uyuni-5”, by Otávio Nogueira.
+chryso | w:Chrysocolla | copper
+
+# the hints on the globe
+hintau | w:Australia | is often dubbed the "island continent"
+hintdrc | w:Democratic_Republic_of_the_Congo | is a country in Central Africa
+hintdrceq | w:Democratic_Republic_of_the_Congo | Equator|equator
+hintcl | w:Chile | A long and narrow coastal
+hintgn | w:Guinea | is a coastal country located in West Africa
+hintgnsize | w:Guinea | an area of 245,857
+hintcn | w:China | is a country in East Asia
+kilnfuse | pmc:PMC8658623 | melting and agglomeration of spodumene with impurities are observed
+kilncap | pmc:PMC8658623 | melting and agglomeration occurring in square
+kilnspots | pmc:PMC8658623 | fused together in Figure 7i due to melting
+mixsettle | w:Mixer-settler | quiescent settling stage
+settlecalm | w:Mixer-settler | calm pool downstream
+heme4n | w:Hemoglobin | coordinates with the four nitrogen atoms
+sepphoto | pmc:PMC11436061 | photographs of the bare PP separator
+sephalf | pmc:PMC11436061 | exposed the separators to a high temperature
+blackabs | w:Black | absorption of visible light
+ivctdef | w:Intervalence_charge_transfer | associated with mixed valence compounds
+quickf | w:Quicklime | decomposition of materials, such as limestone
+pondnext | w:Lithium_carbonate | is transferred successively
+pondsalt | w:Lithium_carbonate | In the first pan, halite
+pondphoto | https://commons.wikimedia.org/wiki/File:Lithium_Ponds_of_Chile%27s_Salar_de_Atacama_(SVS15006).jpg | revealing the evaporation and shifting colors
+acidox | w:Basic_oxide | with an acid to form a salt and water

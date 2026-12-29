@@ -1,0 +1,29 @@
+/* walks the game like a player and checks back and forward against what was on the screen. arg: 1, 2, 3 (part) and port */
+import{open}from'./cdp.mjs';const part=process.argv[2],b=await open('http://localhost:8774/?play',1920,940,9490+ +part);let bad=0;
+const S=()=>b.ev(`(()=>{const v=i=>{const e=document.getElementById(i);return e&&!e.hidden},T=i=>document.getElementById(i).textContent;if(v('intro'))return document.getElementById('iw')?'CONTENTS':'TITLE';if(v('geo'))return 'GLOBE '+T('gq').slice(0,34)+' | '+T('gn')+' | '+(document.getElementById('gp').hidden?'globe':'photo');if(v('mol'))return document.getElementById('mol').dataset.k+' '+T('mq').slice(0,30)+' | '+T('mn')+' | '+T('mc').slice(0,40);const tray=[...document.querySelectorAll('#tray .item')].map(x=>x.dataset.i);return 'SHOP '+T('task').slice(0,14)+' tray:'+tray+' bins:'+[...document.querySelectorAll('.bin')].map(x=>x.querySelectorAll('svg').length).join('')+' '+document.querySelector('#task strong')?.textContent.slice(0,30)})()`);
+const c=async(q,t=60)=>{const r=await b.ev(`(()=>{const e=[...document.querySelectorAll('${q}')].find(x=>x.getBoundingClientRect().width);if(!e)return 'MISSING';if(e.disabled)return 'DISABLED';e.click();return ''})()`);await b.wait(t);return r};
+const w=()=>b.ev(`['intro','geo','mol'].find(i=>!document.getElementById(i).hidden)||'top'`);
+const A=async d=>d>0&&await S()==='TITLE'?c('#ts',1200):c(`#${await w()} .arr button[data-d="${d}"]`,40);
+const eq=(what,a,e)=>{if(JSON.stringify(a)!==JSON.stringify(e)){bad++;console.log('WRONG',what,'\n  got     ',a,'\n  expected',e)}else console.log('ok',what)};
+const pages=async log=>{for(let g=0;g<80;g++){const x=await w();if(x==='top')return;const t=await S();log.push(t);if(t.startsWith('made'))return;if(x==='geo'){if(!await c('#gnext'))continue;if(!await c('#gphoto'))continue;await c('#gshow',2800);log.pop();continue}if(t.startsWith('quiz')){await c('#mol #vrev');await c('#vyes');continue}await c('#vnext')}};
+const place=async(id)=>{await c(`.item[data-i=${id}]`);await c('#vuse');await c(`.bin[data-bin=${id}]`,1050)};
+const back=async(log,name)=>{const got=[await S()];for(let i=1;i<log.length;i++){await A(-1);got.unshift(await S())}eq(name+': back page by page, '+log.length+' pages',got,log);const f=[await S()];for(let i=1;i<log.length;i++){await A(1);f.push(await S())}eq(name+': forward again',f,log)};
+if(part==='1'){const log=[await S()];await c('#ts',1200);log.push(await S());await c('#istart');for(let i=0;i<5;i++){log.push(await S());await c('#gshow',1100);await c('#gphoto');log.push(await S());await c('#gnext')}
+ log.push(await S());for(const id of['cu','li','al','co']){await place(id);await pages(log);log.push(await S())}
+ console.log(log.filter(x=>x.startsWith('SHOP')).join('\n'));await back(log,'title to sorting');
+ const T=[];await A(-2);T.push(await S());await A(-2);T.push(await S());await A(-2);T.push(await S());await A(-2);T.push(await S());await A(2);T.push(await S());await A(2);T.push(await S());await A(2);T.push(await S());console.log('stage arrows\n  '+T.join('\n  '));
+ for(let i=0;i<30&&!(await S()).includes('bins:01');i++)await A(1);
+ console.log('at',await S());}
+if(part==='2'){await c('#ts',1200);await c('#istart');await c('#gskip');await place('cu');await pages([]);await place('li');await pages([]);const two=await S();
+ for(let i=0;i<30&&(await S())!==two;i++);while((await S())===two||!(await S()).startsWith('SHOP'))await A(-1);const one=await S();console.log('one ore placed:',one);
+ await place('co');const log=[one];await pages(log);log.push(await S());await back(log,'other order after going back');
+ for(const id of['al','li','c']){await place(id);const l=[];await pages(l);if(id==='c'){console.log('last ore to end:',l.length,l.at(-1));await back(l,'quiz, facts, made')}}
+ await c('#vgo');const t=[];await pages(t);console.log('after made:',await S());eq('no errors',b.errs,[])}
+if(part==='3'){const T=async d=>{const r=await A(d);return r||await S()};const L=[];for(let i=0;i<15;i++)L.push(await T(i?2:2));console.log('>> from the title\n  '+L.join('\n  '));await c('#ts',1200);const M=[];for(let i=0;i<15;i++)M.push(await T(2));console.log('>> from the contents\n  '+M.join('\n  '));const K=[];for(let i=0;i<15;i++)K.push(await T(-2));console.log('<< back\n  '+K.join('\n  '));
+ await c('#ts',1200);for(let i=0;i<4;i++)await A(2);const s0=await S();await c('.item[data-i=ore]');const k0=await S();await A(-1);eq('card: back puts it back',await S(),s0);await c('.item[data-i=ore]');eq('card: opens again',await S(),k0);await A(-1);
+ await c('#contents');await A(-1);const ti=await S();await c('#ts',1200);await c('#istart');eq('contents button returns',[ti,await S()],['TITLE',s0]);await A(-1);console.log('page before workshop 2-3:',await S())}
+if(part==='4'){const K='ore-to-battery-debug-2',L=async(o,u)=>{await b.ev(`localStorage.setItem('${K}',JSON.stringify(${JSON.stringify(o)}))`);await b.send('Page.navigate',{url:'http://localhost:8774/'+u});await b.wait(1800)},T=async d=>(await A(d))||await S();
+ await L({s:3,max:12,missed:[],geo:5,hist:[]},'?play');await c('#ts',1200);const M=[];for(let i=0;i<15;i++)M.push(await T(2));console.log('>> everything unlocked\n  '+M.join('\n  '));
+ const f=[await S()];for(let i=0;i<900;i++){const r=await A(-1);if(r)break;f.unshift(await S());if(f[0]==='TITLE')break}console.log('< from the last workshop to the title:',f.length,'pages');
+ await L({s:2,max:2,missed:[],geo:5,hist:['0|sc|hete|0','0|sc|spod|0','0|sc|chal|0','0|sc|baux|0','0|sc|grap|0','0|made||0','1|sc|crush|0','1|made||0']},'');await b.ev(`document.getElementById('dplay').click()`);console.log('old save opens at',await S());const O=[];for(let i=0;i<400;i++){const r=await A(-1);const x=await S();if(r||x==='TITLE')break;if(x.startsWith('SHOP'))O.push(x)}console.log('old save, going back\n  '+O.join('\n  '))}
+console.log('errors',b.errs,bad?bad+' WRONG':'ALL RIGHT');await b.close();process.exit()

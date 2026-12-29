@@ -1,0 +1,3 @@
+import{open}from'./cdp.mjs';import fs from'fs';const SP=process.argv[2];const M=JSON.parse(fs.readFileSync('C:/Users/kouhen/Projects/Ore_To_Battery_Game/sources/marks.json'));const b=await open('about:blank',1200,850,9451);let bad=[];
+for(const i in M){await b.send('Page.navigate',{url:'http://localhost:8773/quote/'+i});await b.wait(450);const r=JSON.parse(await b.ev(`JSON.stringify([document.getElementById('g').naturalWidth,document.getElementById('g').offsetTop+document.getElementById('g').offsetHeight*${M[i].top}-scrollY])`));if(!(r[0]>500&&r[1]>40&&r[1]<700))bad.push([i,...r]);if(/zhucu$|antcalc|xuwater|zhangpore/.test(i))await b.shot(SP+'/q_'+i+'.png')}
+console.log(Object.keys(M).length,'pages, not in view:',bad,b.errs);await b.close();
