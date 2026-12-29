@@ -47,3 +47,6 @@ bg.copernicus.org/articles/15/693 | Ma and others 2018, carbon in plants, Biogeo
 Insight-164 | Oxford Institute for Energy Studies 2025: Western battery graphite markets
 arxiv.org/pdf/2503.21521 | Securing the supply of graphite for batteries (arXiv, 2025)
 where-china-gets-its-oil | Columbia Center on Global Energy Policy 2026: where China gets its oil
+US20230178816 | Patent US20230178816: getting the gas out of battery cells
+bu-802b | Battery University: self-discharge
+bu-808a | Battery University: how to awaken a sleeping Li-ion

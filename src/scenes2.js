@@ -62,6 +62,6 @@ const FACT={
 10:[['lfp','Some batteries use no cobalt at all','Many newer batteries use iron and phosphate instead. They hold a bit less, but iron is cheap and they are harder to set on fire.','Picture swapping a posh glass shelf for a cheap, strong iron one.',[
  ['In the cobalt kind, oxygen is held only by cobalt. If it gets very hot, some oxygen can break loose and feed a fire.',w=>w.add('r','CoO',500,280).jig('r',5).add('o','O2',760,100,'',[640,250])],
  ['In phosphate, each phosphorus grips four oxygens with strong bonds. Even when it is very hot, they stay put.',w=>w.gone('*').add('f0','Fe',330,280,'2+').add('f1','Fe',670,280,'2+').add('p','P',500,280)&&around(500,280,58,4,.8).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1]))],
- ['Iron does the same job as cobalt, switching between two plus and three plus as lithium comes and goes.',w=>w.add('l','Li',330,430,'+',[60,500]).ch('f0','3+')]]]]};
+ ['Iron does the job that cobalt did in your battery. When a lithium leaves, an electron must leave too, to keep the balance. Iron gives one up, going from two plus to three plus.',w=>w.add('l','Li',330,400,'+').add('e','e',330,235,'−')&&w.to('l',330,515).to('e',330,70).ch('f0','3+').txt('t','iron: 2 plus becomes 3 plus',670,170)]]]]};
 const factsFor=k=>(FACT[k]||[]).map(x=>'f_'+x[0]);
 for(const k in FACT)for(const [id,q,an,h,b] of FACT[k])SC['f_'+id]={id:'f_'+id,q,bare:1,b:[['Fun fact: '+q+'. '+an,b[0][1]],...b,...(h?[['To aid memory: '+h,null,'hook']]:[])]};

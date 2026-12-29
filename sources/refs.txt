@@ -373,3 +373,9 @@ carbsub | w:Carbon | so it sublimes at about
 phoil | https://commons.wikimedia.org/wiki/File:Nizhnevartovsk,_lake_Kymyl_area.jpg | =From the photo's page: Nizhnevartovsk, pumpjacks near lake Kymyl (in Russian: “станки-качалки вблизи озера Кымыл”).
 phoil_o | https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg | =From the photo's page: “Crude oil = petroleum in a flask and a small beaker.”
 phcoke_o | https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg | =From the photo's page: “Petroleum coke, close-up picture.”
+suckgas | https://patents.google.com/patent/US20230178816A1/en | is pierced in a vacuum chamber and the escaping
+swell7 | https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf | graphite anodes may expand by around 7 per cent
+leakdown | https://batteryuniversity.com/article/bu-802b-what-does-elevated-self-discharge-do | the protection circuit adds another 3 percent per month
+coppershunt | https://batteryuniversity.com/article/bu-808a-how-to-awaken-a-sleeping-li-ion | Copper shunts may have formed inside the cells
+feswitch | w:Lithium_iron_phosphate | concomitant with oxidation of Fe
+phdipole | https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif | =From the photo's page: “Modulus of the Poynting vector for an oscillating electric dipole”. The Poynting vector says how much energy the light carries, and where.

@@ -26,7 +26,7 @@ gift | 0 so2mild co3hard | 1 so2red | 2 so2red acidox | 3 so2mild redox | 4 bloo
 claw | 0 cobaltox liquidcu | 1 claw saloxlig salox | 2 liquidcu chelorg | 3 chelorg mixsettle settlecalm | 4 hemeiron heme heme4n | 5 claw
 pinkfall | 0 cosalt | 1 cosalt closer | 2 cosalt li2co3low | 3 cosalt
 breathe | 0 cocalc | 1 cocalc | 2 cocalc | 3 co3o4 blackabs co3o4mix ivctdef | 4 quick quickf heatke
-f_lfp | 0 lfpnoco lfpenergy lfpcost | 1 lfpox | 2 lfpox lfpsafe | 3 redox lfpnoco | 4 ~pic
+f_lfp | 0 lfpnoco lfpenergy lfpcost | 1 lfpox | 2 lfpox lfpsafe | 3 feswitch lfpnoco | 4 ~pic
 i_sand | 0 o2electroneg silica | 1 smeltso2 slag
 i_bolt | 0 electropl | 1 electropl
 hold | 0 chalcshare | 1 smeltso2 elling | 2 elling
@@ -80,13 +80,13 @@ follow | 0 libovervolt | 1 ionopp | 2 zhangsep | 3 ionopp | 4 ~pic
 skin | 0 xufirst seiself | 1 seiself seigas | 2 seigas seico3 | 3 peledheal | 4 ~pic
 stop | 0 peledlayer seipassiv | 1 peledtunnel | 2 seipassiv | 3 zhuskin peledlayer | 4 ~pic
 hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt | 3 libovervolt | 4 ~pic
-gas | 0 seigas | 1 pcshell | 2 gasform | 3 gasform | 4 ~pic
+gas | 0 seigas | 1 pcshell | 2 suckgas gasform | 3 suckgas gasform | 4 gasform | 5 ~pic
 f_thin | 0 peledthick hair goal | 1 peledthick | 2 peledlayer | 3 goal
 i_lamp | 0 lampis | 1 lampis joule
 open | 0 libext | 1 libext libflow | 2 libext | 3 ~pic
-glow | 0 lampis | 1 joule | 2 glowq | 3 joule heatke | 4 ~pic
-lost | 0 peledfirst | 1 peledsalt seico3 | 2 peledheal seicrack | 3 seico3 li2co3low | 4 ~pic
-drain | 0 cudiss | 1 cudiss | 2 overdis | 3 overdis dendr | 4 cudiss | 5 ~pic
+glow | 0 lampis | 1 joule | 2 glowq phdipole | 3 joule heatke glowq | 4 joule heatke | 5 ~pic
+lost | 0 peledfirst | 1 peledsalt seico3 | 2 swell7 | 3 seicrack peledheal | 4 seico3 li2co3low | 5 ~pic
+drain | 0 leakdown cudiss | 1 cudiss | 2 overdis coppershunt | 3 coppershunt overdis | 4 cudiss | 5 ~pic
 # workshop screens: s<stage-1>.<text>
 s0 | goal usgsli | no.cu chalcis | no.li spodis | no.c oilweight | no.al baux | no.co hetis | bin.li libflow | bin.co antlayer | bin.c xulic6 | bin.cu zhusides | bin.al zhusides
 s1 | goal spodis | 0.say decrep | 1.want kilnT | 1.low decrep | 1.high glass | 1.say decrep | 2.say hswap acid250 | 3.say lisulf | 4.say li2co3low
@@ -192,3 +192,4 @@ tiny | 0 petcoke | 1 rotor shaping | 2 shaping hair
 coke | 0 petcoke | 1 graph3000 syng | 2 graph3000 syng | 3 ~pic
 i_heavy | 0 cokercrack | 1 cokercrack petcoke
 x_graph | 0 carbsub
+p.dipole | = phdipole

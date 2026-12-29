@@ -1978,5 +1978,37 @@
   "q": "From the photo's page: “Petroleum coke, close-up picture.”",
   "u": "https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg#:~:text=Petroleum%20coke%2C%20close%2Dup%20picture",
   "t": 1
+ },
+ "suckgas": {
+  "n": "Patent: copper foil for lithium batteries",
+  "q": "During degassing, the cell pouch (bag) is pierced in a vacuum chamber and the escaping gases are allowed to vent.",
+  "u": "https://patents.google.com/patent/US20230178816A1/en#:~:text=During%20degassing%2C%20the%20cell%20pouch%20%28bag%29,are%20allowed%20to%20vent"
+ },
+ "swell7": {
+  "n": "Oxford Institute for Energy Studies 2025: Western battery graphite markets, page 3",
+  "q": "While graphite anodes may expand by around 7 per cent during charge/discharge, silicon anodes can expand anywhere between 250 and 300 per cent during charge, leading to fractures and premature cell failure.",
+  "u": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf#page=3",
+  "p": 3
+ },
+ "leakdown": {
+  "n": "Battery University: self-discharge",
+  "q": "Li-ion self-discharges about 5 percent in the first 24 hours and then loses 1–2 percent per month; the protection circuit adds another 3 percent per month.",
+  "u": "https://batteryuniversity.com/article/bu-802b-what-does-elevated-self-discharge-do#:~:text=Li%2Dion%20self%2Ddischarges%20about%205%20percent%20in,3%20percent%20per%20month"
+ },
+ "coppershunt": {
+  "n": "Battery University: how to awaken a sleeping Li-ion",
+  "q": "Copper shunts may have formed inside the cells that can lead to a partial or total electrical short.",
+  "u": "https://batteryuniversity.com/article/bu-808a-how-to-awaken-a-sleeping-li-ion#:~:text=Copper%20shunts%20may%20have%20formed%20inside,or%20total%20electrical%20short"
+ },
+ "feswitch": {
+  "n": "Wikipedia: Lithium iron phosphate",
+  "q": "During charge, the lithium ions are extracted concomitant with oxidation of Fe(II) ions to Fe(III):",
+  "u": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate#:~:text=During%20charge%2C%20the%20lithium%20ions%20are"
+ },
+ "phdipole": {
+  "n": "Wikimedia Commons, the photo's own page",
+  "q": "From the photo's page: “Modulus of the Poynting vector for an oscillating electric dipole”. The Poynting vector says how much energy the light carries, and where.",
+  "u": "https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif#:~:text=Modulus%20of%20the%20Poynting%20vector,oscillating%20electric%20dipole",
+  "t": 1
  }
 }

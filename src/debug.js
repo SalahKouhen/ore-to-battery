@@ -47,7 +47,7 @@ D.addEventListener('change',e=>{if(e.target.matches('.rmc')){const r=e.target.cl
 D.addEventListener('click',e=>{const c=e.target.closest('.dt'),id=c?.dataset.id;if(e.target.matches('.rs')){keep(id,{text:null});live();c.outerHTML=card(id);stat()}if(e.target.matches('.nt')){const n=c.querySelector('.no');n.hidden=false;n.focus()}if(e.target.matches('.gt'))go(id)});
 
 /* jump to where a text is shown */
-function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n\.t/.test(id)?0:1,0,()=>openGeo(0,1));tab('now');return}if(V){V.then=null;closeV()}if(id.startsWith('L:'))id=[...LBL[id.slice(2)]][0];
+function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n\.t/.test(id)?0:1,0,()=>openGeo(0,1));tab('now');return}if(V){V.then=V.ret=null;closeV()}if(id.startsWith('L:'))id=[...LBL[id.slice(2)]][0];
  if(m=/^s(\d+)\.out$/.exec(id)){load(+m[1],1);if(V){V.then=null;closeV()}lastList=Object.keys(SCENES).filter(k=>k.split(':')[0]===m[1]).flatMap(scenesFor);open_({k:'made',list:lastList,side:1})}
  else if(m=/^s(\d+)\.(?:(\d+)\.(\w+))?/.exec(id)){load(+m[1],1);if(m[2]!==undefined){const x=st(),n=+m[2]+(m[3]==='say'?1:0);for(let j=0;j<n;j++)if(x.steps[j].d)placed[x.steps[j].d]=1;i=n;if(s===9&&n)ion.fill(1);if(m[3]==='say')say(x.steps[n-1].say);draw()}}
  else if(/^[hm]\./.test(id)){const k=id.slice(2),m=id[0]==='m';go('g_'+(m?'li':k)+'-0');if(k==='yes'){V.g.hit=gOf().c;V.g.msg=yes()}else{V.g.bad=1;V.g.miss=k==='sea'?'':gOf().c==='China'?'India':'China';V.g.msg=wrong()}paintGeo();return}

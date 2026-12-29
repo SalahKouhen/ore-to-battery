@@ -124,3 +124,4 @@ SC.b_now={id:'b_now',q:'Your battery so far',bare:1,b:[['The filled parts are th
 SC.b_full={id:'b_full',q:'Your battery so far',bare:1,b:[['Every part of your battery is in.',null]]};
 SPIC['f_dug-0']={k:'c_o',cap:'Graphite, as it comes out of the ground.',alt:'A dark grey, shiny lump of graphite',by:'Robert M. Lavinsky, CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg'};
 ruin('x_graph','The carbon turned into gas and drifted away.',w=>{w.add('s0','sheet',500,430).add('s1','short',330,330);seqN(9).forEach(i=>w.add('c'+i,'C',120+i*95,90+(i*67)%130,'',[300+i*50,330]));w.jig('c*',6)});
+SPIC['glow-2']={k:'dipole',fit:1,clip:'inset(4.4% 0 0 0)',pre:'Animation',cap:'Light spreading out from two charges that shake up and down.',alt:'Glowing green rings spreading out from two small dots',by:'Jacopo Bertolotti, CC0, cropped',url:'https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif'};

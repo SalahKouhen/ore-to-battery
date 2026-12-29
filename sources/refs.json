@@ -3455,5 +3455,59 @@
   "n": 1,
   "alts": [],
   "table": 1
+ },
+ "suckgas": {
+  "key": "https://patents.google.com/patent/US20230178816A1/en",
+  "url": "https://patents.google.com/patent/US20230178816A1/en",
+  "quote": "During degassing, the cell pouch (bag) is pierced in a vacuum chamber and the escaping gases are allowed to vent.",
+  "n": 2,
+  "alts": [
+   "During degassing, the cell pouch (bag) is pierced in a vacuum chamber and the escaping gases are allowed to vent.",
+   "During degassing, the cell pouch (bag) is pierced in a vacuum chamber and the escaping gases are allowed to vent."
+  ]
+ },
+ "swell7": {
+  "key": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf",
+  "url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf",
+  "quote": "While graphite anodes may expand by around 7 per cent during charge/discharge, silicon anodes can expand anywhere between 250 and 300 per cent during charge, leading to fractures and premature cell failure.",
+  "n": 1,
+  "alts": [
+   "While graphite anodes may expand by around 7 per cent during charge/discharge, silicon anodes can expand anywhere between 250 and 300 per cent during charge, leading to fractures and premature cell failure."
+  ]
+ },
+ "leakdown": {
+  "key": "https://batteryuniversity.com/article/bu-802b-what-does-elevated-self-discharge-do",
+  "url": "https://batteryuniversity.com/article/bu-802b-what-does-elevated-self-discharge-do",
+  "quote": "Li-ion self-discharges about 5 percent in the first 24 hours and then loses 1–2 percent per month; the protection circuit adds another 3 percent per month.",
+  "n": 1,
+  "alts": [
+   "Li-ion self-discharges about 5 percent in the first 24 hours and then loses 1–2 percent per month; the protection circuit adds another 3 percent per month."
+  ]
+ },
+ "coppershunt": {
+  "key": "https://batteryuniversity.com/article/bu-808a-how-to-awaken-a-sleeping-li-ion",
+  "url": "https://batteryuniversity.com/article/bu-808a-how-to-awaken-a-sleeping-li-ion",
+  "quote": "Copper shunts may have formed inside the cells that can lead to a partial or total electrical short.",
+  "n": 1,
+  "alts": [
+   "Copper shunts may have formed inside the cells that can lead to a partial or total electrical short."
+  ]
+ },
+ "feswitch": {
+  "key": "w:Lithium_iron_phosphate",
+  "url": "https://en.wikipedia.org/wiki/Lithium_iron_phosphate",
+  "quote": "During charge, the lithium ions are extracted concomitant with oxidation of Fe(II) ions to Fe(III):",
+  "n": 1,
+  "alts": [
+   "During charge, the lithium ions are extracted concomitant with oxidation of Fe(II) ions to Fe(III):"
+  ]
+ },
+ "phdipole": {
+  "key": "https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif",
+  "url": "https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif",
+  "quote": "From the photo's page: “Modulus of the Poynting vector for an oscillating electric dipole”. The Poynting vector says how much energy the light carries, and where.",
+  "n": 1,
+  "alts": [],
+  "table": 1
  }
 }

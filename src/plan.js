@@ -13,9 +13,9 @@ function paintBat(){const side=/^b_[nf]/.test(cid()),n0=side?batAt():+cid().slic
  $('bp').querySelectorAll('[data-part]').forEach(b=>b.onclick=step_)}
 /* the battery button beside the globe: it appears once the player has reached the first outline, and its two housings fill in too */
 const batAt=()=>Math.max(max,s),batSeen=()=>!TV&&(max>=4||s>=4);
+const batIcon=n=>{const b=(x,k)=>`<rect x="${x}" y="17" width="12" height="16" rx="1.5" fill="${PARTS[k][4]<n?PARTS[k][5]:'none'}" stroke="#fff" stroke-width="2" ${PARTS[k][4]<n?'':'stroke-dasharray="3 2"'}/>`;return`<rect x="4" y="11" width="37" height="28" rx="4" fill="none" stroke="#fff" stroke-width="3" ${PARTS.can[4]<n?'':'stroke-dasharray="5 3"'}/><path d="M44.5 20V30" stroke="#fff" stroke-width="4"/>${b(8.5,'c')}${b(24.5,'ox')}`};
 function batBtn(){const el=$('batt'),n=batAt();el.hidden=!batSeen();document.documentElement.classList.toggle('bat',!el.hidden);if(el.hidden)return;
- const b=(x,k)=>`<rect x="${x}" y="17" width="12" height="16" rx="1.5" fill="${PARTS[k][4]<n?PARTS[k][5]:'none'}" stroke="#fff" stroke-width="2" ${PARTS[k][4]<n?'':'stroke-dasharray="3 2"'}/>`;
- el.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="11" width="37" height="28" rx="4" fill="none" stroke="#fff" stroke-width="3" ${PARTS.can[4]<n?'':'stroke-dasharray="5 3"'}/><path d="M44.5 20V30" stroke="#fff" stroke-width="4"/>${b(8.5,'c')}${b(24.5,'ox')}</svg>`}
+ el.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${batIcon(n)}</svg>`}
 /* a detour like the globe (V.side): what is made so far, with nothing to click in it */
 function openBat(){open_({k:'sc',list:[batAt()>8?'b_full':'b_now'],side:1})}
 /* lithium, cobalt and oxygen under a magnifying glass while they bake: mixed up at first, in layers once it has baked long enough.

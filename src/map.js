@@ -21,5 +21,5 @@ function mapDots(X,Y){const F=Math.max(14,Math.min(gcv.clientWidth,gcv.clientHei
  [...D].reverse().forEach(o=>{gx.beginPath();gx.arc(o.q[0],o.q[1],o.pic?9:5,0,7);gx.fillStyle=o.pic?'#ffd43b':'#d4143c';gx.fill();gx.strokeStyle=o.pic?'#d4143c':'#fff';gx.lineWidth=o.pic?4:2;gx.stroke()});
  D.forEach(o=>{const t=PLACE[o.p][0],w=gx.measureText(t).width/2+4,x=cl(o.q[0],w,gcv.clientWidth-w);for(const d of[PLACE[o.p][3],-PLACE[o.p][3]]){const y=o.q[1]+d*(F*.6+13),b=[x-w,y-F*.6,x+w,y+F*.6];if(hit(b))continue;B.push(b);gx.lineWidth=4;gx.strokeStyle='#fff';gx.strokeText(t,x,y);gx.fillStyle='#0c1a57';gx.fillText(t,x,y);break}})}
 function mapButtons(){const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`,on=(id,f)=>$(id)&&($(id).onclick=f),z=k=>()=>{V.g.z=cl(V.g.z*k,1,6);drawGlobe()};
- $('gb').innerHTML=V.g.pt?B('mback','Back to the map'):B('gin','Zoom in','alt')+B('gout','Zoom out','alt')+B('mclose','Back to the workshop');
+ $('gb').innerHTML=V.g.pt?B('mback','Back to the map'):B('gin','Zoom in','alt')+B('gout','Zoom out','alt')+B('mclose',V.ret?'Back to the end':'Back to the workshop');
  on('mback',mapBack);on('gin',z(1.5));on('gout',z(1/1.5));on('mclose',closeV)}

@@ -154,7 +154,7 @@ function cell(){const a=step(),chargeStage=s>=9,liq=s>8||i>1,lampOn=s===10&&i>=1
  const skin=ion[0],gas=s===9&&i===0?ion.filter(x=>x>=1).length:0,ys=[126,164,202,240];
  const v=!chargeStage?0:ion.every(x=>x===0)?0:3+1.2*Math.sqrt(ion.slice(1).reduce((p,q)=>p+q,0)/7);
  const heat=a?.k?cl(kv/a.k.hi):0;
- return room(`${chargeStage?`<path d="M55 100V42H345V100" fill="none" stroke="#fff" stroke-width="5" ${s===10&&!i?'stroke-dasharray="112 66"':''}/>`:''}
+ return room(`${chargeStage?`<path d="M55 100V42H345V100" fill="none" stroke="#fff" stroke-width="5" ${s===10&&!i?'stroke-dasharray="170 66 170"':''}/>`:''}
  ${lampOn?`<circle cx="200" cy="42" r="38" fill="#ffd43b" opacity="${moving?.45:0}"/><circle cx="200" cy="42" r="22" fill="${moving?'#ffe27a':'#dfe4ea'}" stroke="#15151d" stroke-width="3"/><path d="M190 40l10 10 10-10" fill="none" stroke="#15151d" stroke-width="3"/>`:''}
  <text x="200" y="${chargeStage?92:80}" style="font-size:20px;font-weight:700">${v.toFixed(1)} V</text>
  <rect x="30" y="100" width="340" height="166" rx="8" fill="${liq?'#fbe9a9':'#0b1c57'}" stroke="#15151d" stroke-width="4"/>${heat?`<rect x="30" y="100" width="340" height="166" rx="8" fill="#ff6a1f" opacity="${heat*.7}"/>`:''}
