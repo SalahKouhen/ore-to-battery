@@ -57,9 +57,7 @@ host | 0 antlayer lcoox | 1 lcoox cobaltox | 2 lcoox | 3 lcoox | 4 ~pic
 o2 | 0 co3o4mix lcoox | 1 o2electroneg | 2 lcoheat | 3 redox o2electroneg | 4 ~pic
 layers | 0 antmixed | 1 antcalc radcharge diffanneal | 2 antlayer | 3 libdis | 4 diffequil annealing | 5 ~pic
 i_pvdf | 0 zhubind pvdfside | 1 fneg pvdfstab
-i_c | 0 gr3 | 1 xulic6 grcond
 i_cb | 0 cbis | 1 cbbatt
-i_ox | 0 antlayer | 1 libdis zhucu
 i_sbr | 0 sbris rubchain | 1 sbrside
 cufoil | 0 zhualloy libovervolt | 1 zhualloy sdifoil | 2 zhucu | 3 zhucu | 4 zhusides
 rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw | 4 ~pic
@@ -97,13 +95,12 @@ s1 | goal spodis | 0.say decrep | 1.want kilnT | 1.low decrep | 1.high glass | 1
 s2 | goal hetcu | 1.say sxew cobaltox | 2.say chelorg liquidcu | 3.say cosalt | 4.want cocalc cooair | 4.low cooair | 4.high coo950 | 4.say cocalc co3o4
 s3 | goal chalcgold | 0.say chalcis | 1.say smeltso2 slag | 2.ask cu99b | 2.say cu99 electropl | 3.want zhucu10 cufoil10 cufoil7 | 3.low zhudead | 3.say paper cufoil10
 s4 | goal elling | 0.say bauxred | 1.say bayerion bayerno bayer | 2.ask hallmelt | 2.say cryosol hallT | 3.say hallsink hallcath | 4.want zhuthin alfoilpat alfoilpat2 | 4.say alfoilkitchen alfoilpat
-s5 | goal spher | 0.say flatlie | 1.say spher | 2.say purify | 3.say pitchcoat
-s6 | goal antlayer | 1.say antstart lcoheat | 2.say lcoheat | 3.want antcalc lcoheat | 3.low antmixed | 3.high antevap liloss | 3.say antlayer
-s7 | goal zhubind zhusides | no.pvdf pvdfstab | no.c zhusides | no.cb cbbatt | no.ox zhusides | no.sbr sbrside | bin.cu zhusides | bin.al zhusides
-s8 | 0.say zhusides | 1.say zhangpore zhangsep | 3.say libcase
-s9 | goal vacdry | no.water xuwater watersplit | 0.want bakeT | 0.low vacdry | 0.high zhangshut zhangshrink | 0.say bakevac | 1.say libdis xuions
-s10 | goal libovervolt | 0.say seigas | 1.ask gasform | 1.say gasform
-s11 | goal libext | 0.say libext | 1.say peledfirst seiuse
+s5 | goal spher | 0.say flatlie | 1.say spher | 2.say purify | 3.say pitchcoat | 4.say zhubind sbrside | 5.ask foilsides | 5.say zhucast
+s6 | goal antlayer | 1.say antstart lcoheat | 2.say lcoheat | 3.want antcalc lcoheat | 3.low antmixed | 3.high antevap liloss | 3.say antlayer | 4.ask cbbatt | 4.say cbnet | 5.say zhubind pvdfside | 6.say zhucast foilsides
+s7 | 0.say zhusides | 1.say zhangpore zhangsep | 3.say libcase
+s8 | goal vacdry | no.water xuwater watersplit | 0.want bakeT | 0.low vacdry | 0.high zhangshut zhangshrink | 0.say bakevac | 1.say libdis xuions
+s9 | goal libovervolt | 0.say seigas | 1.ask gasform | 1.say gasform
+s10 | goal libext | 0.say libext | 1.say peledfirst seiuse
 g_li | 0 lilist litab | 1 lilist litab greenb spodis
 g_co | 0 usgsco | 1 usgsco cotab coart
 g_c | 0 usgsc | 1 usgsc qidashan luobei luobei2
@@ -174,15 +171,17 @@ u.at_gon | = alpic
 u.at_nin | = catlde catlpic catlhq
 u.at_eu | = ieause
 u.at_us | = ieause
-b_5 | 0 shuttle shuttle2 | 1 ~idea
-b_6 | 0 shuttle
-b_7 | 0 libdis foilsides | 1 collector foilsides
-b_8 | 0 zhangsep
-b_9 | 0 zhangsep shuttle2
-b_10 | 0 libdis
+b_4 | 0 shuttle shuttle2 | 1 collector foilsides
+b_5 | 0 foilsides shuttle
+b_6 | 0 zhucast
+b_7 | 0 libdis foilsides | 1 zhangsep
+b_8 | 0 zhangsep shuttle2
+b_9 | 0 libdis
 u.bh | = ~idea
 u.bc | = ~idea
 u.bo | = ~idea
 u.bnext | = ~idea
 b_now | 0 ~idea
 b_full | 0 ~idea
+i_cuf | 0 metalbond | 1 metalbond collector
+i_alf | 0 metalbond | 1 metalbond collector

@@ -4,7 +4,7 @@ s=open('index.html',encoding='utf8').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(a[:70],s.count(a)); s=s.replace(a,b)
-s,n=re.subn(r",\n why:\[[\s\S]*?\]\](?=\})","",s); assert n==12,n
+s,n=re.subn(r",\n why:\[[\s\S]*?\]\](?=\})","",s); assert n==11,n
 s=re.sub(r"const SKIN=.*\n","",s)
 r("/* ---------- state ---------- */",open('scenes.js',encoding='utf8').read()+open('scenes2.js',encoding='utf8').read()+open('scenes3.js',encoding='utf8').read()+open('land.js',encoding='utf8').read()+'const PHOTO='+json.dumps({k:'data:image/jpeg;base64,'+base64.b64encode(open(f'../photos/{k}.jpg','rb').read()).decode() for k in('li','co','c','cu','al','tcu','tal','tcell','li_o','li_m','co_o','co_m','c_o','cu_o','cu_m','al_o','al_m','uyuni','glass','shrunk','ponds')})+';\nPHOTO.kettle='+json.dumps('data:image/svg+xml;base64,'+base64.b64encode(open('../photos/kettle.svg','rb').read()).decode())+';\n'+open('edits.js',encoding='utf8').read()+'const EDITS='+(json.dumps({k:{'text':v['text']} for k,v in json.load(open('edits.json',encoding='utf8')).items() if isinstance(v.get('text'),str)},ensure_ascii=False).replace('</','<\\/') if not DEBUG and os.path.exists('edits.json') else '{}')+';applyEdits(EDITS);\n'+"/* ---------- state ---------- */")
 i=s.index("function pop(");j=s.index("function advance()");s=s[:i]+s[j:]
@@ -16,12 +16,12 @@ r(" if(a?.k){const k=a.k;"," if(a?.k?.game){(a.k.roll?rollUI:heatUI)(a.k);return
 r("function scene(){if(st().bins)return;const a=step()","function scene(){if(st().bins)return;if(step()?.k?.game)paintHeat();const a=step()")
 r("$('again').onclick=finish","$('again').onclick=endStage")
 r("Why? And what next","Remember it, then move on")
-r("if(j===0){pop('Something formed on the graphite',SKIN,'Keep charging',()=>say(U.skin),['sheet','#565a63','#e8a50c'])}","if(j===0){timer=setTimeout(()=>s===10&&play(scenesFor('10:one')),900)}")
+r("if(j===0){pop('Something formed on the graphite',SKIN,'Keep charging',()=>say(U.skin),['sheet','#565a63','#e8a50c'])}","if(j===0){timer=setTimeout(()=>s===9&&play(scenesFor('9:one')),900)}")
 r("if(!st().bins){const key=!e.detail;drop(b.dataset.i);if(key)($('ctl').querySelector('button,input')||$('nav')).focus?.();return}sel=b.dataset.i;document.querySelectorAll('.item').forEach(q=>q.classList.toggle('sel',q===b));say('Now tap where it goes.')}","const id=b.dataset.i;open_({k:'card',list:['i_'+ITEM[s+':'+id]],item:id})}")
 r("let skip=0;","let skip=0;$('trips').onclick=()=>openMap();$('batt').onclick=openBat;")
-r("JSON.stringify({s,max})","JSON.stringify({s,max,missed,geo,hist})")
-r("max=cl(o?.max|0,0,S.length);","missed=(o?.missed||[]).filter(k=>SC[k]);geo=cl(o?.geo|0,0,GEO.length);max=cl(o?.max|0,0,S.length);hist=readHist(o?.hist);")
-r("hot?.snapshot?.(()=>({s,max}))","hot?.snapshot?.(()=>({s,max,missed,geo,hist}))")
+r("JSON.stringify({s,max})","JSON.stringify({v:2,s,max,missed,geo,hist})")
+r("max=cl(o?.max|0,0,S.length);","o=upgrade(o);missed=(o?.missed||[]).filter(k=>SC[k]);geo=cl(o?.geo|0,0,GEO.length);max=cl(o?.max|0,0,S.length);hist=readHist(o?.hist);")
+r("hot?.snapshot?.(()=>({s,max}))","hot?.snapshot?.(()=>({v:2,s,max,missed,geo,hist}))")
 r("say(st().bins?'Drag, or tap an item and then tap where it goes.':'');save()}","say(st().bins?SAY0:'');save();if(TV)return;fill(n);if(n===0&&max===0&&geo<GEO.length){if(!geo&&hist.length<3)begin();else openGeo(geo);return}at=hist.findLastIndex(h=>h.s<n);if(!quiet&&SC['b_'+n]&&!hist.some(h=>h.s===n)){open_({k:'sc',list:['b_'+n],t:'b'});return}record();arrows()}")
 r("function load(n){","function load(n,quiet){lastList=[];shut();if(intro)hideIntro();if(BASE[n])S[n].steps.forEach((a,q)=>a.d=BASE[n][q]);")
 r("/* ---------- charging and discharging ---------- */",open('viewer.js',encoding='utf8').read()+open('map.js',encoding='utf8').read()+open('geo.js',encoding='utf8').read()+open('nav.js',encoding='utf8').read()+open('intro.js',encoding='utf8').read()+open('heat.js',encoding='utf8').read()+open('roll.js',encoding='utf8').read()+open('plan.js',encoding='utf8').read()+"/* ---------- charging and discharging ---------- */")

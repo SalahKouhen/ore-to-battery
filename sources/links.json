@@ -1854,5 +1854,12 @@
   "n": "Wikipedia: Lithium-ion battery",
   "q": "The electrodes are connected to the powered circuit through two pieces of metal called current collectors.",
   "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=The%20electrodes%20are%20connected%20to%20the,metal%20called%20current%20collectors"
+ },
+ "zhucast": {
+  "n": "Zhu 2021, review of battery foils, page 4",
+  "q": "Commercial electrodes in LIBs are fabricated by slurry casting on metal foil current collectors [26].",
+  "u": "/quote/zhucast",
+  "p": 4,
+  "d": "https://doi.org/10.1016/j.jpowsour.2020.229321"
  }
 }

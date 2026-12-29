@@ -3260,5 +3260,14 @@
   "alts": [
    "The electrodes are connected to the powered circuit through two pieces of metal called current collectors."
   ]
+ },
+ "zhucast": {
+  "key": "paper:zhu",
+  "url": "paper:zhu",
+  "quote": "Commercial electrodes in LIBs are fabricated by slurry casting on metal foil current collectors [26].",
+  "n": 1,
+  "alts": [
+   "Commercial electrodes in LIBs are fabricated by slurry casting on metal foil current collectors [26]."
+  ]
  }
 }

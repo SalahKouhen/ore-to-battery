@@ -351,3 +351,4 @@ synshare | https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight
 shuttle | w:Lithium-ion_battery | reversible intercalation
 shuttle2 | w:Lithium-ion_battery | Lithium ions move through the electrolyte
 collector | w:Lithium-ion_battery | two pieces of metal called current collectors
+zhucast | paper:zhu | fabricated by slurry casting on metal foil

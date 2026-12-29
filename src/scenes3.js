@@ -46,16 +46,16 @@ const TRIP=[
  q:'Where is battery graphite made?',a:['Most natural graphite is dug up in China. Which country makes most of it ready for batteries? Tap it.','It never leaves. More than nine tenths of the world\'s battery graphite is refined in China too.']},
 {k:'tox',n:6,tap:1,c:'China',hint:'Hint: The lithium and the cobalt were both refined there.',go:[105,20,1.3],at:[117,28.6,6],arcs:['xin-quz'],btn:'Follow the powders',
  q:'Where is the second housing made?',a:['Your lithium and cobalt have now met in one powder. Which country makes the most of it? Tap it.','China makes about 85 percent of the powder for this housing in electric car batteries. Huayou, which refines cobalt at Quzhou, makes the powder too.']},
-{k:'tcell',n:8,tap:1,c:'China',hint:'Hint: All the parts were made there.',go:[105,20,1.1],at:[118,33,2.8],mute:['gui','xin'],arcs:['xin-quz','quz-nin','gui-nin','gon-nin','luo-nin'],btn:'Follow all the parts',by:'Giorno2, CC BY-SA 4.0, cropped',url:'https://commons.wikimedia.org/wiki/File:CATL_Arnstadt.jpg',alt:'A long grey factory with the letters CATL on its wall, behind a mown field',
+{k:'tcell',n:7,tap:1,c:'China',hint:'Hint: All the parts were made there.',go:[105,20,1.1],at:[118,33,2.8],mute:['gui','xin'],arcs:['xin-quz','quz-nin','gui-nin','gon-nin','luo-nin'],btn:'Follow all the parts',by:'Giorno2, CC BY-SA 4.0, cropped',url:'https://commons.wikimedia.org/wiki/File:CATL_Arnstadt.jpg',alt:'A long grey factory with the letters CATL on its wall, behind a mown field',
  q:'Where are the batteries put together?',a:['Two foils, two powders and a case. Which country puts the most batteries together? Tap it.','China again. More than four fifths of the world\'s battery cells were made there in 2025. The refineries, the powder makers and the battery makers are packed closely together. The biggest battery maker, CATL, is at Ningde.','This photo is not Ningde. It is another CATL factory, at Arnstadt in Germany, in 2021.']},
-{k:'tend',n:11,tap:1,c:'China',hint:'Hint: Most of them stay where they were made.',go:[118,30,2],at:[60,35,1],arcs:['gre-xin','kol-quz','chu-gui','bof-gon','xin-quz','quz-nin','gui-nin','gon-nin','luo-nin','nin-eu','nin-us'],btn:'Follow the finished battery',
+{k:'tend',n:10,tap:1,c:'China',hint:'Hint: Most of them stay where they were made.',go:[118,30,2],at:[60,35,1],arcs:['gre-xin','kol-quz','chu-gui','bof-gon','xin-quz','quz-nin','gui-nin','gon-nin','luo-nin','nin-eu','nin-us'],btn:'Follow the finished battery',
  q:'Where do the batteries go?',a:['Your battery works, and it leaves the factory. Which country uses the most batteries in electric vehicles? Tap it.','Of the batteries that went into electric vehicles in 2025, about six in ten were used in China. Nearly 15 percent were used in the European Union and 10 percent in the United States. Turn the globe to see the whole journey from the mines.']}];
 TRIP.forEach(g=>{g.trip=1;SC['g_'+g.k]={id:'g_'+g.k,q:g.q,bare:1,geo:1,b:g.a.map(x=>[x,null])}});
 /* the opening: title slide and contents */
 const INTRO={title:'Ore to battery',tap:'Tap to start',head:'Contents',
 l1:'Stage 1: Source your raw materials',
 l2:'Stage 2: Process your raw materials into metals',
-l3:'Stage 3: Make the powders that hold your lithium',
+l3:'Stage 3: Make the powders that hold your lithium ions',
 l4:'Stage 4: Build your battery',
 l5:'Stage 5: Charge your battery and light a lamp',go:'Start'};
 const INTROPIC=[['rock','#cbd8c4','#f3c9de'],['roll','#d07a43'],['pile','#565a63'],['can'],['lamp']];
@@ -105,19 +105,19 @@ foil('x_cufoil','The foil is uneven. Where it is too thin it tears, and where it
 SC.hall.b.push(['How much electricity is that? For 1 kilogram of aluminium, you could leave a 1,000 watt kettle on for about 15 hours.',null],
  ['How much carbon dioxide is that? For 1 kilogram of aluminium, the carbon block alone gives off about 1.2 kilograms. About 14 kilograms of fresh lettuce holds that much carbon. If the electricity comes from burning coal, that adds a lot more.',
  w=>{w.gone('*').noarr('u').noz('n').noz('c');[0,1,2,3].forEach(j=>w.add('b'+j,'Al',230+(j%2)*84,230+(j>>1)*84));[0,1,2].forEach(j=>w.add('d'+j,'CO2',700,170+j*105));w.txt('a','4 aluminium',272,410).txt('b','3 carbon dioxide',700,470)}]);
-SPIC['hall-5']={fit:1,k:'kettle',cap:'1 kilogram of aluminium: about 15 hours of kettle.',alt:'A cartoon person sits waiting beside a steaming kettle while the hands of the clock on the wall spin round'};
+SPIC['hall-5']={fit:1,k:'kettle',cap:'',alt:'A cartoon person sits waiting beside a steaming kettle while the hands of the clock on the wall spin round'};
 /* the question round asks this instead of the title */
 SC.grap.qz='What element is graphite composed of?';
 /* the map behind the globe button (map.js) */
 SC.g_map={id:'g_map',q:'Your journey so far',bare:1,geo:1,b:[['Tap a point to see the place.',null]]};
 /* the pages with the outline of the battery, before the stages that make its parts (plan.js) */
 for(const[n,q,...b]of[
- [5,'How will your battery work?','Your battery will work by letting positively charged lithium ions flow from one housing to another, and back again.','First, you will make the housing out of carbon. Click it.'],
- [6,'Your battery so far','Your graphite is in. That is one housing for the lithium. Click the next part, to make the other housing.'],
- [7,'Your battery so far','Both housings are in, and all the lithium is sitting in the new one. Carbon will be the negative side of the battery, and the new housing will be the positive side.','Each side needs a thin metal foil to carry electrons. Click a foil.'],
- [8,'Your battery so far','The foils are on. The two sides must never touch, so something has to go between them. Click the gap.'],
- [9,'Your battery so far','The film between the sides is in, and so is the case. Now the lithium needs a liquid to travel through. Click the empty space.'],
- [10,'Your battery so far','Every part is in, but all the lithium is still in one housing. Click the battery to move it across.']
+ [4,'How will your battery work?','Your battery will work by letting positively charged lithium ions flow from one housing to another, and back again.','Your copper foil is the first part in. It will carry electrons to one housing. The other housing needs a foil too. Click it.'],
+ [5,'Your battery so far','Both foils are in. Next come the two housings for the lithium. The one on the copper foil is made of carbon. Click it.'],
+ [6,'Your battery so far','Your carbon housing is in, stuck to its copper foil. Click the next part, to make the other housing.'],
+ [7,'Your battery so far','Both housings are in, and all the lithium is sitting in the new one. Carbon will be the negative side of the battery, and the new housing will be the positive side.','The two sides must never touch, so something has to go between them. Click the gap.'],
+ [8,'Your battery so far','The film between the sides is in, and so is the case. Now the lithium needs a liquid to travel through. Click the empty space.'],
+ [9,'Your battery so far','Every part is in, but all the lithium is still in one housing. Click the battery to move it across.']
 ])SC['b_'+n]={id:'b_'+n,q,bare:1,b:b.map(x=>[x,null])};
 /* what the battery button shows */
 SC.b_now={id:'b_now',q:'Your battery so far',bare:1,b:[['The filled parts are the ones you have made. The dashed parts are still to come.',null]]};

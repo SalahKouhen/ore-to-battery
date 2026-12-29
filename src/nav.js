@@ -6,7 +6,7 @@
    replaces what came after it in that workshop. Ingredient cards and replays (V.side) are detours and are not on it. */
 let hist=[],at=-1;
 const BASE=S.map(x=>x.any?x.steps.map(a=>a.d):0),NIL=Array(8).fill(0);
-const stageKeys=n=>S[n].bins?S[n].items.map(q=>q[0]):n===10?['one','c','seal']:S[n].steps.map(a=>a.d||(a.k?'k':'u'));
+const stageKeys=n=>S[n].bins?S[n].items.map(q=>q[0]):n===9?['one','c','seal']:S[n].steps.map(a=>a.d||(a.k?'k':'u'));
 const stageList=n=>stageKeys(n).flatMap(k=>scenesFor(n+':'+k));
 const ent=(w,k,l,n,b,t)=>({s:w.s,i:w.i,p:w.p.map(q=>[...q]),e:w.e.some(x=>x)?[...w.e]:0,o:w.o,k,l,n,b,t:t||0});
 const GLOBE={s:-1,i:0,p:[],e:NIL,o:0};
@@ -25,15 +25,20 @@ function record(){if(TV)return;const e=nowAt();if(!e)return;const k=ek(e);
 /* a stage as it goes when played straight through */
 function synth(n,order){const o=[],pages=(w,k,l,t)=>l.forEach((id,q)=>(k==='quiz'?[0]:SC[id].b).forEach((_,b)=>o.push(ent(w,k,l,q,b,t))));
  if(n<0){pages(GLOBE,'geo',GEO.map(g=>'g_'+g.k));o.forEach(e=>e.h=1);return o}
- const x=S[n],w={s:n,i:0,p:[],e:Array(8).fill(n===11?1:0),o:BASE[n]},shop=()=>o.push(ent(w,'shop',0,0,0));if(SC['b_'+n])pages(w,'sc',['b_'+n],'b');shop();
+ const x=S[n],w={s:n,i:0,p:[],e:Array(8).fill(n===10?1:0),o:BASE[n]},shop=()=>o.push(ent(w,'shop',0,0,0));if(SC['b_'+n])pages(w,'sc',['b_'+n],'b');shop();
  if(x.bins){const L=order||x.items.map(q=>q[0]);L.forEach((id,q)=>{w.p.push([id,x.to?.[id]||id]);pages(w,'sc',scenesFor(n+':'+id),'p');if(q<L.length-1)shop()})}
- else x.steps.forEach((a,q)=>{const d=BASE[n]?BASE[n][q]:a.d;if(n===10&&a.c){w.e[0]=1;pages(w,'sc',scenesFor('10:one'),'p');shop();w.e.fill(1)}
+ else x.steps.forEach((a,q)=>{const d=BASE[n]?BASE[n][q]:a.d;if(n===9&&a.c){w.e[0]=1;pages(w,'sc',scenesFor('9:one'),'p');shop();w.e.fill(1)}
   if(a.u)w.e.fill(0,1);w.i++;if(d)w.p.push([d,1]);pages(w,'sc',scenesFor(n+':'+(d||(a.k?'k':a.c?'c':'u'))),'p');if(x.steps[q+1]&&!x.steps[q+1].u)shop()});
  pages(w,'quiz',stageList(n),'q');pages(w,'sc',factsFor(n),'f');o.push(ent(w,'made',stageList(n),0,0));pages(w,'geo',TRIP.filter(t=>t.n===n).map(t=>'g_'+t.k),'trip');return o}
 /* stages that were jumped over get their pages too, so that back never skips one */
 function fill(n){for(let q=-1;q<n;q++)if(!hist.some(h=>h.s===q)){const j=hist.findIndex(h=>h.s>q);hist.splice(j<0?hist.length:j,0,...synth(q))}}
 const START=()=>[ent({...GLOBE,s:-3},'t',0,0,0),ent({...GLOBE,s:-2},'c',0,0,0)];
 const okE=e=>e&&typeof e==='object'&&Array.isArray(e.p)&&e.s>=-1&&e.s<S.length&&['shop','sc','quiz','made','geo'].includes(e.k)&&(e.k==='shop'||Array.isArray(e.l)&&e.l.every(x=>SC[x])&&(e.k==='made'||e.n<e.l.length&&e.b<SC[e.l[e.n]].b.length))&&(e.s<0||e.i<=(S[e.s].steps?.length||0))&&(e.t!=='f'||e.l.every(x=>factsFor(e.s).includes(x)))/* a fun fact that has moved to another workshop */;
+/* games saved while there were 12 workshops (no v): coating the foils was the 8th, and is now the end of the 6th and 7th. A workshop that was finished gets its new pages */
+function upgrade(o){if(!o||o.v||o.s===undefined)return o;const c=k=>k>7?k-1:k,max_=c(o.max|0),H=Array.isArray(o.hist)?o.hist:[];let h;
+ if(typeof H[0]==='string')h=H.filter(x=>+x.split('|')[0]!==7).map(x=>{const q=x.split('|');q[0]=c(+q[0]);return q.join('|')});
+ else{h=H.filter(e=>e&&e.s!==7&&e.t!=='b').map(e=>({...e,s:c(e.s)}));for(const n of[5,6])if(h.some(e=>e.s===n)){const j=h.findIndex(e=>e.s===n),mine=h.filter(e=>e.s===n&&(e.k==='shop'||e.t==='p')).map(e=>e.o?{...e,o:[...e.o,...BASE[n].slice(e.o.length)]}:e);h=h.filter(e=>e.s!==n);h.splice(j,0,...(max_>n?synth(n):mine))}}
+ return{...o,v:2,s:c(o.s|0),max:max_,hist:h}}
 /* older saves were a list of "section|kind|scene|page": keep the finished stages, and the order in which the ores were sorted */
 function readHist(h){h=Array.isArray(h)?h:[];if(typeof h[0]==='string'){const sc=h.filter(x=>x.startsWith('0|sc|')).map(x=>x.split('|')[2]),pos=q=>{const j=sc.indexOf(scenesFor('0:'+q)[0]);return j<0?99:j},have=new Set(h.map(x=>+x.split('|')[0]));
   h=[];if(max||geo)h.push(...synth(-1).filter(e=>max||e.n<geo));for(let n=0;n<max;n++)if(have.has(n))h.push(...synth(n,n?0:stageKeys(0).sort((a,b)=>pos(a)-pos(b))))}
