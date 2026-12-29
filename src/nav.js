@@ -94,3 +94,10 @@ function fit(same){if(TV)return;const R=document.documentElement,lo=innerWidth<8
  const over=()=>R.scrollHeight>innerHeight;if(fit.z>lo&&over()){let a=lo,b=fit.z;for(let k=0;k<7;k++){const m=(a+b)/2;set(m);over()?b=m:a=m}set(a)}
  const n=document.querySelector('main .note'),l=n.getBoundingClientRect().left;R.style.setProperty('--gl',Math.max(0,($('batt').hidden?78:142)-l)/fit.z+'px')}
 addEventListener('resize',fit);new ResizeObserver(()=>fit(1)).observe(document.querySelector('main'));
+/* The mouse button can come up where the game does not hear it, for instance outside the window. As soon as the mouse is seen again with no button down,
+   or another window takes over, whatever was being dragged is let go: the globe, a material, the roller wheel, an electron */
+const DOWN=new Map(),letGo=p=>{const el=DOWN.get(p);if(!el)return;DOWN.delete(p);(el.isConnected?el:document.body).dispatchEvent(new PointerEvent('pointercancel',{pointerId:p,bubbles:true}))};
+addEventListener('pointerdown',e=>DOWN.set(e.pointerId,e.target),true);
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>DOWN.delete(e.pointerId),true);
+for(const t of['pointermove','pointerover'])addEventListener(t,e=>{if(!e.buttons&&(e.pointerType==='mouse'||e.pointerType==='pen'))letGo(e.pointerId)},true);
+addEventListener('blur',e=>{if(e.target===window)[...DOWN.keys()].forEach(letGo)});
