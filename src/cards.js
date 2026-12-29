@@ -1,0 +1,67 @@
+/* ---------- look inside an ingredient before using it ---------- */
+const CARD={
+acid:[tx('i_acid-q'),tx('i_acid-0'),w=>w.add('s','SO4',500,280,'2−').add('h0','H',400,280,'+').add('h1','H',600,280,'+'),tx('i_acid-1'),w=>w.to('h0',200,160).to('h1',800,400).add('o','O',200,215,'−')],
+water:[tx('i_water-q'),tx('i_water-0'),w=>w.add('w','H2O',500,280).txt('a','slightly negatively charged',500,215).txt('b','slightly positively charged',500,360),tx('i_water-1'),w=>{w.not('a').not('b').gone('w').add('l','Li',500,280,'+');around(500,280,88,5).forEach((q,i)=>w.add('v'+i,'H2O',q[0],q[1],'',around(500,280,300,5)[i]))}],
+soda:[tx('i_soda-q'),tx('i_soda-0'),w=>w.add('c','CO3',500,280,'2−').add('n0','Na',410,300,'+').add('n1','Na',590,300,'+'),tx('i_soda-1'),w=>w.to('n0',150,150).to('n1',850,420).arr('a',560,280,700,280)],
+so2:[tx('i_so2-q'),tx('i_so2-0'),w=>w.add('h0','H',250,200,'+').add('h1','H',250,360,'+').add('s','SO2',650,280),tx('i_so2-1'),w=>w.add('e','e',650,220,'−')&&w.to('e',430,280).add('c','Co',400,320,'3+')],
+oil:[tx('i_oil-q'),tx('i_oil-0'),w=>w.add('k0','claw',350,280).add('k1','claw',650,280),tx('i_oil-1'),w=>w.add('u','Cu',350,235,'2+',[350,20])],
+sand:[tx('i_sand-q'),tx('i_sand-0'),w=>w.add('o0','O2',300,200).add('o1','O2',300,360).add('q0','slag',620,220).add('q1','slag',740,340),tx('i_sand-1'),w=>w.add('f','Fe',680,280,'2+',[500,280]).add('s','SO2',300,80,'',[300,280]).gone('o0')],
+bolt:[tx('i_bolt-q'),tx('i_bolt-0'),w=>{w.zone('a',120,120,80,320,'#c9d0da','').zone('b',800,120,80,320,'#c9d0da','').txt('p','positively charged',160,475).txt('n','negatively charged',840,475);seqN(4).forEach(i=>w.add('e'+i,'e',160,120,'−'));w.run('e*',[[160,150],[160,60],[840,60],[840,150]],3)},tx('i_bolt-1'),w=>w.add('u','Cu',740,300,'2+',[260,300])],
+lye:[tx('i_lye-q'),tx('i_lye-0'),w=>w.add('n','Na',400,280,'+').add('o','OH',540,280,'−'),tx('i_lye-1'),w=>w.to('n',150,420).add('a','Al',640,280,'3+',[900,280])],
+cryo:[tx('i_cryo-q'),tx('i_cryo-0'),w=>seqN(12).forEach(i=>w.add('f'+i,i%4?'F':'Na',240+(i%6)*100,200+(i/6|0)*150,i%4?'−':'+')),tx('i_cryo-1'),w=>w.jig('f*',6).add('a','Al',500,275,'3+')],
+mill:[tx('i_mill-q'),tx('i_mill-0'),w=>w.add('s','bent0',500,280),tx('i_mill-1'),w=>w.jig('s',6)],
+pitch:[tx('i_pitch-q'),tx('i_pitch-0'),w=>w.add('s0','short',340,220).add('s1','short',660,340).grid('h','H',210,180,3,1,90,0).grid('g','H',540,385,3,1,90,0),tx('i_pitch-1'),w=>w.gone('h*').gone('g*').to('s0',380,280).to('s1',630,280)],
+air:[tx('i_air-q'),tx('i_air-0'),w=>w.add('o','O2',500,280),tx('i_air-1'),w=>w.add('c','Co',700,280,'2+').add('e','e',700,240,'−')&&w.to('e',560,280).ch('c','3+')],
+li2co3:[tx('i_li2co3-q'),tx('i_li2co3-0'),w=>w.add('c','CO3',500,280,'2−').add('a','Li',420,300,'+').add('b','Li',580,300,'+'),tx('i_li2co3-1'),w=>w.turn('c',[['g','CO2',500,80],['o','O',500,300,'2−']])],
+co3o4:[tx('i_co3o4-q'),tx('i_co3o4-0'),w=>w.add('r','CoO',500,280),tx('i_co3o4-1'),w=>w.add('l','Li',500,400,'+',[500,540])],
+cuf:[tx('i_cuf-q'),tx('i_cuf-0'),w=>w.grid('m','Cu',284,208,7,3,72,72),tx('i_cuf-1'),w=>w.add('e','e',200,440,'−').run('e',[[200,440],[800,440]],2)],
+alf:[tx('i_alf-q'),tx('i_alf-0'),w=>w.grid('m','Al',284,208,7,3,72,72),tx('i_alf-1'),w=>w.add('e','e',200,440,'−').run('e',[[200,440],[800,440]],2)],
+cb:[tx('i_cb-q'),tx('i_cb-0'),w=>w.add('a','short',320,240).add('b','short',620,320).add('e','e',200,220,'−').run('e',[[200,220],[430,220]],2),tx('i_cb-1'),w=>w.to('b',560,240)],
+pvdf:[tx('i_pvdf-q'),tx('i_pvdf-0'),w=>w.add('f','fworm',500,280),tx('i_pvdf-1'),w=>w.txt('t','electrons locked in',500,400)],
+sbr:[tx('i_sbr-q'),tx('i_sbr-0'),w=>w.add('w','worm',500,280).jig('w',5),tx('i_sbr-1'),w=>w.add('w2','worm',500,360)],
+neg:[tx('i_neg-q'),tx('i_neg-0'),w=>w.zone('c',150,400,700,60,'#d07a43','copper').add('a','sheet',500,250).add('b','sheet',500,340),tx('i_neg-1'),w=>w.add('e','e',200,430,'−').run('e',[[170,430],[830,430]],2)],
+pos:[tx('i_pos-q'),tx('i_pos-0'),w=>{w.zone('c',150,90,700,60,'#c9d0da','aluminium').add('a','CoO',500,230).add('b','CoO',500,420);seqN(5).forEach(i=>w.add('l'+i,'Li',290+i*105,325,'+'))},tx('i_pos-1'),w=>w.jig('l*',5)],
+sep:[tx('i_sep-q'),tx('i_sep-0'),w=>w.add('w0','worm',280,280).add('w1','worm',760,280),tx('i_sep-1'),w=>w.add('l','Li',520,120,'+')&&w.run('l',[[520,80],[520,490]],3)],
+can:[tx('i_can-q'),tx('i_can-0'),w=>w.grid('m','Al',300,200,8,4,56,54),tx('i_can-1'),w=>w.add('h','H2O',500,60)&&w.to('h',500,140)],
+salty:[tx('i_salty-q'),tx('i_salty-0'),w=>w.water('w',[[250,200],[420,380],[600,180],[760,360]]).add('n','Na',360,250,'+').add('m','Na',680,270,'+'),tx('i_salty-1'),w=>w.gone('w*').add('h0','H2',250,120).add('h1','H2',420,120).add('o','O2',680,120).jig('*',5)],
+ely:[tx('i_ely-q'),tx('i_ely-0'),w=>w.add('l','Li',400,280,'+').add('p','PF6',540,280,'−'),tx('i_ely-1'),w=>{w.to('p',820,280).to('l',320,280);around(320,280,105,4,.8).forEach((q,i)=>w.add('v'+i,'sol',q[0],q[1],'',[500,540]))}],
+seal:[tx('i_seal-q'),tx('i_seal-0'),w=>w.add('g0','CO2',400,350).add('g1','CO2',600,320).add('m','sol',250,420).add('n','sol',760,430),tx('i_seal-1'),w=>w.to('g0',400,30).to('g1',600,20)],
+lamp:[tx('i_lamp-q'),tx('i_lamp-0'),w=>w.grid('m','Cu',180,270,9,1,80,0),tx('i_lamp-1'),w=>{seqN(4).forEach(i=>w.add('e'+i,'e',100,270,'−'));w.run('e*',[[90,250],[920,250]],3);w.jig('m*',7)}],
+spod:[tx('i_spod-q'),tx('i_spod-0'),w=>w.add('c','tight',500,280),tx('i_spod-1'),w=>w.add('l','Li',500,280,'+')],
+hete:[tx('i_hete-q'),tx('i_hete-0'),w=>w.add('r','CoO',500,280),tx('i_hete-1'),w=>w.add('u','Cu',584,280,'2+')],
+crude:[tx('i_crude-q'),tx('i_crude-0'),w=>w.add('a','hchain',380,190).add('b','hchain',620,370),tx('i_crude-1'),w=>w.jig('*',5)],
+heavy:[tx('i_heavy-q'),tx('i_heavy-0'),w=>w.add('a','hchain',300,120).add('b','hchain',660,280).add('c','hchain',340,440),tx('i_heavy-1'),w=>w.jig('*',6)],
+chal:[tx('i_chal-q'),tx('i_chal-0'),w=>w.add('u','Cu',420,280),tx('i_chal-1'),w=>w.add('s','S',500,280).add('f','Fe',580,280)],
+baux:[tx('i_baux-q'),tx('i_baux-0'),w=>w.add('f','Fe',300,280).add('o','O',350,280),tx('i_baux-1'),w=>{w.add('a','Al',600,280,'3+');around(600,280,78,6).forEach((q,i)=>w.add('p'+i,'OH',q[0],q[1]))}]};
+const ITEM={'0:cu':'chal','0:li':'spod','0:c':'crude','0:al':'baux','0:co':'hete','1:ore':'spod','1:acid':'acid','1:water':'water','1:soda':'soda','2:ore':'hete','2:acid':'so2','2:oil':'oil','2:soda':'soda','3:ore':'chal','3:sand':'sand','3:bolt':'bolt','4:ore':'baux','4:lye':'lye','4:cryo':'cryo','4:bolt':'bolt','5:oil':'heavy','5:mill':'mill','5:pitch':'pitch','5:sbr':'sbr','5:cu':'cuf','6:li':'li2co3','6:co':'co3o4','6:air':'air','6:cb':'cb','6:pvdf':'pvdf','6:al':'alf','7:pos':'pos','7:can':'can','7:neg':'neg','7:sep':'sep','8:water':'salty','8:ely':'ely','9:seal':'seal','10:lamp':'lamp'};
+for(const k in CARD){const c=CARD[k];SC['i_'+k]={id:'i_'+k,q:c[0],bare:1,b:[[c[0]+'. '+c[1],c[2]],[c[3],c[4]]]}}
+/* ---------- fun facts, one page each ---------- */
+const FACT={
+0:[['brine',tx('f_brine-q'),tx('f_brine-0'),'',[
+ [tx('f_brine-1'),w=>w.zone('w',0,220,1000,340,'#2b7fb5','').add('l0','Li',300,350,'+').add('l1','Li',650,430,'+').add('n0','Na',200,460,'+').add('n1','Na',450,330,'+').add('n2','Na',560,480,'+').add('n3','Na',800,350,'+').water('v',[[150,290],[380,450],[520,280],[740,480],[880,290]])],
+ [tx('f_brine-2'),w=>w.to('v*',200,50,150,0).to('n*',250,520,160,0).to('l0',330,440).zone('w',0,380,1000,180,'#2b7fb5','')],
+ [tx('f_brine-3'),w=>w.gone('v*').to('l0',430,440).to('l1',580,440)],
+ [tx('f_brine-4'),w=>w]]]],
+3:[['drum',tx('f_drum-q'),tx('f_drum-0'),'',[
+ [tx('f_drum-1'),w=>w.zone('d',100,80,800,110,'#9aa3b0','turning drum').grid('e','e',180,115,6,1,130,0,'−').grid('c','Cu',150,420,7,1,115,0,'2+')],
+ [tx('f_drum-2'),w=>w.to('c*',160,220,112,0).ch('c*','').gone('e*')],
+ [tx('f_drum-3'),w=>w.grid('d','Cu',215,268,6,1,112,0).each('d*',o=>o.from=[o.x,480])]]]],
+4:[['recyc',tx('f_recyc-q'),tx('f_recyc-0'),'',[
+ [tx('f_recyc-1'),w=>{w.add('a','Al',250,280,'3+');around(250,280,64,6).forEach((q,i)=>w.add('o'+i,'O',q[0],q[1],'−'));w.arr('u',400,460,400,90).txt('t','tearing from oxygen: a long climb',560,60)}],
+ [tx('f_recyc-2'),w=>w.not('t').grid('m','Al',610,230,5,3,62,60)],
+ [tx('f_recyc-3'),w=>w.jig('m*',9).arr('v',560,460,560,430).txt('t2','melting: a small step',740,420)],
+ [tx('f_recyc-4'),w=>w.txt('t3','about 100',400,500).txt('t4','about 5',560,500)]]]],
+5:[['dug',tx('f_dug-q'),tx('f_dug-0'),'',[
+ [tx('f_dug-1'),w=>w.add('s0','sheet',500,300).add('s1','sheet',500,360).add('s2','sheet',500,420).add('l0','Li',350,120,'+').add('l1','Li',650,120,'+').arr('a',350,160,350,250).arr('b',650,160,650,250)],
+ [tx('f_dug-2'),w=>w.gone('s*').noarr('a').noarr('b').add('r0','cur0',500,340,'',[500,360]).add('r1','cur1',500,340,'',[500,360]).add('r2','cur2',500,340,'',[500,360]).to('l0',395,250).to('l1',610,255)],
+ [tx('f_dug-3'),w=>w.gone('*').add('s3','sheet',500,190).add('s4','sheet',500,390).add('a','Al',430,290,'3+').add('f','Fe',580,290,'3+').add('o0','O',380,300,'−').add('o1','O',500,290,'−').add('o2','O',635,290,'−')],
+ [tx('f_dug-4'),w=>w.each('o*',o=>{o.ty='H2O';o.ch=''}).to('a',830,250).to('f',930,200).to('o0',750,300).to('o1',850,360).to('o2',950,330)]]]],
+9:[['thin',tx('f_thin-q'),tx('f_thin-0'),tx('f_thin-3'),[
+ [tx('f_thin-1'),w=>w.zone('g',0,0,250,560,'#3b4150','graphite').zone('k',250,0,300,560,'#e8a50c','').grid('c','CO3',310,90,3,5,90,95).add('l','Li',800,280,'+')],
+ [tx('f_thin-2'),w=>w.run('l',[[800,280],[560,280],[440,230],[340,330],[180,280]],5)]]]],
+10:[['lfp',tx('f_lfp-q'),tx('f_lfp-0'),tx('f_lfp-4'),[
+ [tx('f_lfp-1'),w=>w.add('r','CoO',500,280).jig('r',5).add('o','O2',760,100,'',[640,250])],
+ [tx('f_lfp-2'),w=>w.gone('*').add('f0','Fe',330,280,'2+').add('f1','Fe',670,280,'2+').add('p','P',500,280)&&around(500,280,58,4,.8).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1]))],
+ [tx('f_lfp-3'),w=>w.add('l','Li',330,400,'+').add('e','e',330,235,'−')&&w.to('l',330,515).to('e',330,70).ch('f0','3+').txt('t','iron: 2 plus becomes 3 plus',670,170)]]]]};
+const factsFor=k=>(FACT[k]||[]).map(x=>'f_'+x[0]);
+for(const k in FACT)for(const [id,q,an,h,b] of FACT[k])SC['f_'+id]={id:'f_'+id,q,bare:1,b:[[an,b[0][1]],...b,...(h?[[h,null,'hook']]:[])]};

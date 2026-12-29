@@ -1,5 +1,5 @@
-/* node test.mjs outdir dbfolder : the page on a phone-sized screen with a pretend store and microphone */
-import{open}from'../test/tools/cdp.mjs';import http from'http';import fs from'fs';const O=process.argv[2],F=JSON.parse(fs.readFileSync(O+'/db/list.json'));
+/* node test.mjs outdir (its rows are in ../old/voice-page-test, not on GitHub) : the page on a phone-sized screen with a pretend store and microphone */
+import{open}from'../test/tools/cdp.mjs';import http from'http';import fs from'fs';const O=process.argv[2],F=JSON.parse(fs.readFileSync('../old/voice-page-test/db/list.json'));
 const seed=Object.fromEntries(F.map(([k,f])=>[k,JSON.parse(fs.readFileSync(f))]));
 const mock=`<script>window.STORE=JSON.parse(sessionStorage.S||'null')||${JSON.stringify(seed).replace(/</g,'\\u003c')};window.FAIL=0;{const Ls=[],sn=k=>({id:k.split('/').pop(),exists:k in STORE,data:()=>STORE[k]&&Object.freeze(structuredClone(STORE[k])),metadata:{fromCache:false}}),fire=()=>{sessionStorage.S=JSON.stringify(STORE);Ls.forEach(f=>f({docs:Object.keys(STORE).filter(k=>k.startsWith('lines/')).map(sn),metadata:{fromCache:false}}))},W=f=>new Promise((r,j)=>setTimeout(()=>{if(FAIL)return j({code:'unavailable'});f();fire();r()},30));
 window.claude={use:async()=>({doc:k=>({get:async()=>sn(k),set:v=>W(()=>STORE[k]=structuredClone(v)),delete:()=>W(()=>{delete STORE[k]})}),collection:()=>({limit:()=>({onSnapshot:f=>{Ls.push(f);setTimeout(fire,200)}})})})};

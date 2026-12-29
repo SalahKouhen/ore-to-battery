@@ -1,5 +1,5 @@
 /* ---------- the battery as dashed outlines that fill in as the game goes on ----------
- One page (b_<stage>, in scenes3.js) comes before each stage that makes a part. On its last page the part to make next is a button.
+ One page (b_<stage>, in places.js) comes before each stage that makes a part. On its last page the part to make next is a button.
  A part is [x,y,w,h, the stage that makes it, colour], in a 600 by 300 drawing. */
 const PARTS={can:[20,16,560,268,7,'#dfe4ea'],liq:[36,32,528,236,8,'#fbe9a9'],cu:[33,32,18,236,3,'#d07a43'],c:[58,32,176,236,5,'#565a63'],sep:[293,32,14,236,7,'#ffffff'],ox:[366,32,176,236,6,'#6f6390'],al:[549,32,18,236,4,'#c9d0da']};
 const TAPS={4:['al'],5:['c'],6:['ox'],7:['sep'],8:['liq'],9:['can']},BATQ=/^b_/,isBat=()=>V?.k==='sc'&&BATQ.test(cid());
