@@ -39,7 +39,7 @@ for(const k in CARD){const c=CARD[k];SC['i_'+k]={id:'i_'+k,q:c[0],bare:1,b:[[c[0
 const FACT={
 0:[['brine','Lithium also hides under deserts','A lot of the world\'s lithium never comes from rock at all. It is dissolved in salty water under dry lakes in South America. Even so, about two thirds of the lithium mined in 2024 came out of rock, like yours.','',[
  ['The lithium is already loose, floating in salty water with lots of sodium.',w=>w.zone('w',0,220,1000,340,'#2b7fb5','').add('l0','Li',300,350,'+').add('l1','Li',650,430,'+').add('n0','Na',200,460,'+').add('n1','Na',450,330,'+').add('n2','Na',560,480,'+').add('n3','Na',800,350,'+').water('v',[[150,290],[380,450],[520,280],[740,480],[880,290]])],
- ['Pumped into ponds, the water flies off in the sun. Ordinary salt runs out of water to hold it apart first, so it turns solid and sinks.',w=>w.to('v*',200,50,150,0).to('n*',250,520,160,0).zone('w',0,380,1000,180,'#2b7fb5','')],
+ ['Pumped into ponds, the water flies off in the sun. Ordinary salt runs out of water to hold it apart first, so it turns solid and sinks.',w=>w.to('v*',200,50,150,0).to('n*',250,520,160,0).to('l0',330,440).zone('w',0,380,1000,180,'#2b7fb5','')],
  ['Water grips small lithium more firmly, so it stays dissolved to the end. The sun has done the sorting. It takes months.',w=>w.gone('v*').to('l0',430,440).to('l1',580,440)],
  ['Nobody has to skim the salt off. It stays behind on the bottom, and the water is moved on to the next pond, with more lithium in it each time.',w=>w]]]],
 3:[['drum','Copper foil can be grown, not squashed','A lot of battery copper is built one atom at a time, on a slowly turning metal drum.','',[

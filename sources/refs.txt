@@ -379,3 +379,5 @@ leakdown | https://batteryuniversity.com/article/bu-802b-what-does-elevated-self
 coppershunt | https://batteryuniversity.com/article/bu-808a-how-to-awaken-a-sleeping-li-ion | Copper shunts may have formed inside the cells
 feswitch | w:Lithium_iron_phosphate | concomitant with oxidation of Fe
 phdipole | https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif | =From the photo's page: “Modulus of the Poynting vector for an oscillating electric dipole”. The Poynting vector says how much energy the light carries, and where.
+cokeh | w:Petroleum_coke | containing hydrogen in concentrations
+lightrich | w:Cracking_(chemistry) | hydrogen-rich products are formed

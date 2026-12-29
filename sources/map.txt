@@ -187,7 +187,7 @@ b_full | 0 ~idea
 i_cuf | 0 metalbond | 1 metalbond collector
 i_alf | 0 metalbond | 1 metalbond collector
 crude | 0 oilmix oilrings | 1 oilweight | 2 oilalive
-coking | 0 cokercrack | 1 cokercrack | 2 petcoke cokercrack
+coking | 0 cokercrack | 1 cokercrack lightrich | 2 petcoke cokeh
 tiny | 0 petcoke | 1 rotor shaping | 2 shaping hair
 coke | 0 petcoke | 1 graph3000 syng | 2 graph3000 syng | 3 ~pic
 i_heavy | 0 cokercrack | 1 cokercrack petcoke

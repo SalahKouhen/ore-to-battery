@@ -2010,5 +2010,15 @@
   "q": "From the photo's page: “Modulus of the Poynting vector for an oscillating electric dipole”. The Poynting vector says how much energy the light carries, and where.",
   "u": "https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif#:~:text=Modulus%20of%20the%20Poynting%20vector,oscillating%20electric%20dipole",
   "t": 1
+ },
+ "cokeh": {
+  "n": "Wikipedia: Petroleum coke",
+  "q": "This creates a carbon-based compound containing hydrogen in concentrations between 3.0 – 4.0%.",
+  "u": "https://en.wikipedia.org/wiki/Petroleum_coke#:~:text=This%20creates%20a%20carbon%2Dbased%20compound%20containing,concentrations%20between%203.0%20%E2%80%93"
+ },
+ "lightrich": {
+  "n": "Wikipedia: Cracking (chemistry)",
+  "q": "An overall process of disproportionation can be observed, where \"light\", hydrogen-rich products are formed at the expense of heavier molecules which condense and are depleted of hydrogen.",
+  "u": "https://en.wikipedia.org/wiki/Cracking_(chemistry)#:~:text=An%20overall%20process%20of%20disproportionation%20can,are%20depleted%20of%20hydrogen"
  }
 }

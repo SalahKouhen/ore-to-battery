@@ -3509,5 +3509,23 @@
   "n": 1,
   "alts": [],
   "table": 1
+ },
+ "cokeh": {
+  "key": "w:Petroleum_coke",
+  "url": "https://en.wikipedia.org/wiki/Petroleum_coke",
+  "quote": "This creates a carbon-based compound containing hydrogen in concentrations between 3.0 – 4.0%.",
+  "n": 1,
+  "alts": [
+   "This creates a carbon-based compound containing hydrogen in concentrations between 3.0 – 4.0%."
+  ]
+ },
+ "lightrich": {
+  "key": "w:Cracking_(chemistry)",
+  "url": "https://en.wikipedia.org/wiki/Cracking_(chemistry)",
+  "quote": "An overall process of disproportionation can be observed, where \"light\", hydrogen-rich products are formed at the expense of heavier molecules which condense and are depleted of hydrogen.",
+  "n": 1,
+  "alts": [
+   "An overall process of disproportionation can be observed, where \"light\", hydrogen-rich products are formed at the expense of heavier molecules which condense and are depleted of hydrogen."
+  ]
  }
 }

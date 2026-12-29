@@ -9,6 +9,11 @@ sheet:{p:row('C',13,46,11),chain:1},short:{p:row('C',6,46,11),chain:1},CoO:{p:[]
 const seqN=n=>[...Array(n).keys()];
 /* crumpled scraps of carbon: each bond 50 long, bent by these angles, centred */
 [['bent0',[-60,0,60,0,60,120]],['bent1',[60,0,-60,0,-60,-120]],['bent2',[0,60,120,60,120,180]]].forEach(([k,A])=>{let x=0,y=0;const P=[[0,0],...A.map(a=>[x+=50*Math.cos(a*Math.PI/180),y+=50*Math.sin(a*Math.PI/180)])],c=i=>P.reduce((s,q)=>s+q[i],0)/P.length;MOL[k]={p:P.map(q=>['C',q[0]-c(0),q[1]-c(1)]),chain:1}});
+/* three long molecules C6H14 snap into nine CH4 and three C3H2, which join up as C9H6: no atom gets lost */
+MOL.CH4={p:[['C',0,0],['H',0,-44],['H',-44,0],['H',44,0],['H',0,44]]};
+[['scrap',[30,-30],[0,2]],['coke9',[-60,0,60,0,-60,0,60,120],[0,2,3,5,6,8]]].forEach(([k,A,hs])=>{let x=0,y=0;const R=a=>a*Math.PI/180,P=[[0,0],...A.map(a=>[x+=50*Math.cos(R(a)),y+=50*Math.sin(R(a))])],n=P.length,c=i=>P.reduce((s,q)=>s+q[i],0)/n;
+ const H=hs.map(i=>{let u=0,v=0;[P[i-1],P[i+1]].forEach(q=>{if(q){u-=q[0]-P[i][0];v-=q[1]-P[i][1]}});const l=Math.hypot(u,v)||1;return['H',P[i][0]+u/l*44-c(0),P[i][1]+v/l*44-c(1)]});
+ MOL[k]={p:[...P.map(q=>['C',q[0]-c(0),q[1]-c(1)]),...H],bonds:[...P.slice(1).map((_,i)=>[i,i+1]),...hs.map((i,j)=>[i,n+j])]}});
 /* a piece of oil: carbons in a row, two hydrogens on each and one at either end */
 [['hchain',6],['hshort',3]].forEach(([k,n])=>{const x=i=>(i-(n-1)/2)*62;MOL[k]={p:[...seqN(n).map(i=>['C',x(i),0]),...seqN(n).map(i=>['H',x(i),-46]),...seqN(n).map(i=>['H',x(i),46]),['H',x(0)-46,0],['H',x(n-1)+46,0]],bonds:[...seqN(n-1).map(i=>[i,i+1]),...seqN(n).flatMap(i=>[[i,n+i],[i,2*n+i]]),[0,3*n],[n-1,3*n+1]]}});
 const LAB={};class World{constructor(){this.o={};this.z={};this.t={};this.r={}}
@@ -145,8 +150,8 @@ const D={
  ['This oxide is tight and has no gaps, so new oxygen cannot get through. Iron rust is crumbly, so iron keeps on rusting.',w=>w.add('x0','O2',380,150,'',[380,20]).add('x1','O2',620,150,'',[620,20]).txt('t','cannot get in',500,110)]]]],
 '5:oil':[['coking','How does thick oil turn into a black solid?','Heat snaps the long molecules. The light pieces fly off and the spare carbon stays behind.','','',[
  ['These are the thickest leftovers of refining oil. The molecules are long and heavy.',w=>w.add('a','hchain',300,120).add('b','hchain',660,280).add('c','hchain',340,440)],
- ['In the heat, the long molecules snap. Short, light ones fly off as gas and thin oils, and take most of the hydrogen with them.',w=>w.gone('*').add('g0','hshort',220,90,'',[300,120]).add('g1','hshort',500,110,'',[660,280]).add('g2','hshort',780,90,'',[660,280]).jig('g*',7).add('a','bent2',260,320,'',[300,120]).add('b','short',620,300,'',[660,280]).add('c','short',500,480,'',[340,440])],
- ['The carbon left behind sticks together in crumpled scraps. This black solid is petroleum coke.',w=>w.gone('g*').add('d','bent1',810,430).jig('*',2)]]]],
+ ['In the heat, the long molecules snap. Small, light pieces fly off as gas, and they take nearly all of the hydrogen with them.',w=>{w.gone('*');[['a',300,120],['b',660,280],['c',340,440]].forEach((q,k)=>{w.add(q[0],'scrap',200+k*300,450,'',[q[1],q[2]]);seqN(3).forEach(i=>{const n=k*3+i;w.add('g'+n,'CH4',n<5?100+n*200:200+(n-5)*200,n<5?80:225,'',[q[1]+i*60-60,q[2]])})});w.jig('g*',4)}],
+ ['What stays behind is nearly all carbon, with only a little hydrogen left. It sticks together in crumpled scraps. This black solid is petroleum coke.',w=>w.by('g*',0,-420).gone('g*').gone('a').gone('b').gone('c').add('d','coke9',500,280,'',[500,420])]]]],
 '5:mill':[['tiny','How does coke become tiny round grains?','A spinning mill knocks off the corners. Each grain ends up 10 to 20 thousandths of a millimetre wide.','','',[
  ['Inside a lump of coke, scraps of carbon point every way.',w=>w.add('a','bent2',300,200).add('b','short',620,170).add('c','bent1',500,360)],
  ['The mill only changes the shape. It breaks lumps apart and rolls the pieces round, but it cannot line up the carbon inside.',w=>w.to('a',250,280).to('c',500,280).gone('b').add('d','bent2',750,280,'',[620,170]).jig('*',6)],

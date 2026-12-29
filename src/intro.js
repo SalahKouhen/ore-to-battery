@@ -1,7 +1,7 @@
 /* ---------- the opening: a title slide, then the contents ---------- */
 /* intro.p: 0 = title slide, 1 = contents. The title slide only moves when it is clicked. */
 let intro=null;
-const titleSlide=c=>{const o=S[0].items.map(q=>ic(q[2])),pile=(side,a)=>`<span class="pile ${side}">${a.map((n,j)=>`<i class="o${j}">${o[n]}</i>`).join('')}</span>`;
+const titleSlide=c=>{const o=S[0].items.map(q=>ic(q[0]==='c'?['rock','#2f8f83','#ffd27a']:q[2]))/* a green and gold rock instead of the oil barrel */,pile=(side,a)=>`<span class="pile ${side}">${a.map((n,j)=>`<i class="o${j}">${o[n]}</i>`).join('')}</span>`;
  return`<button id="ts" class="${c}"><span id="it">${rich(INTRO.title)}</span><span id="tr">${pile('pl',[0,1,2,3,4])}<span id="tb">${ic(['can'])}</span>${pile('pr',[3,4,0,2,1])}</span><span id="tt">${rich(INTRO.tap)}</span></button>`};
 const contents=c=>`<div id="iw" class="${c}"><div class="arr" role="group" aria-label="Go back or forward"></div><h2>${rich(INTRO.head)}</h2><ul>${INTROPIC.map((a,n)=>{const t=INTRO['l'+(n+1)],m=/^([^:]{1,14}): *([^]*)$/.exec(t);return t?`<li>${ic(a)}<div>${m?`<b>${rich(m[1])}:</b> ${rich(m[2])}`:rich(t)}</div></li>`:''}).join('')}</ul><button class="go" id="istart">${intro.real||intro.then?rich(INTRO.go):'Back to the game'}</button></div>`;
 function paintIntro(slide){if(!intro)return;record();const el=$('intro');el.innerHTML=intro.p?(slide?titleSlide('out'):'')+contents(slide?'in':''):titleSlide('');
