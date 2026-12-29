@@ -3118,5 +3118,30 @@
   "alts": [
    "This is due to the freely moving electrons which reflect light."
   ]
+ },
+ "radal": {
+  "key": "w:Ionic_radius",
+  "url": "https://en.wikipedia.org/wiki/Ionic_radius",
+  "quote": "Table of effective ionic radii: aluminium 3+, 53.5 pm.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "radfe": {
+  "key": "w:Ionic_radius",
+  "url": "https://en.wikipedia.org/wiki/Ionic_radius",
+  "quote": "Table of effective ionic radii: iron 3+, high spin, 64.5 pm. Bigger than aluminium 3+ at 53.5 pm.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "flashacid": {
+  "key": "w:Flash_smelting",
+  "url": "https://en.wikipedia.org/wiki/Flash_smelting",
+  "quote": "The sulfur dioxide produced by flash smelting is typically captured in a sulfuric acid plant, removing the major environmental effect of smelting.",
+  "n": 1,
+  "alts": [
+   "The sulfur dioxide produced by flash smelting is typically captured in a sulfuric acid plant, removing the major environmental effect of smelting."
+  ]
  }
 }

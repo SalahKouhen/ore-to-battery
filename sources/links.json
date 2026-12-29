@@ -1769,5 +1769,22 @@
   "n": "Wikipedia: Metal",
   "q": "This is due to the freely moving electrons which reflect light.",
   "u": "https://en.wikipedia.org/wiki/Metal#:~:text=This%20is%20due%20to%20the%20freely,electrons%20which%20reflect%20light"
+ },
+ "radal": {
+  "n": "Wikipedia: Ionic radius",
+  "q": "Table of effective ionic radii: aluminium 3+, 53.5 pm.",
+  "u": "https://en.wikipedia.org/wiki/Ionic_radius#:~:text=Table%20of%20effective%20ionic%20radii%3A%20aluminium",
+  "t": 1
+ },
+ "radfe": {
+  "n": "Wikipedia: Ionic radius",
+  "q": "Table of effective ionic radii: iron 3+, high spin, 64.5 pm. Bigger than aluminium 3+ at 53.5 pm.",
+  "u": "https://en.wikipedia.org/wiki/Ionic_radius#:~:text=Table%20of%20effective%20ionic%20radii%3A%20iron,at%2053.5%20pm",
+  "t": 1
+ },
+ "flashacid": {
+  "n": "Wikipedia: Flash smelting",
+  "q": "The sulfur dioxide produced by flash smelting is typically captured in a sulfuric acid plant, removing the major environmental effect of smelting.",
+  "u": "https://en.wikipedia.org/wiki/Flash_smelting#:~:text=The%20sulfur%20dioxide%20produced%20by%20flash,environmental%20effect%20of%20smelting"
  }
 }

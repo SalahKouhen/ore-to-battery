@@ -33,12 +33,12 @@ hold | 0 chalcshare | 1 smeltso2 elling | 2 elling
 smelt | 0 smeltso2 | 1 smeltso2 | 2 smeltso2 slag | 3 slag cu99 | 4 goldair elling
 plate | 0 cu99 lessnoble | 1 lessnoble | 2 electropl | 3 lessnoble chalctrace anodeslime | 4 ionopp silverplate
 slide | 0 metalbond | 1 metalslide | 2 ionbrittle brittle2 | 3 metalshine metalhot metalshiny shinefree
-f_drum | 0 drum drumpat | 1 drum electropl | 2 electropl | 3 drumpat | 4 ~pic
+f_drum | 0 drum drumpat | 1 drum electropl | 2 electropl | 3 drumpat
 i_lye | 0 hydroxide caustic | 1 bayerion
 i_cryo | 0 cryois cryoname | 1 cryosol nacl
-mixed | 0 baux | 1 elling hallmelt | 2 closer bayerno | 3 ~pic
-lye | 0 hydroxide caustic | 1 bayerion | 2 bayerion solvshell | 3 bayerno bauxred mudbase | 4 solvshell soap | 5 ~pic
-cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol | 4 cryoname
+mixed | 0 baux | 1 elling hallmelt | 2 closer bayerno
+lye | 0 hydroxide caustic | 1 bayerion | 2 bayerion solvshell | 3 bayerno radal radfe bauxred mudbase | 4 solvshell soap
+cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol
 hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 ~pic
 skinal | 0 oxide5 | 1 oxide5 | 2 rustred alpass | 3 alpass seidef | 4 ~pic
 f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc | 5 ~pic
@@ -116,12 +116,12 @@ u.skin | = peledlayer
 u.note | = ~idea
 g_tli | 0 litab usgsli | 1 bofref ganfeng xinyu
 g_tco | 0 cotab | 1 bofref usgscoref bofmine
-g_tcu | 0 coppertab | 1 bofref | 2 guixi guixipic
+g_tcu | 0 coppertab | 1 bofref | 2 guixi guixipic flashacid
 g_tal | 0 bauxtab | 1 altab alpower | 2 alpic
 g_tc | 0 usgsc | 1 bofref
-g_tox | 0 ~idea | 1 ieachain huayou quzhou
-g_tcell | 0 ~idea | 1 ieachain ieacluster catlhq catlbig | 2 catlde catlpic
-g_tend | 0 ~idea | 1 ieause
+g_tox | 0 ieachain | 1 ieachain huayou quzhou
+g_tcell | 0 ieachain | 1 ieachain ieacluster catlhq catlbig | 2 catlde catlpic
+g_tend | 0 ieause | 1 ieause
 
 p.li_o | = phli_o
 p.li_m | = phli_m
@@ -155,3 +155,8 @@ x_cufoil | 0 zhudead
 x_alfoil | 0 zhudead
 u.roll | = ~idea
 u.rollbar | = ~idea
+h.tcu | = ~idea
+h.tc | = ~idea
+h.tox | = ~idea
+h.tcell | = ~idea
+h.tend | = ieause

@@ -335,3 +335,6 @@ pondphoto | https://commons.wikimedia.org/wiki/File:Lithium_Ponds_of_Chile%27s_S
 acidox | w:Basic_oxide | with an acid to form a salt and water
 chalctrace | w:Chalcopyrite | Minor amounts of elements such as silver, gold
 shinefree | w:Metal | freely moving electrons which reflect light
+radal | w:Ionic_radius | =Table of effective ionic radii: aluminium 3+, 53.5 pm.
+radfe | w:Ionic_radius | =Table of effective ionic radii: iron 3+, high spin, 64.5 pm. Bigger than aluminium 3+ at 53.5 pm.
+flashacid | w:Flash_smelting | typically captured in a sulfuric acid plant

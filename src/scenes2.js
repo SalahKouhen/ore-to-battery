@@ -41,7 +41,7 @@ const FACT={
  ['Pumped into ponds, the water flies off in the sun. Ordinary salt runs out of water to hold it apart first, so it turns solid and sinks.',w=>w.to('v*',200,50,150,0).to('n*',250,520,160,0).zone('w',0,380,1000,180,'#2b7fb5','')],
  ['Water grips small lithium more firmly, so it stays dissolved to the end. The sun has done the sorting. It takes months.',w=>w.gone('v*').to('l0',430,440).to('l1',580,440)],
  ['Nobody has to skim the salt off. It stays behind on the bottom, and the water is moved on to the next pond, with more lithium in it each time.',w=>w]]]],
-3:[['drum','Copper foil can be grown, not squashed','A lot of battery copper is built one atom at a time, on a slowly turning metal drum.','Picture frost growing on a cold window, then peeling the whole sheet off in one piece.',[
+3:[['drum','Copper foil can be grown, not squashed','A lot of battery copper is built one atom at a time, on a slowly turning metal drum.','',[
  ['The drum is crowded with electrons, and it dips into a liquid full of copper ions.',w=>w.zone('d',100,80,800,110,'#9aa3b0','turning drum').grid('e','e',180,115,6,1,130,0,'−').grid('c','Cu',150,420,7,1,115,0,'2+')],
  ['Each copper that touches the drum picks up two electrons and becomes metal, right where it lands.',w=>w.to('c*',160,220,112,0).ch('c*','').gone('e*')],
  ['More land on top. When the layer is thick enough it is peeled away as foil. A slower drum gives thicker foil.',w=>w.grid('d','Cu',215,268,6,1,112,0).each('d*',o=>o.from=[o.x,480])]]]],
