@@ -29,10 +29,10 @@ breathe | 0 cocalc | 1 cocalc | 2 cocalc | 3 co3o4 blackabs co3o4mix ivctdef | 4
 f_lfp | 0 lfpnoco lfpenergy lfpcost | 1 lfpox | 2 lfpox lfpsafe | 3 redox lfpnoco | 4 ~pic
 i_sand | 0 o2electroneg silica | 1 smeltso2 slag
 i_bolt | 0 electropl | 1 electropl
-hold | 0 chalcshare | 1 smeltso2 elling | 2 elling | 3 ~pic
-smelt | 0 smeltso2 | 1 smeltso2 | 2 smeltso2 slag | 3 slag cu99 | 4 goldair elling | 5 ~pic
-plate | 0 cu99 lessnoble | 1 lessnoble | 2 electropl | 3 lessnoble anodeslime | 4 ionopp silverplate | 5 ~pic
-slide | 0 metalbond | 1 metalslide | 2 ionbrittle brittle2 | 3 metalshine metalhot metalshiny | 4 ~pic
+hold | 0 chalcshare | 1 smeltso2 elling | 2 elling
+smelt | 0 smeltso2 | 1 smeltso2 | 2 smeltso2 slag | 3 slag cu99 | 4 goldair elling
+plate | 0 cu99 lessnoble | 1 lessnoble | 2 electropl | 3 lessnoble chalctrace anodeslime | 4 ionopp silverplate
+slide | 0 metalbond | 1 metalslide | 2 ionbrittle brittle2 | 3 metalshine metalhot metalshiny shinefree
 f_drum | 0 drum drumpat | 1 drum electropl | 2 electropl | 3 drumpat | 4 ~pic
 i_lye | 0 hydroxide caustic | 1 bayerion
 i_cryo | 0 cryois cryoname | 1 cryosol nacl
@@ -151,3 +151,7 @@ h.tli | = hintcn
 h.tco | = ~idea
 h.tal | = bofref usgscoref
 p.ponds | = pondphoto
+x_cufoil | 0 zhudead
+x_alfoil | 0 zhudead
+u.roll | = ~idea
+u.rollbar | = ~idea

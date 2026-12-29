@@ -3100,5 +3100,23 @@
   "alts": [
    "A basic oxide can either react with water to form a base, or with an acid to form a salt and water in a neutralization reaction."
   ]
+ },
+ "chalctrace": {
+  "key": "w:Chalcopyrite",
+  "url": "https://en.wikipedia.org/wiki/Chalcopyrite",
+  "quote": "Minor amounts of elements such as silver, gold, cadmium, cobalt, nickel, lead, tin, and zinc can be measured (at parts per million levels), likely substituting for copper and iron.",
+  "n": 1,
+  "alts": [
+   "Minor amounts of elements such as silver, gold, cadmium, cobalt, nickel, lead, tin, and zinc can be measured (at parts per million levels), likely substituting for copper and iron."
+  ]
+ },
+ "shinefree": {
+  "key": "w:Metal",
+  "url": "https://en.wikipedia.org/wiki/Metal",
+  "quote": "This is due to the freely moving electrons which reflect light.",
+  "n": 1,
+  "alts": [
+   "This is due to the freely moving electrons which reflect light."
+  ]
  }
 }

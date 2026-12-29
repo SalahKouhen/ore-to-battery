@@ -333,3 +333,5 @@ pondnext | w:Lithium_carbonate | is transferred successively
 pondsalt | w:Lithium_carbonate | In the first pan, halite
 pondphoto | https://commons.wikimedia.org/wiki/File:Lithium_Ponds_of_Chile%27s_Salar_de_Atacama_(SVS15006).jpg | revealing the evaporation and shifting colors
 acidox | w:Basic_oxide | with an acid to form a salt and water
+chalctrace | w:Chalcopyrite | Minor amounts of elements such as silver, gold
+shinefree | w:Metal | freely moving electrons which reflect light

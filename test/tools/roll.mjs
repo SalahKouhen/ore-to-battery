@@ -1,0 +1,10 @@
+/* plays a roller game with a real mouse on the wheel, reacting about 0.25 s late: node roll.mjs outdir WxH s3.3.ask name speed (debug server on 8774) */
+import{open}from'./cdp.mjs';const[,,O,Z,id,name,sp='1']=process.argv,[W,H]=Z.split('x').map(Number);const b=await open('http://localhost:8774/?play',W,H,+(process.env.PORT||9493));
+await b.ev(`document.getElementById('dbg').go('${id}')`);await b.wait(400);console.log(name,'scroll',await b.ev(`document.documentElement.scrollHeight-innerHeight`));await b.shot(`${O}/roll_${name}_0.png`);
+const M=(type,x,y)=>b.send('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons:1,clickCount:1});
+await b.ev(`document.getElementById('rgo').click()`);await b.wait(1300);await b.shot(`${O}/roll_${name}_1.png`);await b.wait(1600);
+const c=JSON.parse(await b.ev(`(()=>{const w=document.getElementById('wheel');const r=w.getBoundingClientRect();return JSON.stringify([r.x+r.width/2,r.y+r.height/2,r.width*.38])})()`));
+let a=-1.57,seen=[],shot=0;const P=()=>[c[0]+Math.cos(a)*c[2],c[1]+Math.sin(a)*c[2]];await M('mousePressed',...P());const t0=Date.now();const al=/s4/.test(id),mid=al?12.5:10.5;
+while(Date.now()-t0<14000){const s=JSON.parse(await b.ev(`JSON.stringify([document.getElementById('kv')?.textContent||'',document.getElementById('ho')?.style.width||'',!document.getElementById('mol').hidden])`));if(!s[0]||s[2])break;seen.push([Date.now(),parseFloat(s[0])]);const old=seen.filter(q=>Date.now()-q[0]>250).pop();const e=(old?old[1]:mid)-mid;a+=(e>=1?.2:e>=0?.075:e>-1?0.02:-.08)*sp;await M('mouseMoved',...P());await b.wait(30);if(!shot&&Date.now()-t0>4000){shot=1;await b.shot(`${O}/roll_${name}_2.png`)}}
+await M('mouseReleased',...P());const in_=seen.filter(q=>al?q[1]>=10&&q[1]<=15:q[1]>=9&&q[1]<=12).length/seen.length;await b.wait(700);console.log('  took',((Date.now()-t0)/1000).toFixed(1),'s, in range',Math.round(in_*100)+'%, ends at:',await b.ev(`document.getElementById('mol').hidden?'still in the workshop: '+document.getElementById('say').textContent:document.getElementById('mq').textContent`));
+console.log(b.errs);await b.close();process.exit()

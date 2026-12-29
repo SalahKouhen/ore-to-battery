@@ -97,3 +97,7 @@ SC.gift.loop=[
  w=>{w.gone('e').not('t1');around(300,270,122,12,.26).forEach((q,i)=>w.to('h'+[2,1,0,3,4,5,6,7,8,9,10,11][i],q[0],q[1]))},
  w=>{w.gone('h*').each('q*',(o,i)=>{w.mv(o);const q=around(300,270,175,6)[i];o.x=q[0];o.y=q[1];o.ty='H2O';o.ch=''}).txt('t2','water, H₂O',300,520)},
  w=>w.to('b',560,430).gone('s').add('t','SO4',720,270,'2−').txt('t0','sulfate, SO₄',720,370)];
+/* light bouncing off the free electrons of a metal */
+SC.slide.b[3][1]=w=>w.gone('*').not('a').grid('q','Cu',150,330,8,3,100,80).grid('z','e',200,300,7,1,100,0,'−').jig('z*',5).shine([[250,20],[500,270],[750,20]],2.4);
+{const foil=(id,x,ty)=>ruin(id,x,w=>[3,3,2,1,1,2,4,4,3,1,0,1,2,3].forEach((n,i)=>seqN(n).forEach(j=>w.add('f'+i+'_'+j,ty,110+i*60,280+(j-(n-1)/2)*58))));
+foil('x_cufoil','The foil is uneven. Where it is too thin it tears, and where it is too thick it is dead weight.','Cu');foil('x_alfoil','The foil is uneven. Where it is too thin it tears, and where it is too thick it is dead weight.','Al')}
