@@ -54,7 +54,7 @@ const press=()=>{const b=(V.k==='geo'?['gphoto','gnext']:['vnext','vgo']).map(q=
 /* what an arrow does now: a function, or null when there is nowhere to go. d: -2 back a stage, -1 back a page, 1 on a page, 2 on a stage */
 function way(d){
  if(intro&&!intro.real)return d<0?(intro.p?()=>{intro.p=0;paintIntro()}:null):intro.p?closeIntro:()=>{intro.p=1;paintIntro()};
- if(V&&(V.side||V.k==='card')){const off=()=>{V.then=null;closeV()};if(Math.abs(d)===2)return()=>{off();way(d)?.()};if(V.k==='card')return d<0?off:null;
+ if(V&&(V.side||V.k==='card')){const off=()=>{V.then=null;closeV()};if(isMap()&&V.g.pt&&d===-1)return mapBack;if(Math.abs(d)===2)return()=>{off();way(d)?.()};if(V.k==='card')return d<0?off:null;
   const to=(n,b)=>()=>{V.n=n;V.b=b;V.rev=0;if(V.k==='geo')V.g=geoView();paintV()},len=n=>V.k==='quiz'||V.k==='made'?1:SC[V.list[n]].b.length;
   if(d<0)return V.k==='made'?off:V.b>0?to(V.n,V.b-1):V.n>0?to(V.n-1,len(V.n-1)-1):off;
   return V.k==='made'?off:V.b<len(V.n)-1?to(V.n,V.b+1):V.n<V.list.length-1?to(V.n+1,0):off}

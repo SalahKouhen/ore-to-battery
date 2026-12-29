@@ -1,7 +1,7 @@
 /* ---------- the globe ---------- */
 const RAD=Math.PI/180,SHAPES=Object.entries(LAND).map(([n,R])=>({n,r:R.map(o=>{let x=0,y=0;const p=[];for(let i=0;i<o.length;i+=2){x+=o[i];y+=o[i+1];p.push([x/10,y/10])}return p})}));
-const gcv=$('gcv'),gx=gcv.getContext('2d');let geo=0,gturn=0,gdown=null,gpts={};
-const ALLG=[...GEO,...TRIP],gOf=()=>ALLG.find(g=>'g_'+g.k===cid()),gPic=()=>V.b===(gOf().trip?2:1);
+const gcv=$('gcv'),gx=gcv.getContext('2d',{willReadFrequently:true}/* drawn without the graphics chip: from some angles Chrome's chip drawing failed and left the globe blank */);let geo=0,gturn=0,gdown=null,gpts={};
+const ALLG=[...GEO,...TRIP],gOf=()=>isMap()?(V.g.pt?{...mapPic(V.g.pt),map:1}:mapNow()):ALLG.find(g=>'g_'+g.k===cid()),gPic=()=>isMap()?!!V.g.pt:V.b===(gOf().trip?2:1);
 const gR=()=>Math.min(gcv.clientWidth,gcv.clientHeight)*.47*V.g.z;
 function proj(lon,lat){const g=V.g,a=(lon-g.lon)*RAD,p=lat*RAD,q=g.lat*RAD,c=Math.cos(p),R=gR();return[gcv.clientWidth/2+R*c*Math.sin(a),gcv.clientHeight/2-R*(Math.cos(q)*Math.sin(p)-Math.sin(q)*c*Math.cos(a)),Math.sin(q)*Math.sin(p)+Math.cos(q)*c*Math.cos(a)]}
 function unproj(x,y){const g=V.g,R=gR(),u=(x-gcv.clientWidth/2)/R,v=(gcv.clientHeight/2-y)/R,h=Math.hypot(u,v);if(h>1)return null;const c=Math.asin(h),q=g.lat*RAD;if(!h)return[g.lon,g.lat];const lat=Math.asin(Math.cos(c)*Math.sin(q)+v*Math.sin(c)*Math.cos(q)/h),lon=g.lon+Math.atan2(u*Math.sin(c),h*Math.cos(c)*Math.cos(q)-v*Math.sin(c)*Math.sin(q))/RAD;return[((lon+540)%360+360)%360-180,lat/RAD]}
@@ -22,6 +22,7 @@ function drawTrip(X,Y,R){const g=gOf(),u=V.g.arc;if(!g.trip)return;const vec=(a,
  g.arcs.forEach(s=>{const[f,t]=s.split('-'),A=vec(PLACE[f][1],PLACE[f][2]),B=vec(PLACE[t][1],PLACE[t][2]),w=Math.acos(cl(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1));on.add(f);if(u>=1)on.add(t);if(!u)return;let tip=null;gx.beginPath();let pen=0;
   for(let i=0;i<=60*u;i++){const e=i/60,a=Math.sin((1-e)*w)/Math.sin(w),b=Math.sin(e*w)/Math.sin(w),v=[0,1,2].map(j=>a*A[j]+b*B[j]),h=1+.16*w*Math.sin(Math.PI*e)/Math.PI*1.4,q=proj(Math.atan2(v[1],v[0])/RAD,Math.asin(cl(v[2],-1,1))/RAD),x=X+(q[0]-X)*h,y=Y+(q[1]-Y)*h,see=q[2]>0||Math.hypot(x-X,y-Y)>R;if(see){pen?gx.lineTo(x,y):gx.moveTo(x,y);tip=[x,y]}else tip=null;pen=see}
   gx.strokeStyle='#d4143c';gx.lineWidth=3;gx.stroke();if(tip&&u<1){gx.beginPath();gx.arc(tip[0],tip[1],7,0,7);gx.fillStyle='#d4143c';gx.fill();gx.strokeStyle='#fff';gx.lineWidth=2;gx.stroke()}});
+ if(g.map)return mapDots(X,Y);
  const F=Math.max(14,Math.min(gcv.clientWidth,gcv.clientHeight)*.032),crowd=V.g.z<2;gx.font=`500 ${F}px Rubik,system-ui,sans-serif`;gx.textAlign='center';gx.textBaseline='middle';
  on.forEach(k=>{const P=PLACE[k],q=proj(P[1],P[2]);if(q[2]<.05)return;gx.beginPath();gx.arc(q[0],q[1],5,0,7);gx.fillStyle='#d4143c';gx.fill();gx.strokeStyle='#fff';gx.lineWidth=2;gx.stroke();
   if(g.mute?.includes(k)||crowd&&g.arcs.length>4&&/^(xin|quz|gui|gon|luo)$/.test(k))return;const x=cl(q[0],gx.measureText(P[0]).width/2+4,gcv.clientWidth-gx.measureText(P[0]).width/2-4),y=q[1]+P[3]*(F*.6+10);gx.lineWidth=4;gx.strokeStyle='#fff';gx.strokeText(P[0],x,y);gx.fillStyle='#0c1a57';gx.fillText(P[0],x,y)});}
@@ -35,9 +36,9 @@ function openGeo(n=0,side){V={list:GEO.map(g=>'g_'+g.k)};const g=gview(n);open_(
 function turnTo(at,then){cancelAnimationFrame(gturn);const me=V,a={...V.g},d=((at[0]-a.lon+540)%360+360)%360-180,z=at[2]||a.z,t0=performance.now();const f=t=>{if(V!==me)return;const u=cl((t-t0)/900),e=u*u*(3-2*u);V.g.lon=a.lon+d*e;V.g.lat=a.lat+(at[1]-a.lat)*e;V.g.z=a.z+(z-a.z)*e;drawGlobe();if(u<1)gturn=requestAnimationFrame(f);else then&&then()};gturn=requestAnimationFrame(f)}
 function found(){const g=gOf();if(g.trip)return follow();V.g.hit=g.c;V.g.miss='';V.g.bad=0;V.g.msg=yes();gmsg();turnTo([...g.at,Math.max(V.g.z,1.5)],()=>gbtn())}
 const yes=()=>GMSG.yes.replace('*',gOf().c),wrong=()=>[V.g.miss?GMSG.wrong.replace('*',V.g.miss):GMSG.sea,gOf().hint].filter(Boolean).join(' ');
-function guess(x,y){if(V.g.hit||(gOf().trip&&!gOf().tap))return;const g=gOf(),n=countryAt(x,y);if(n===g.c||near(g.c,x,y,12))return found();V.g.miss=n||'';V.g.bad=1;V.g.msg=wrong();gmsg();drawGlobe()}
-function gmsg(){const t=V.b?rawText():V.g.msg||rawText();$('gt').innerHTML=rich(t);sources($('gs'),V.b?pageIds():[]);$('gt').className=!V.b&&V.g.bad?'bad':''}
-function gbtn(){if(TV){$('gb').innerHTML='';return}record();arrows();const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`,last=V.n>=V.list.length-1,g=gOf();if(g.trip){tripBtn(B,g,last);return}
+function guess(x,y){if(isMap())return mapTap(x,y);if(V.g.hit||(gOf().trip&&!gOf().tap))return;const g=gOf(),n=countryAt(x,y);if(n===g.c||near(g.c,x,y,12))return found();V.g.miss=n||'';V.g.bad=1;V.g.msg=wrong();gmsg();drawGlobe()}
+function gmsg(){const t=V.g.pt?U['at_'+V.g.pt]:V.b?rawText():V.g.msg||rawText();$('gt').innerHTML=rich(t);sources($('gs'),V.g.pt?['u.at_'+V.g.pt]:V.b?pageIds():[]);$('gt').className=!V.b&&V.g.bad?'bad':''}
+function gbtn(){if(TV){$('gb').innerHTML='';return}record();arrows();if(isMap())return mapButtons();const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`,last=V.n>=V.list.length-1,g=gOf();if(g.trip){tripBtn(B,g,last);return}
  $('gb').innerHTML=V.b?B('gback','Back','alt')+B('gsay','Again','alt')+B('gnext',last?(V.side?'Back to the workshop':'Sort the ores'):'Next ore'):V.g.hit?B('gphoto','See a mine'):B('gsay','Again','alt')+B('gin','Zoom in','alt')+B('gout','Zoom out','alt')+B('gshow','Show me','alt')+B('gskip',V.side?'Back to the workshop':'Skip to sorting','alt');
  const on=(id,f)=>$(id)&&($(id).onclick=f);
  on('gsay',()=>{V.g.msg='';V.g.bad=0;V.rep++;paintGeo()});on('gin',()=>{V.g.z=cl(V.g.z*1.5,1,6);drawGlobe()});on('gout',()=>{V.g.z=cl(V.g.z/1.5,1,6);drawGlobe()});on('gshow',found);
@@ -47,7 +48,7 @@ function tripBtn(B,g,last){const more=V.b===1&&SC[cid()].b.length>2;
  $('gb').innerHTML=V.b?B('gback','Back','alt')+B('gsay','Again','alt')+(more?B('gphoto','See the place'):B('gnext',last?V.end||'Back to the workshop':'Next stop')):B('gsay','Again','alt')+(g.tap?B('gin','Zoom in','alt')+B('gout','Zoom out','alt')+B('gshow','Show me','alt'):B('gshow','Follow it'))+B('gskip','Skip','alt');
  const on=(id,f)=>$(id)&&($(id).onclick=f);on('gsay',()=>{V.g.msg='';V.g.bad=0;V.rep++;paintGeo()});on('gin',()=>{V.g.z=cl(V.g.z*1.5,1,6);drawGlobe()});on('gout',()=>{V.g.z=cl(V.g.z/1.5,1,6);drawGlobe()});on('gshow',follow);on('gphoto',()=>{V.b=2;paintGeo()});on('gskip',closeV);
  on('gback',()=>move(-1));on('gnext',()=>{if(last)return closeV();V.n++;V.b=0;V.g=gview(V.n);paintGeo()})}
-function paintGeo(){record();arrows();const g=gOf(),me=V;$('geo').hidden=false;$('gq').textContent=SC[cid()].q;$('gn').textContent=V.list.length>1?`${V.n+1} of ${V.list.length}`:'';$('gi').innerHTML=ic(g.trip?S[g.n].out[1]:S[0].items.find(q=>q[0]===g.k)[2]);$('geo').setAttribute('aria-label',g.trip?'Where it goes next':'Where the ores come from');
+function paintGeo(){record();arrows();const g=gOf(),me=V;$('geo').hidden=false;$('gq').textContent=SC[cid()].q;$('gn').textContent=V.list.length>1?`${V.n+1} of ${V.list.length}`:'';$('gi').innerHTML=ic(g.map?['can']:g.trip?S[g.n].out[1]:S[0].items.find(q=>q[0]===g.k)[2]);$('geo').setAttribute('aria-label',g.map?'Your journey so far':g.trip?'Where it goes next':'Where the ores come from');
  gcv.hidden=gPic();$('gp').hidden=!gPic();if(gPic()){const im=$('gpi');if(im.dataset.k!==g.k){im.src=PHOTO[g.k];im.dataset.k=g.k;im.alt=g.alt}const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,X=OREPIC[g.k]||[];$('gx').innerHTML=X.map(o=>`<figure><img alt="${o.alt}" src="${PHOTO[o.k]}"><figcaption>${rich(o.cap)} <span>${A(o.url,'Photo page')}, ${o.by}</span></figcaption></figure>`).join('');$('gx').hidden=!X.length;$('gc').innerHTML=(X.length?'Mine photo: ':'Photo: ')+A(g.url,g.by)+', Wikimedia Commons'}
  gmsg();gbtn();requestAnimationFrame(drawGlobe);
  const k=[cid(),V.b,V.rep,V.paused].join();if(!TV||paintGeo.k!==k){paintGeo.k=k;speak()}}
@@ -58,3 +59,5 @@ gcv.addEventListener('pointerup',gup);gcv.addEventListener('pointercancel',gup);
 gcv.addEventListener('wheel',e=>{if(!V?.g||(V.g.hit&&!(V.g.arc>=1)))return;e.preventDefault();V.g.z=cl(V.g.z*(e.deltaY<0?1.15:1/1.15),1,6);drawGlobe()},{passive:false});
 gcv.addEventListener('keydown',e=>{if(!V?.g||(V.g.hit&&!(V.g.arc>=1)))return;const d={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(d){V.g.lon=((V.g.lon+d[0]/V.g.z+540)%360+360)%360-180;V.g.lat=cl(V.g.lat+d[1]/V.g.z,-85,85)}else if(e.key==='Enter'||e.key===' ')guess(gcv.clientWidth/2,gcv.clientHeight/2);else if(e.key==='+'||e.key==='=')V.g.z=cl(V.g.z*1.3,1,6);else if(e.key==='-')V.g.z=cl(V.g.z/1.3,1,6);else return;e.preventDefault();V.g.key=1;drawGlobe()});
 addEventListener('resize',drawGlobe);
+/* a browser short of memory may throw a canvas away and hand it back empty */
+gcv.addEventListener('contextrestored',()=>requestAnimationFrame(drawGlobe));

@@ -44,3 +44,4 @@ mdpi.com/2673-6489 | Mining (journal), 2026: the lithium industry of Western Aus
 PMC8658623 | Fosu and others 2021, Materials: heating spodumene concentrate
 PMC11436061 | Hwang and others 2024, Polymers: how separators shrink in heat
 bg.copernicus.org/articles/15/693 | Ma and others 2018, carbon in plants, Biogeosciences
+Insight-164 | Oxford Institute for Energy Studies 2025: Western battery graphite markets

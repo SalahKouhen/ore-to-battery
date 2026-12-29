@@ -106,3 +106,5 @@ SC.hall.b.push(['How much electricity is that? Each gram of aluminium takes as m
  w=>{w.gone('*').noarr('u').noz('n').noz('c').not('*').zone('k',110,120,2,70,'#ffc94a','').zone('m',110,320,780,70,'#ffc94a','').txt('a','1 gram: 18 seconds of kettle',300,95).txt('b','1 kilogram: 5 hours of kettle',500,295)}],
  ['How much carbon dioxide is that? The carbon block alone gives off about 1.2 grams for each gram of aluminium. About 14 grams of fresh lettuce, a few leaves, holds that much carbon. If the electricity comes from burning coal, that adds a lot more.',
  w=>{w.noz('k').noz('m').not('a').not('b');[0,1,2,3].forEach(j=>w.add('b'+j,'Al',230+(j%2)*84,230+(j>>1)*84));[0,1,2].forEach(j=>w.add('d'+j,'CO2',700,170+j*105));w.txt('a','4 aluminium',272,410).txt('b','3 carbon dioxide',700,470)}]);
+/* the map behind the globe button (map.js) */
+SC.g_map={id:'g_map',q:'Your journey so far',bare:1,geo:1,b:[['Tap a point to see the place.',null]]};

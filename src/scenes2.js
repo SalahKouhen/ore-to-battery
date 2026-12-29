@@ -50,7 +50,7 @@ const FACT={
  ['An old can has already made that climb. Its atoms are metal, sitting in their shared sea of electrons.',w=>w.not('t').grid('m','Al',610,230,5,3,62,60)],
  ['Melting only has to shake them until they slide about. That is a tiny step. No electrons to push, no oxygen to beat.',w=>w.jig('m*',9).arr('v',560,460,560,430).txt('t2','melting: a small step',740,420)],
  ['About five percent of the energy, and it works again and again, because the atoms are never used up.',w=>w.txt('t3','about 100',400,500).txt('t4','about 5',560,500)]]]],
-5:[['coke','Graphite can be cooked from oil','Much battery graphite starts as a black leftover of making petrol, heated to nearly 3,000 degrees.','Picture a messy pile of papers. Shake the desk for days, and they settle into a neat stack.',[
+5:[['coke','Graphite can be cooked from oil','Around 70 to 80 percent of battery graphite is cooked, not dug up. Much of that starts as a black leftover of making petrol, heated to nearly 3,000 degrees.','Picture a messy pile of papers. Shake the desk for days, and they settle into a neat stack.',[
  ['The leftover is nearly all carbon, but in small crumpled scraps facing every way.',w=>w.add('a','cur2',260,220).add('b','short',520,170).add('c','cur1',740,330).add('d','short',380,430).add('e','cur2',600,440)],
  ['Carbon bonds are among the strongest there are, so only extreme heat shakes them enough to rearrange.',w=>w.jig('*',12)],
  ['Bit by bit, the scraps join up and lie flat, because flat sheets are the most comfortable shape for carbon.',w=>w.gone('*').add('s0','sheet',500,190,'',[500,280]).add('s1','sheet',500,280,'',[260,220]).add('s2','sheet',500,370,'',[740,330])]]]],
