@@ -52,7 +52,7 @@ i_co3o4 | 0 co3o4 co3o4mix | 1 cobaltox lcolayer
 i_air | 0 air21 | 1 o2electroneg
 bring | 0 lcoheat | 1 lcoheat | 2 lcoheat
 host | 0 antlayer lcoox | 1 lcoox cobaltox | 2 lcoox | 3 lcoox | 4 ~pic
-o2 | 0 co3o4mix lcoox | 1 o2electroneg | 2 lcoheat | 3 redox o2electroneg | 4 ~pic
+o2 | 0 co3o4mix lcoox lcoox | 1 o2electroneg | 2 lcoheat | 3 redox o2electroneg | 4 ~pic
 layers | 0 antmixed | 1 antcalc radcharge diffanneal | 2 antlayer | 3 libdis | 4 diffequil annealing | 5 ~pic
 i_pvdf | 0 zhubind pvdfside | 1 fneg pvdfstab
 i_cb | 0 cbis | 1 cbbatt
