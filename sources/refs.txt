@@ -386,3 +386,5 @@ hfdeep | w:Hydrofluoric_acid | Since it can penetrate tissue
 hfheart | w:Hydrofluoric_acid_burn | may cause cardiac arrest
 hfcalcium | w:Hydrofluoric_acid_burn | Formation of insoluble calcium fluoride
 hffumes | w:Hydrogen_fluoride | fumes strongly in air
+alkalilose | w:Alkali_metal | readily lose their outermost electron
+alumlight | w:Aluminium | density lower than other common metals

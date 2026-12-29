@@ -1,5 +1,5 @@
 import re,sys,json,base64,os
-DEBUG='debug' in sys.argv
+DEBUG='debug' in sys.argv or 'follow' in sys.argv # follow: the silent game inside the voice page, which shows the line picked on the phone
 def BAKED():
     """for the player's version: the edited texts, and the slides ticked away in the debug panel (removed.json; the debug version reads the ticks live)"""
     e={k:{'text':v['text']} for k,v in json.load(open('edits.json',encoding='utf8')).items() if isinstance(v.get('text'),str)} if os.path.exists('edits.json') else {}
@@ -75,7 +75,7 @@ if DEBUG:
     j=lambda x:json.dumps(x,ensure_ascii=False).replace('</','<\\/')
     r("KEY='ore-to-battery-2'","KEY='ore-to-battery-debug-2'")
     r("try{o=JSON.parse(localStorage.getItem(KEY))}catch{}","try{o=JSON.parse(localStorage.getItem(KEY))||{s:1,max:1,geo:5};if(['?start','?play'].includes(location.search))o={...o,s:0,hist:[]}}catch{}")
-    r("start(hot?.data);\n","start(hot?.data);\nconst PLAY=location.search==='?play';if(PLAY||location.search==='?start'){history.replaceState(null,'','/');begin()}\nconst MAP="+j(M)+",REF="+j(R)+";\n"+open('debug.js',encoding='utf8').read()+"\n")
+    r("start(hot?.data);\n","start(hot?.data);\nconst FOLLOW="+(json.dumps(json.load(open('removed.json'))) if 'follow' in sys.argv else '0')+",PLAY=!!FOLLOW||location.search==='?play';if(PLAY||location.search==='?start'){history.replaceState(null,'','/');begin()}\nconst MAP="+j(M)+",REF="+j(R)+";\n"+open('debug.js',encoding='utf8').read()+"\n")
     r('</style>',open('debug.css',encoding='utf8').read()+'</style>')
-    open('debug.html','w',encoding='utf8',newline='\n').write(s)
+    open('../voice-page/pub/game.html' if 'follow' in sys.argv else 'debug.html','w',encoding='utf8',newline='\n').write(s)
 else: open('index2.html','w',encoding='utf8',newline='\n').write(s)

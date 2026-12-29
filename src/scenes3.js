@@ -27,7 +27,7 @@ const GEO=[
 {k:'cu',c:'Chile',at:[-70,-27],go:[20,10],hint:'Hint: Try the west coast of South America. It is very long and very thin.',by:'Diego Delso, CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG',alt:'A very large open pit copper mine in a desert, with roads winding down its steps',
  q:'Where does the most copper come from?',ask:'Which country digs up the most copper? Spin the globe and tap it.',a:'Chile. Nearly a quarter of the world\'s copper is mined there. This is Chuquicamata. More rock has been dug out of it than any other open pit copper mine.'},
 {k:'al',c:'Guinea',at:[-11,10.5],go:[70,10],hint:'Hint: Try the west coast of Africa. It is small, so zoom in.',by:'Aboubacarkhoraa, CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Transport_de_Bauxite_a_Boffa.jpg',alt:'A long conveyor belt crossing red earth, carrying bauxite',
- q:'Where does the most bauxite come from?',ask:'Aluminium comes from bauxite. Which country digs up the most? Spin the globe and tap it.',a:'Guinea. About a third of the world\'s bauxite is mined there. This is a conveyor belt at Boffa carrying it away. The red is iron rust.'}];
+ q:'Where does the most bauxite come from?',ask:'Aluminium comes from bauxite. Which country digs up the most? Spin the globe and tap it.',a:'Guinea. About a third of the world\'s bauxite is mined there. This is a conveyor belt at Boffa. The red is iron rust.'}];
 GEO.forEach(g=>SC['g_'+g.k]={id:'g_'+g.k,q:g.q,bare:1,geo:1,b:[[g.ask,null],[g.a,null]]});
 /* ---------- the supply chain: after a stage, follow the metal to where most of that work is done ----------
  n: the stage it comes after; arcs: lines [from,to]; at: where the globe ends up [lon,lat,zoom]; tap: ask for the country first */
@@ -131,3 +131,8 @@ SC.x_hf={id:'x_hf',q:'Why is water in a battery so dangerous?',b:[
  ['Hydrogen fluoride gets deep into your body through the skin or lungs. It stops nerves from working properly, so the burn may not hurt at first. You might not know you are in danger.',w=>w.zone('k',0,190,1000,80,'#f5cba9','skin').zone('u',0,270,1000,290,'#a8413f','inside your body').grid('h','HF',230,440,4,1,175,0).each('h*',(o,i)=>{o.from=[o.x,70];o.y=i%2?440:360})],
  ['Then the fluorine grabs the calcium in your blood, and the two lock together as a solid. Your heart needs that calcium to beat, so it can stop.',w=>w.noz('k').zone('u',0,0,1000,560,'#a8413f','your blood').gone('h*').add('c0','Ca',300,280,'2+').add('c1','Ca',700,280,'2+').add('f0','F',252,280,'−',[230,360]).add('f1','F',348,280,'−',[405,440]).add('f2','F',652,280,'−',[580,360]).add('f3','F',748,280,'−',[755,440])]]};
 SPIC['x_hf-0']={fit:1,k:'fumes',cap:'',alt:'White fumes with a skull and crossbones, labelled hydrogen fluoride, rise out of a battery full of water'};
+
+SC.f_brine.b[0][0]='Fun fact: About two-thirds of the lithium mined in 2024 came from hard rock, but most of the rest was extracted from salty water under dried-up lakes in South America.';
+/* where else for bauxite: the pull between two charges against their distance, with the graph right under them */
+SC.baux.b[3][1]=w=>{const X=t=>405-215*Math.cos(t*.8);w.gone('*').add('g0','Al',100,90,'3+').add('g1','OH',190,90,'−').fly('g1',t=>[X(t),90]).txt('t0','pull',62,190).txt('t1','distance',500,530).txt('t2','pull ∝ 1 ÷ distance²',800,250);w.plot={x0:100,y0:490,x1:900,y1:165,f:x=>300*(90/(x-100))**2,at:X}};
+SC.baux.b[4][1]=w=>{w.o={};w.t={};w.plot=null;SC.baux.b.slice(0,3).forEach(x=>x[1](w))};

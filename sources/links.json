@@ -2045,5 +2045,15 @@
   "n": "Wikipedia: Hydrogen fluoride",
   "q": "It is a colorless gas or liquid that dissolves in water to yield hydrofluoric acid and fumes strongly in air (hydrofluoric acid fumes rising being lighter than air).",
   "u": "https://en.wikipedia.org/wiki/Hydrogen_fluoride#:~:text=It%20is%20a%20colorless%20gas%20or,being%20lighter%20than%20air%29"
+ },
+ "alkalilose": {
+  "n": "Wikipedia: Alkali metal",
+  "q": "The alkali metals are all shiny, soft, highly reactive metals at standard temperature and pressure and readily lose their outermost electron to form cations with charge +1.",
+  "u": "https://en.wikipedia.org/wiki/Alkali_metal#:~:text=The%20alkali%20metals%20are%20all%20shiny,form%20cations%20with%20charge"
+ },
+ "alumlight": {
+  "n": "Wikipedia: Aluminium",
+  "q": "It has a density lower than other common metals, about one-third that of steel.",
+  "u": "https://en.wikipedia.org/wiki/Aluminium#:~:text=It%20has%20a%20density%20lower%20than,one%2Dthird%20that%20of%20steel"
  }
 }

@@ -30,6 +30,7 @@ button{border:0;padding:8px 14px;font-weight:500;cursor:pointer;background:#2d42
 button:disabled{opacity:.45;cursor:default}
 .nb textarea{background:#fff6cf}.nb label{display:block;font-size:14px;color:var(--soft);margin:8px 0 4px}.nb .plain{margin:8px 8px 0 0}
 [hidden]{display:none!important}
+#tv{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9;background:var(--bg)}
 </style></head><body>
 <main><h1>Voice lines</h1><p class="soft" id="sum">Loading your recordings…</p><div class="warn" id="warn" role="alert" hidden></div></main>
 <div class="bar"><div><select id="grp" aria-label="Part of the game"></select><select id="flt" aria-label="Which lines"><option value="">All lines</option><option value="no">Not recorded by me</option><option value="me">Recorded by me</option><option value="fix">Needs a look</option><option value="ed">Text changed</option><option value="note">With a note</option></select><input id="q" type="search" placeholder="Search every line" aria-label="Search every line"></div></div>
@@ -43,7 +44,7 @@ const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k===
 const warn=(t,btn,go)=>{const w=$('warn');w.hidden=!t;w.replaceChildren(t||'');if(btn)w.append(' ',el('button',{textContent:btn,onclick:go}));if(t)w.scrollIntoView({block:'nearest'})};
 /* ---------- what is saved: lines/<id> {text, use, takes:{id:{dur,at,mime,parts,said}}}, and the sound itself in audio/<id>~<take>~<part> {b} ---------- */
 const doc=id=>D[id]||{},takes=id=>Object.entries(doc(id).takes||{}).sort((a,b)=>a[1].at<b[1].at?-1:1),use=id=>{const u=doc(id).use;return u&&doc(id).takes?.[u]?u:'ai'};
-const draft=id=>store.get('draft:'+id),text=id=>draft(id)??doc(id).text??BY[id].text,edited=id=>text(id)!==BY[id].text;
+const draft=id=>store.get('draft:'+id),text=id=>draft(id)??doc(id).text??BY[id].text,edited=id=>text(id).trim()!==BY[id].text;
 const chain={};
 /* one write at a time for each line, always on top of what is really stored */
 const change=(id,f)=>chain[id]=(chain[id]||Promise.resolve()).catch(()=>{}).then(async()=>{const r=db.doc('lines/'+id),s=await r.get(),d=structuredClone(s.exists?s.data():{});f(d);await r.set(d);D[id]=d;patch(id)});
@@ -99,7 +100,7 @@ function patchNote(id){const c=$('c:'+id),b=c?.querySelector('.nb');if(!b)return
 /* ---------- one line on the page ---------- */
 const when=a=>new Date(a).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),secs=n=>n?Math.round(n)+' s':'';
 function row(id,t,name,small,del_){const k=id+'~'+t,u=use(id)===t,m=t==='ai'?null:doc(id).takes[t],said=m?m.said:BY[id].text,W=[];
- if(m?.note)W.push(el('div',{},m.note));if(said!==undefined&&said!==text(id)){W.push(el('div',{},(m?'You said: ':'It says: ')+said));if(m)W.push(el('button',{textContent:'Use these words',onclick:()=>{const a=$('t:'+id);a.value=said;size(a);typed(id,said);flush(id)}}))}
+ if(m?.note)W.push(el('div',{},m.note));if(said!==undefined&&said.trim()!==text(id).trim()){W.push(el('div',{},(m?'You said: ':'It says: ')+said));if(m)W.push(el('button',{textContent:'Use these words',onclick:()=>{const a=$('t:'+id);a.value=said;size(a);typed(id,said);flush(id)}}))}
  let d=el('span');if(del_){d=el('button',{textContent:'Delete',onclick(){if(this.dataset.s){this.disabled=true;return del(id,t)}this.dataset.s=1;this.textContent='Really?';this.classList.add('rec');setTimeout(()=>{if(this.isConnected&&!this.disabled){delete this.dataset.s;this.textContent='Delete';this.classList.remove('rec')}},3500)}})}
  return el('div',{class:'take'},el('label',{},el('input',{type:'radio',name:'u:'+id,checked:u,disabled:!ready,onchange:()=>change(id,d=>{d.use=t}).catch(()=>{warn('That choice was not saved. Check the connection.');patch(id)})}),el('span',{class:u?'used':''},name+(u?' (used)':''),el('small',{textContent:small}))),el('button',{textContent:now===k?'Stop':'Play','aria-label':(now===k?'Stop ':'Play ')+name,onclick:()=>play(id,t)}),d,W.length?el('div',{class:'words'},...W):null)}
 function rows(id){const T=takes(id),u=use(id),v=BY[id].v,box=[],k=id+'~'+u,rec=R?.id===id,can=u!=='ai'||v;
@@ -117,7 +118,7 @@ function card(l){const a=el('textarea',{id:'t:'+l.id,rows:1,value:text(l.id),dis
 function patch(id){const c=$('c:'+id);if(!c)return;patchNote(id);if(id==='page')return;const f=c.contains(document.activeElement)&&document.activeElement.closest('.rows')?[...c.querySelectorAll('.rows button,.rows input')].indexOf(document.activeElement):-1;c.querySelector('.rows').replaceChildren(...rows(id));if(f>=0)c.querySelectorAll('.rows button,.rows input')[f]?.focus({preventScroll:true});const a=$('t:'+id);a.disabled=!ready;if(a!==document.activeElement&&a.value!==text(id)){a.value=text(id);size(a)}sum()}
 const patchAll=()=>document.querySelectorAll('article').forEach(c=>patch(c.id.slice(2)));
 const q=()=>$('q').value.trim().toLowerCase();
-const bad=id=>{const u=use(id);if(u==='ai')return takes(id).some(x=>x[1].note)||edited(id);const m=doc(id).takes[u];return!!m.note||m.said!==text(id)};
+const bad=id=>{const u=use(id);if(u==='ai')return takes(id).some(x=>x[1].note)||edited(id);const m=doc(id).takes[u];return!!m.note||m.said.trim()!==text(id).trim()};
 const FL={no:id=>!takes(id).length,me:id=>takes(id).length>0,fix:bad,ed:edited,note:id=>!!note(id)};
 function show(){const g=+$('grp').value,f=FL[$('flt').value],s=q(),M=L.filter(l=>(s?(text(l.id)+' '+l.kind).toLowerCase().includes(s):l.g===g)&&(!f||f(l.id))),N=60;let n=0;const box=$('list');box.replaceChildren(el('h2',{textContent:s?`${M.length} lines found`:G[g]}));
  const more=()=>{box.querySelector('.more')?.remove();const part=M.slice(n,n+=N).map(card);box.append(...part);part.forEach(c=>size(c.querySelector('textarea')));if(n<M.length)box.append(el('button',{class:'more',textContent:`Show ${Math.min(N,M.length-n)} more`,onclick:more}))};
@@ -125,7 +126,20 @@ function show(){const g=+$('grp').value,f=FL[$('flt').value],s=q(),M=L.filter(l=
 function sum(){const n=L.filter(l=>takes(l.id).length).length,b=L.filter(l=>bad(l.id)).length;if(ready)$('sum').textContent=`${n} of ${L.length} lines recorded by you${b?`, ${b} need a look`:''}`;
  [...$('grp').options].forEach((o,g)=>{const I=L.filter(l=>l.g===g);o.textContent=`${G[g]} (${I.filter(l=>takes(l.id).length).length} of ${I.length})`});
  let s=0;for(const id in D)for(const t in D[id].takes||{})s+=(D[id].takes[t].dur||5)*8000*1.34;$('foot').textContent=`Saved recordings take about ${Math.max(1,Math.round(s/1e6))} MB of 100 MB.`}
-async function start(){
+/* ---------- the TV: open this page with #tv there, and it shows the game at the line you are on here (now/line {id,g,at}) ---------- */
+let cur='',ft,moved=false;
+const at=(id,ms)=>{clearTimeout(ft);ft=setTimeout(()=>{if(!db||id===cur||!BY[id]||id==='page')return;cur=id;db.doc('now/line').set({id,g:BY[id].g,at:Date.now()}).catch(()=>{cur=''})},ms)};
+const lineOf=e=>e.target.closest?.('article')?.id.slice(2);
+for(const x of['focusin','click'])document.addEventListener(x,e=>{const id=lineOf(e);if(id){moved=false;at(id,0)}});
+for(const x of['touchmove','wheel'])addEventListener(x,()=>{moved=true},{passive:true});
+addEventListener('scroll',()=>{if(!moved||R)return;const c=[...document.querySelectorAll('#list article')].find(c=>c.getBoundingClientRect().bottom>innerHeight*.35);if(c)at(c.id.slice(2),450)},{passive:true});
+async function tv(){const f=el('iframe',{id:'tv',src:'game.html',title:'The game'});let up=false,T=null,N=null;const send=m=>up&&m&&f.contentWindow.postMessage(m,'*');
+ addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data?.ready){up=true;send(T);send(N)}});document.body.append(f);
+ const d=await window.claude?.use?.('db');if(!d){f.remove();return warn('Sign in to Claude in this browser, then open this page again.')}
+ let was='';d.collection('lines').limit(1000).onSnapshot(s=>{const t={};s.docs.forEach(x=>{const v=x.data().text;if(typeof v==='string')t[x.id]=v});const j=JSON.stringify(t);if(j!==was){was=j;send(T={texts:t})}},()=>setTimeout(()=>location.reload(),5000));
+ d.doc('now/line').onSnapshot(s=>{if(s.exists)send(N={id:s.data().id,g:s.data().g})},()=>{})}
+addEventListener('hashchange',()=>location.reload());
+async function start(){if(location.hash==='#tv')return tv();
  const J=await(await fetch('lines.json')).json();G=J.groups;L=J.lines;L.forEach(l=>BY[l.id]=l);BY.page={id:'page',text:''};$('c:page').append(noteBox('page'));
  $('grp').append(...G.map((g,i)=>el('option',{value:i,textContent:g})));$('grp').value=Math.min(+store.get('grp')||0,G.length-1);
  $('grp').onchange=()=>{store.set('grp',$('grp').value);$('q').value='';show();scrollTo(0,0)};$('flt').onchange=show;let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(show,250)};show();
