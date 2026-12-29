@@ -20,7 +20,7 @@ def out(n,js): open(f'../test/{n}.html','w',encoding='utf8').write(h.replace("st
 half="for(let n=0;n<12;n++){const x=st()"
 assert half in play
 for k,(a,b) in enumerate([(0,2),(2,4),(4,6),(6,8),(8,10),(10,12)]):
-    out(f'q{k}',raf+play.replace(half,f"max={a};load({a});for(let n={a};n<{b};n++){{const x=st()"))
+    out(f'q{k}',raf+play.replace(half,f"max={a};load({a});await goOn();for(let n={a};n<{b};n++){{const x=st()"))
 grid="""document.body.innerHTML='';document.body.style.cssText='display:grid;grid-template-columns:repeat(6,330px);gap:3px;background:#000';const ids=Object.keys(SC).slice(%d,%d);ids.forEach(id=>{const d=document.createElement('div');d.innerHTML='<canvas style="width:330px;height:172px;display:block"></canvas><small style="color:#fff;font:13px sans-serif">'+id+'</small>';document.body.append(d);let b=0;SC[id].b.forEach((x,i)=>{if(x[1])b=i});Stage(d.firstChild).set(id,b)})"""
 grid="let TT=performance.now();window.requestAnimationFrame=f=>setTimeout(()=>f(TT+=0.6),4);"+grid
 for k in range(3): out(f"g{k}",grid%(k*42,k*42+42))

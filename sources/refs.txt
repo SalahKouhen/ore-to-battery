@@ -348,3 +348,6 @@ co2calc | w:Hall–Héroult_process | =Worked out from 2 Al2O3 + 3 C → 4 Al + 
 lettucew | w:Lettuce | high water content of lettuce
 leafc | https://bg.copernicus.org/articles/15/693/2018/ | 46.9
 synshare | https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf | 80 per cent of today
+shuttle | w:Lithium-ion_battery | reversible intercalation
+shuttle2 | w:Lithium-ion_battery | Lithium ions move through the electrolyte
+collector | w:Lithium-ion_battery | two pieces of metal called current collectors

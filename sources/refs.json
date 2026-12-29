@@ -3231,5 +3231,34 @@
   "alts": [
    "While natural graphite AAM has slightly higher specific capacity, lower costs, and marginally better environmental standards than synthetic material, around 70–80 per cent of today’s global battery anode market is made up of synthetic AAM."
   ]
+ },
+ "shuttle": {
+  "key": "w:Lithium-ion_battery",
+  "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+  "quote": "A lithium-ion battery or Li-ion battery is a type of rechargeable battery that uses the reversible intercalation of lithium ions (Li+) into electronically conducting solids to store energy.",
+  "n": 3,
+  "alts": [
+   "A lithium-ion battery or Li-ion battery is a type of rechargeable battery that uses the reversible intercalation of lithium ions (Li+) into electronically conducting solids to store energy.",
+   "The first to demonstrate lithium ion reversible intercalation into graphite anodes was Jürgen Otto Besenhard in 1974.",
+   "In 1990, Jeff Dahn and two colleagues at Dalhousie University (Canada) reported reversible intercalation of lithium ions into graphite in the presence of ethylene carbonate solvent (which is solid at room temperature and is mixed with other solvents to make a liquid)."
+  ]
+ },
+ "shuttle2": {
+  "key": "w:Lithium-ion_battery",
+  "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+  "quote": "Lithium ions move through the electrolyte; electrons move through the external circuit toward the cathode where they recombine with the cathode material in a reduction half-reaction.",
+  "n": 1,
+  "alts": [
+   "Lithium ions move through the electrolyte; electrons move through the external circuit toward the cathode where they recombine with the cathode material in a reduction half-reaction."
+  ]
+ },
+ "collector": {
+  "key": "w:Lithium-ion_battery",
+  "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+  "quote": "The electrodes are connected to the powered circuit through two pieces of metal called current collectors.",
+  "n": 1,
+  "alts": [
+   "The electrodes are connected to the powered circuit through two pieces of metal called current collectors."
+  ]
  }
 }

@@ -174,3 +174,15 @@ u.at_gon | = alpic
 u.at_nin | = catlde catlpic catlhq
 u.at_eu | = ieause
 u.at_us | = ieause
+b_5 | 0 shuttle shuttle2 | 1 ~idea
+b_6 | 0 shuttle
+b_7 | 0 libdis foilsides | 1 collector foilsides
+b_8 | 0 zhangsep
+b_9 | 0 zhangsep shuttle2
+b_10 | 0 libdis
+u.bh | = ~idea
+u.bc | = ~idea
+u.bo | = ~idea
+u.bnext | = ~idea
+b_now | 0 ~idea
+b_full | 0 ~idea

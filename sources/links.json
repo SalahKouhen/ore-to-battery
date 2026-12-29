@@ -1839,5 +1839,20 @@
   "q": "While natural graphite AAM has slightly higher specific capacity, lower costs, and marginally better environmental standards than synthetic material, around 70–80 per cent of today’s global battery anode market is made up of synthetic AAM.",
   "u": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2025/02/Insight-164-Western-Battery-Graphite-Markets.pdf#page=4",
   "p": 4
+ },
+ "shuttle": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "A lithium-ion battery or Li-ion battery is a type of rechargeable battery that uses the reversible intercalation of lithium ions (Li+) into electronically conducting solids to store energy.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=A%20lithium%2Dion%20battery%20or%20Li%2Dion%20battery,solids%20to%20store%20energy"
+ },
+ "shuttle2": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "Lithium ions move through the electrolyte; electrons move through the external circuit toward the cathode where they recombine with the cathode material in a reduction half-reaction.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=Lithium%20ions%20move%20through%20the%20electrolyte,in%20a%20reduction%20half%2Dreaction"
+ },
+ "collector": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "The electrodes are connected to the powered circuit through two pieces of metal called current collectors.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=The%20electrodes%20are%20connected%20to%20the,metal%20called%20current%20collectors"
  }
 }

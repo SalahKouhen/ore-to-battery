@@ -45,7 +45,7 @@ const TRIP=[
 {k:'tc',n:5,tap:1,c:'China',hint:'Hint: It does not have to travel far.',go:[95,30,1.2],at:[118,38,2.2],arcs:[],dots:['luo'],btn:'Follow the graphite',
  q:'Where is battery graphite made?',a:['Most natural graphite is dug up in China. Which country makes most of it ready for batteries? Tap it.','It never leaves. More than nine tenths of the world\'s battery graphite is refined in China too.']},
 {k:'tox',n:6,tap:1,c:'China',hint:'Hint: The lithium and the cobalt were both refined there.',go:[105,20,1.3],at:[117,28.6,6],arcs:['xin-quz'],btn:'Follow the powders',
- q:'Where is the positive powder made?',a:['Your lithium and cobalt have now met in one powder. Which country makes the most of it? Tap it.','China makes about 85 percent of the positive powder used in electric car batteries. Huayou, which refines cobalt at Quzhou, makes the powder too.']},
+ q:'Where is the second housing made?',a:['Your lithium and cobalt have now met in one powder. Which country makes the most of it? Tap it.','China makes about 85 percent of the powder for this housing in electric car batteries. Huayou, which refines cobalt at Quzhou, makes the powder too.']},
 {k:'tcell',n:8,tap:1,c:'China',hint:'Hint: All the parts were made there.',go:[105,20,1.1],at:[118,33,2.8],mute:['gui','xin'],arcs:['xin-quz','quz-nin','gui-nin','gon-nin','luo-nin'],btn:'Follow all the parts',by:'Giorno2, CC BY-SA 4.0, cropped',url:'https://commons.wikimedia.org/wiki/File:CATL_Arnstadt.jpg',alt:'A long grey factory with the letters CATL on its wall, behind a mown field',
  q:'Where are the batteries put together?',a:['Two foils, two powders and a case. Which country puts the most batteries together? Tap it.','China again. More than four fifths of the world\'s battery cells were made there in 2025. The refineries, the powder makers and the battery makers are packed closely together. The biggest battery maker, CATL, is at Ningde.','This photo is not Ningde. It is another CATL factory, at Arnstadt in Germany, in 2021.']},
 {k:'tend',n:11,tap:1,c:'China',hint:'Hint: Most of them stay where they were made.',go:[118,30,2],at:[60,35,1],arcs:['gre-xin','kol-quz','chu-gui','bof-gon','xin-quz','quz-nin','gui-nin','gon-nin','luo-nin','nin-eu','nin-us'],btn:'Follow the finished battery',
@@ -110,3 +110,15 @@ SPIC['hall-5']={fit:1,k:'kettle',cap:'1 kilogram of aluminium: about 15 hours of
 SC.grap.qz='What element is graphite composed of?';
 /* the map behind the globe button (map.js) */
 SC.g_map={id:'g_map',q:'Your journey so far',bare:1,geo:1,b:[['Tap a point to see the place.',null]]};
+/* the pages with the outline of the battery, before the stages that make its parts (plan.js) */
+for(const[n,q,...b]of[
+ [5,'How will your battery work?','Your battery will work by letting positively charged lithium ions flow from one housing to another, and back again.','First, you will make the housing out of carbon. Click it.'],
+ [6,'Your battery so far','Your graphite is in. That is one housing for the lithium. Click the next part, to make the other housing.'],
+ [7,'Your battery so far','Both housings are in, and all the lithium is sitting in the new one. Carbon will be the negative side of the battery, and the new housing will be the positive side.','Each side needs a thin metal foil to carry electrons. Click a foil.'],
+ [8,'Your battery so far','The foils are on. The two sides must never touch, so something has to go between them. Click the gap.'],
+ [9,'Your battery so far','The film between the sides is in, and so is the case. Now the lithium needs a liquid to travel through. Click the empty space.'],
+ [10,'Your battery so far','Every part is in, but all the lithium is still in one housing. Click the battery to move it across.']
+])SC['b_'+n]={id:'b_'+n,q,bare:1,b:b.map(x=>[x,null])};
+/* what the battery button shows */
+SC.b_now={id:'b_now',q:'Your battery so far',bare:1,b:[['The filled parts are the ones you have made. The dashed parts are still to come.',null]]};
+SC.b_full={id:'b_full',q:'Your battery so far',bare:1,b:[['Every part of your battery is in.',null]]};

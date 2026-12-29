@@ -25,7 +25,7 @@ function record(){if(TV)return;const e=nowAt();if(!e)return;const k=ek(e);
 /* a stage as it goes when played straight through */
 function synth(n,order){const o=[],pages=(w,k,l,t)=>l.forEach((id,q)=>(k==='quiz'?[0]:SC[id].b).forEach((_,b)=>o.push(ent(w,k,l,q,b,t))));
  if(n<0){pages(GLOBE,'geo',GEO.map(g=>'g_'+g.k));o.forEach(e=>e.h=1);return o}
- const x=S[n],w={s:n,i:0,p:[],e:Array(8).fill(n===11?1:0),o:BASE[n]},shop=()=>o.push(ent(w,'shop',0,0,0));shop();
+ const x=S[n],w={s:n,i:0,p:[],e:Array(8).fill(n===11?1:0),o:BASE[n]},shop=()=>o.push(ent(w,'shop',0,0,0));if(SC['b_'+n])pages(w,'sc',['b_'+n],'b');shop();
  if(x.bins){const L=order||x.items.map(q=>q[0]);L.forEach((id,q)=>{w.p.push([id,x.to?.[id]||id]);pages(w,'sc',scenesFor(n+':'+id),'p');if(q<L.length-1)shop()})}
  else x.steps.forEach((a,q)=>{const d=BASE[n]?BASE[n][q]:a.d;if(n===10&&a.c){w.e[0]=1;pages(w,'sc',scenesFor('10:one'),'p');shop();w.e.fill(1)}
   if(a.u)w.e.fill(0,1);w.i++;if(d)w.p.push([d,1]);pages(w,'sc',scenesFor(n+':'+(d||(a.k?'k':a.c?'c':'u'))),'p');if(x.steps[q+1]&&!x.steps[q+1].u)shop()});
@@ -37,7 +37,8 @@ const okE=e=>e&&typeof e==='object'&&Array.isArray(e.p)&&e.s>=-1&&e.s<S.length&&
 /* older saves were a list of "section|kind|scene|page": keep the finished stages, and the order in which the ores were sorted */
 function readHist(h){h=Array.isArray(h)?h:[];if(typeof h[0]==='string'){const sc=h.filter(x=>x.startsWith('0|sc|')).map(x=>x.split('|')[2]),pos=q=>{const j=sc.indexOf(scenesFor('0:'+q)[0]);return j<0?99:j},have=new Set(h.map(x=>+x.split('|')[0]));
   h=[];if(max||geo)h.push(...synth(-1).filter(e=>max||e.n<geo));for(let n=0;n<max;n++)if(have.has(n))h.push(...synth(n,n?0:stageKeys(0).sort((a,b)=>pos(a)-pos(b))))}
- return[...START(),...h.filter(okE)]}
+ h=h.filter(okE);/* games saved before the battery pages existed get them too */for(let n=0;n<S.length;n++){const j=h.findIndex(e=>e.s===n);if(SC['b_'+n]&&j>=0&&!h.some(e=>e.l?.[0]==='b_'+n))h.splice(j,0,...synth(n).filter(e=>e.t==='b'))}
+ return[...START(),...h]}
 /* put the game into the state of entry j */
 function show(j){const e=hist[j];shut();hideIntro();halt();at=j;
  if(e.s<-1){openIntro(e.k==='c'?1:0,1);return}
@@ -50,7 +51,7 @@ const halt=()=>{cancelAnimationFrame(anim);anim=0;cancelAnimationFrame(gturn);cl
 const geoView=h=>{const g=gOf();return g.trip?(V.b?tripEnd(g):gview(V.n)):V.b||h?{...gview(V.n),lon:g.at[0],lat:g.at[1],z:Math.max(gview(V.n).z,1.5),hit:g.c,msg:V.b?'':yes()}:gview(V.n)};
 /* a page whose own button says to go on, with nothing left to answer */
 const canNext=()=>V&&(V.k==='sc'||V.k==='made'||V.k==='geo'&&(V.b>0||!gOf().trip&&!!V.g?.hit));
-const press=()=>{const b=(V.k==='geo'?['gphoto','gnext']:['vnext','vgo']).map(q=>$(V.k==='geo'?'gb':'mb').querySelector('#'+q)).find(b=>b);b?.click()};
+const press=()=>{const b=(V.k==='geo'?['gphoto','gnext']:['vnext','vgo']).map(q=>$(V.k==='geo'?'gb':'mol').querySelector('#'+q)).find(b=>b);b?.click()};
 /* what an arrow does now: a function, or null when there is nowhere to go. d: -2 back a stage, -1 back a page, 1 on a page, 2 on a stage */
 function way(d){
  if(intro&&!intro.real)return d<0?(intro.p?()=>{intro.p=0;paintIntro()}:null):intro.p?closeIntro:()=>{intro.p=1;paintIntro()};
@@ -78,5 +79,5 @@ const shopIds=()=>{const p='s'+s+'.',x=st();return x.bins?Object.keys(x.no).map(
 function fit(same){if(TV)return;const R=document.documentElement,lo=innerWidth<860?1:.9,p=document.getElementById('dbg'),w=innerWidth-(p&&!p.hidden?p.offsetWidth:0),set=z=>{fit.z=z;R.style.setProperty('--z',z.toFixed(3))};
  if(same!==1||fit.s!==s){fit.s=s;set(cl(Math.min(w/1160,innerHeight/620),1,2.4))}
  const over=()=>R.scrollHeight>innerHeight;if(fit.z>lo&&over()){let a=lo,b=fit.z;for(let k=0;k<7;k++){const m=(a+b)/2;set(m);over()?b=m:a=m}set(a)}
- const n=document.querySelector('main .note'),l=n.getBoundingClientRect().left;R.style.setProperty('--gl',Math.max(0,78-l)/fit.z+'px')}
+ const n=document.querySelector('main .note'),l=n.getBoundingClientRect().left;R.style.setProperty('--gl',Math.max(0,($('batt').hidden?78:142)-l)/fit.z+'px')}
 addEventListener('resize',fit);new ResizeObserver(()=>fit(1)).observe(document.querySelector('main'));
