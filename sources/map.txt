@@ -193,3 +193,4 @@ coke | 0 petcoke | 1 graph3000 syng | 2 graph3000 syng | 3 ~pic
 i_heavy | 0 cokercrack | 1 cokercrack petcoke
 x_graph | 0 carbsub
 p.dipole | = phdipole
+x_hf | 0 xuwater hffumes | 1 hfdeep hfpain | 2 hfcalcium hfheart

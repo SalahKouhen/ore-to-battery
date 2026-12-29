@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480"><style>
+.o{stroke:#15151d;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+@keyframes s{0%{transform:translateY(40px) scale(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-120px) scale(1.25);opacity:0}}
+@keyframes h{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes u{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.p{animation:s 4s ease-out infinite;transform-box:fill-box;transform-origin:center}.k{animation:h 4s ease-in-out infinite}.b{animation:u 2.4s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.p{opacity:.6}}</style>
+<rect width="1000" height="480" fill="#24408f"/><rect y="440" width="1000" height="40" fill="#16255f"/>
+<g fill="#eef2f7"><circle class="p" cx="300" cy="250" r="48"/><circle class="p" style="animation-delay:-1.3s" cx="390" cy="235" r="60"/><circle class="p" style="animation-delay:-2.6s" cx="620" cy="240" r="58"/><circle class="p" style="animation-delay:-.7s" cx="700" cy="255" r="46"/><circle class="p" style="animation-delay:-3.3s" cx="230" cy="265" r="36"/><circle class="p" style="animation-delay:-2s" cx="770" cy="265" r="38"/></g>
+<path class="o" d="M190 300V420Q190 436 206 436H794Q810 436 810 420V300" fill="#dfe4ea"/>
+<path d="M206 320H794V420H206Z" fill="#8fd0f5"/><rect x="222" y="306" width="170" height="114" fill="#565a63" stroke="#15151d" stroke-width="4"/><rect x="608" y="306" width="170" height="114" fill="#6f6390" stroke="#15151d" stroke-width="4"/><path d="M500 306V420" stroke="#15151d" stroke-width="6" stroke-dasharray="14 8"/>
+<g fill="#fff" stroke="#15151d" stroke-width="3"><circle class="b" cx="430" cy="400" r="9"/><circle class="b" style="animation-delay:-.9s" cx="466" cy="404" r="6"/><circle class="b" style="animation-delay:-1.5s" cx="540" cy="402" r="8"/><circle class="b" style="animation-delay:-.4s" cx="580" cy="398" r="6"/></g>
+<g class="k"><g stroke="#15151d" stroke-width="34" stroke-linecap="round"><path d="M400 214L600 128M600 214L400 128"/></g><g stroke="#fff" stroke-width="22" stroke-linecap="round"><path d="M400 214L600 128M600 214L400 128"/></g>
+<g fill="#fff" stroke="#15151d" stroke-width="5"><circle cx="392" cy="206" r="13"/><circle cx="404" cy="226" r="13"/><circle cx="608" cy="206" r="13"/><circle cx="596" cy="226" r="13"/><circle cx="392" cy="136" r="13"/><circle cx="404" cy="116" r="13"/><circle cx="608" cy="136" r="13"/><circle cx="596" cy="116" r="13"/></g>
+<path class="o" d="M500 24Q566 24 568 92 568 124 544 136V166Q544 176 534 176H466Q456 176 456 166V136Q432 124 432 92 434 24 500 24Z" fill="#fff"/><circle cx="472" cy="96" r="17" fill="#15151d"/><circle cx="528" cy="96" r="17" fill="#15151d"/><path d="M500 114L490 134H510Z" fill="#15151d"/><path d="M478 152V176M500 152V176M522 152V176" stroke="#15151d" stroke-width="5"/>
+<text x="500" y="270" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="700" font-size="40" fill="#ffe45c" stroke="#15151d" stroke-width="8" paint-order="stroke" stroke-linejoin="round">hydrogen fluoride</text></g></svg>

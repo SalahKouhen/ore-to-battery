@@ -3527,5 +3527,50 @@
   "alts": [
    "An overall process of disproportionation can be observed, where \"light\", hydrogen-rich products are formed at the expense of heavier molecules which condense and are depleted of hydrogen."
   ]
+ },
+ "hfpain": {
+  "key": "w:Hydrofluoric_acid",
+  "url": "https://en.wikipedia.org/wiki/Hydrofluoric_acid",
+  "quote": "It interferes with nerve function, meaning that burns may not initially be painful.",
+  "n": 1,
+  "alts": [
+   "It interferes with nerve function, meaning that burns may not initially be painful."
+  ]
+ },
+ "hfdeep": {
+  "key": "w:Hydrofluoric_acid",
+  "url": "https://en.wikipedia.org/wiki/Hydrofluoric_acid",
+  "quote": "Since it can penetrate tissue, poisoning can occur readily through exposure of skin or eyes, inhalation, or ingestion.",
+  "n": 1,
+  "alts": [
+   "Since it can penetrate tissue, poisoning can occur readily through exposure of skin or eyes, inhalation, or ingestion."
+  ]
+ },
+ "hfheart": {
+  "key": "w:Hydrofluoric_acid_burn",
+  "url": "https://en.wikipedia.org/wiki/Hydrofluoric_acid_burn",
+  "quote": "Once absorbed into blood through the skin,[1] it reacts with blood calcium and may cause cardiac arrest.",
+  "n": 1,
+  "alts": [
+   "Once absorbed into blood through the skin,[1] it reacts with blood calcium and may cause cardiac arrest."
+  ]
+ },
+ "hfcalcium": {
+  "key": "w:Hydrofluoric_acid_burn",
+  "url": "https://en.wikipedia.org/wiki/Hydrofluoric_acid_burn",
+  "quote": "In the body, hydrofluoric acid reacts with the ubiquitous biologically important ions Ca2+ and Mg2+. Formation of insoluble calcium fluoride is proposed as the cause for both precipitous fall in serum calcium and the severe pain associated with tissue toxicity.",
+  "n": 1,
+  "alts": [
+   "In the body, hydrofluoric acid reacts with the ubiquitous biologically important ions Ca2+ and Mg2+. Formation of insoluble calcium fluoride is proposed as the cause for both precipitous fall in serum calcium and the severe pain associated with tissue toxicity."
+  ]
+ },
+ "hffumes": {
+  "key": "w:Hydrogen_fluoride",
+  "url": "https://en.wikipedia.org/wiki/Hydrogen_fluoride",
+  "quote": "It is a colorless gas or liquid that dissolves in water to yield hydrofluoric acid and fumes strongly in air (hydrofluoric acid fumes rising being lighter than air).",
+  "n": 1,
+  "alts": [
+   "It is a colorless gas or liquid that dissolves in water to yield hydrofluoric acid and fumes strongly in air (hydrofluoric acid fumes rising being lighter than air)."
+  ]
  }
 }

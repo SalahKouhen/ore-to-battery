@@ -188,7 +188,7 @@ function drop(id,bin){const x=st();sel=null;
  if(x.bins){const want=x.to?.[id]||id;if(bin!==want){say(x.no[id],1);ctl();return}placed[id]=bin;say('Yes. '+x.items.find(q=>q[0]===id)[1]+' goes there.');draw();const n=s;if(done())timer=setTimeout(()=>s===n&&finish(),900);return}
  const a=step();if(!a?.d)return;
  /* any: the first that many steps can be done in any order */if(i<x.any&&x.steps.findIndex(q=>q.d===id)<x.any){const j=x.steps.findIndex((q,j)=>j>=i&&q.d===id);if(j<0)return;const keep=x.steps[i];if(j!==i){const A=x.steps;[A[i].d,A[j].d]=[A[j].d,A[i].d]}placed[id]=1;advance();return}
- if(a.d!==id){const early=s===7&&id==='pos'&&i===1?U.short:x.no?.[id]||'Hint: '+a.ask;say(early,1);return}
+ if(a.d!==id){const early=s===7&&id==='pos'&&i===1?U.short:x.no?.[id]||'Hint: '+a.ask;say(early,1);if(s===8&&id==='water')open_({k:'sc',list:['x_hf'],side:1});return}
  placed[id]=1;advance()}
 function knob(e){const k=step().k;kv=+e.target.value;$('kv').textContent=k.f(kv);clearTimeout(timer);scene();if(kv<k.lo)say(k.low);else if(kv>k.hi)say(k.high,1);else{say('Just right. Hold it there…');timer=setTimeout(()=>{e.target.disabled=true;advance()},800)}}
 /* ---------- charging and discharging ---------- */

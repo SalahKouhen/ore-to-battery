@@ -381,3 +381,8 @@ feswitch | w:Lithium_iron_phosphate | concomitant with oxidation of Fe
 phdipole | https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif | =From the photo's page: “Modulus of the Poynting vector for an oscillating electric dipole”. The Poynting vector says how much energy the light carries, and where.
 cokeh | w:Petroleum_coke | containing hydrogen in concentrations
 lightrich | w:Cracking_(chemistry) | hydrogen-rich products are formed
+hfpain | w:Hydrofluoric_acid | meaning that burns may not initially be painful
+hfdeep | w:Hydrofluoric_acid | Since it can penetrate tissue
+hfheart | w:Hydrofluoric_acid_burn | may cause cardiac arrest
+hfcalcium | w:Hydrofluoric_acid_burn | Formation of insoluble calcium fluoride
+hffumes | w:Hydrogen_fluoride | fumes strongly in air

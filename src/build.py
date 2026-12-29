@@ -1,12 +1,16 @@
 import re,sys,json,base64,os
 DEBUG='debug' in sys.argv
+def BAKED():
+    """for the player's version: the edited texts, and the slides ticked away in the debug panel (removed.json; the debug version reads the ticks live)"""
+    e={k:{'text':v['text']} for k,v in json.load(open('edits.json',encoding='utf8')).items() if isinstance(v.get('text'),str)} if os.path.exists('edits.json') else {}
+    return{**e,**{'rm:'+k:{'rm':1} for k in json.load(open('removed.json'))}}
 s=open('index.html',encoding='utf8').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(a[:70],s.count(a)); s=s.replace(a,b)
 s,n=re.subn(r",\n why:\[[\s\S]*?\]\](?=\})","",s); assert n==11,n
 s=re.sub(r"const SKIN=.*\n","",s)
-r("/* ---------- state ---------- */",open('scenes.js',encoding='utf8').read()+open('scenes2.js',encoding='utf8').read()+open('scenes3.js',encoding='utf8').read()+open('land.js',encoding='utf8').read()+'const PHOTO='+json.dumps({k:'data:image/jpeg;base64,'+base64.b64encode(open(f'../photos/{k}.jpg','rb').read()).decode() for k in('li','co','oil','cu','al','tcu','tal','tcell','li_o','li_m','co_o','co_m','c_o','oil_o','coke_o','cu_o','cu_m','al_o','al_m','uyuni','glass','shrunk','ponds')})+';\nPHOTO.dipole='+json.dumps('data:image/gif;base64,'+base64.b64encode(open('../photos/dipole.gif','rb').read()).decode())+';\nPHOTO.kettle='+json.dumps('data:image/svg+xml;base64,'+base64.b64encode(open('../photos/kettle.svg','rb').read()).decode())+';\n'+open('edits.js',encoding='utf8').read()+'const EDITS='+(json.dumps({k:{'text':v['text']} for k,v in json.load(open('edits.json',encoding='utf8')).items() if isinstance(v.get('text'),str)},ensure_ascii=False).replace('</','<\\/') if not DEBUG and os.path.exists('edits.json') else '{}')+';applyEdits(EDITS);\n'+"/* ---------- state ---------- */")
+r("/* ---------- state ---------- */",open('scenes.js',encoding='utf8').read()+open('scenes2.js',encoding='utf8').read()+open('scenes3.js',encoding='utf8').read()+open('land.js',encoding='utf8').read()+'const PHOTO='+json.dumps({k:'data:image/jpeg;base64,'+base64.b64encode(open(f'../photos/{k}.jpg','rb').read()).decode() for k in('li','co','oil','cu','al','tcu','tal','tcell','li_o','li_m','co_o','co_m','c_o','oil_o','coke_o','cu_o','cu_m','al_o','al_m','uyuni','glass','shrunk','ponds')})+';\nPHOTO.dipole='+json.dumps('data:image/gif;base64,'+base64.b64encode(open('../photos/dipole.gif','rb').read()).decode())+';\nPHOTO.fumes='+json.dumps('data:image/svg+xml;base64,'+base64.b64encode(open('../photos/fumes.svg','rb').read()).decode())+';\nPHOTO.kettle='+json.dumps('data:image/svg+xml;base64,'+base64.b64encode(open('../photos/kettle.svg','rb').read()).decode())+';\n'+open('edits.js',encoding='utf8').read()+'const EDITS='+(json.dumps(BAKED(),ensure_ascii=False).replace('</','<\\/') if not DEBUG else '{}')+';applyEdits(EDITS);\n'+"/* ---------- state ---------- */")
 i=s.index("function pop(");j=s.index("function advance()");s=s[:i]+s[j:]
 r("function advance(){const a=step();i++;say(a.say);draw();const n=s;if(done())timer=setTimeout(()=>s===n&&finish(),1500);else if(step().u)discharge()}",
 "function advance(){const a=step(),k=s+':'+(a.d||(a.k?'k':a.c?'c':'u'));i++;say(a.say);draw();const n=s,m=i;timer=setTimeout(()=>s===n&&i===m&&play(scenesFor(k)),1400)}")

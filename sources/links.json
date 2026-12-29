@@ -2020,5 +2020,30 @@
   "n": "Wikipedia: Cracking (chemistry)",
   "q": "An overall process of disproportionation can be observed, where \"light\", hydrogen-rich products are formed at the expense of heavier molecules which condense and are depleted of hydrogen.",
   "u": "https://en.wikipedia.org/wiki/Cracking_(chemistry)#:~:text=An%20overall%20process%20of%20disproportionation%20can,are%20depleted%20of%20hydrogen"
+ },
+ "hfpain": {
+  "n": "Wikipedia: Hydrofluoric acid",
+  "q": "It interferes with nerve function, meaning that burns may not initially be painful.",
+  "u": "https://en.wikipedia.org/wiki/Hydrofluoric_acid#:~:text=It%20interferes%20with%20nerve%20function%2C%20meaning,not%20initially%20be%20painful"
+ },
+ "hfdeep": {
+  "n": "Wikipedia: Hydrofluoric acid",
+  "q": "Since it can penetrate tissue, poisoning can occur readily through exposure of skin or eyes, inhalation, or ingestion.",
+  "u": "https://en.wikipedia.org/wiki/Hydrofluoric_acid#:~:text=Since%20it%20can%20penetrate%20tissue%2C%20poisoning,eyes%2C%20inhalation%2C%20or%20ingestion"
+ },
+ "hfheart": {
+  "n": "Wikipedia: Hydrofluoric acid burn",
+  "q": "Once absorbed into blood through the skin,[1] it reacts with blood calcium and may cause cardiac arrest.",
+  "u": "https://en.wikipedia.org/wiki/Hydrofluoric_acid_burn#:~:text=Once%20absorbed%20into%20blood%20through%20the,may%20cause%20cardiac%20arrest"
+ },
+ "hfcalcium": {
+  "n": "Wikipedia: Hydrofluoric acid burn",
+  "q": "In the body, hydrofluoric acid reacts with the ubiquitous biologically important ions Ca2+ and Mg2+. Formation of insoluble calcium fluoride is proposed as the cause for both precipitous fall in serum calcium and the severe pain associated with tissue toxicity.",
+  "u": "https://en.wikipedia.org/wiki/Hydrofluoric_acid_burn#:~:text=In%20the%20body%2C%20hydrofluoric%20acid%20reacts,associated%20with%20tissue%20toxicity"
+ },
+ "hffumes": {
+  "n": "Wikipedia: Hydrogen fluoride",
+  "q": "It is a colorless gas or liquid that dissolves in water to yield hydrofluoric acid and fumes strongly in air (hydrofluoric acid fumes rising being lighter than air).",
+  "u": "https://en.wikipedia.org/wiki/Hydrogen_fluoride#:~:text=It%20is%20a%20colorless%20gas%20or,being%20lighter%20than%20air%29"
  }
 }

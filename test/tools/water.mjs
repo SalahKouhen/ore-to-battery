@@ -1,0 +1,9 @@
+/* salty water in the cell, and every removed slide skipped both ways: node water.mjs outdir (needs test/map.html) */
+import{open}from'./cdp.mjs';import path from'path';import fs from'fs';const b=await open('file:///'+path.resolve('../map.html').replace(/\\/g,'/'),1920,940,+(process.env.PORT||9499));let bad=0;const T=q=>b.ev(`T(${JSON.stringify(q)})`),X=(n,c)=>{if(!c)bad++;console.log(c?'ok  ':'BAD ',n)},O=process.argv[2];
+const P=()=>T(`V?V.list?.[V.n]+'-'+V.b:'shop'+s+'.'+i`),next=async()=>{await T(`document.getElementById('vnext').click()`);await b.wait(2200)};
+await b.wait(900);await T(`hideIntro();max=11;geo=5;hist=[...START(),...[-1,0,1,2,3,4,5,6,7].flatMap(n=>synth(n))];at=0;load(8,1);i=1;draw();drop('water')`);await b.wait(1500);
+X('the fumes page opens',await P()==='x_hf-0');for(const n of[0,1,2]){if(O)await b.shot(`${O}/hf${n}.png`);await next()}
+X('back in the workshop, same step',await P()==='shop8.1');X('the hint is there',/Stop!/.test(await T(`document.getElementById('say').textContent`)));await T(`drop('ely')`);await b.wait(2200);X('the right liquid still works',await P()==='salt-0');
+const R=JSON.parse(fs.readFileSync('../../src/removed.json'));
+const r=JSON.parse(await T(`(()=>{const o=[];for(const id of ${JSON.stringify(R)}){const k=id.slice(0,id.lastIndexOf('-')),e=+id.slice(id.lastIndexOf('-')+1);if(!SC[k]?.b[e])o.push(id+' is no page');open_({k:'sc',list:[k],side:1});const seen=[];for(let q=0;q<12&&V;q++){seen.push(k+'-'+V.b);step_()}if(seen.includes(id)||!seen.length)o.push(id+' shown');const kind=SC[k].b[e]?.[2];if(!kind)o.push(id+' is not a closing slide')}return JSON.stringify(o)})()`));
+X(R.length+' removed slides are skipped, and all are memory or where else slides '+r.join(', '),!r.length);X('no errors',!b.errs.length);console.log(b.errs,bad?bad+' BAD':'ALL FINE');await b.close();process.exit()
