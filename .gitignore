@@ -20,3 +20,4 @@ sources/photos/
 # computer voice packed for the voice page (made by voice-page/pack.py)
 voice-page/pub/
 voice-page/clips/
+voice-page/mine/

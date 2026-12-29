@@ -39,6 +39,10 @@ def lines():
             said=v[4] if len(v)>4 else o['text'];l['v']=v[:4]+([said] if said!=l['text'] else [])
         if not v or len(l['v'])>4:late.append(l['id'])
     save('voice-page/pub/lines.json',J,separators=(',',':'));open('voice-page/pub/index.html','w',encoding='utf8',newline='\n').write(open('voice-page/index.html',encoding='utf8').read())
+    M='voice-page/mine/mine.json'
+    if os.path.exists(M):
+        flat=lambda t:re.sub('[^a-z0-9]+','',t.lower());W={l['id']:l['text'] for l in J['lines']};M=load(M)
+        print('  own voice:',len(M),'lines | words changed since, so not used:',[k for k,m in M.items() if k in W and flat(m['words'])!=flat(W[k])] or 'none')
     if late:print(f"  computer voice still to be made for {len(late)}: {' '.join(late[:12])}  (python make.py voice)")
 def voice():
     J=load('voice-page/pub/lines.json');C={}
@@ -90,7 +94,7 @@ def send():
     print('  on the Mac:','same file' if o[0]==hashlib.md5(open('src/debug.html','rb').read()).hexdigest() else 'DIFFERENT FILE','| server',o[1],'| edits saved in',J)
 TESTS={**{f'play{k}':(['node','play.mjs',str(k)],'ALL PASSED') for k in range(6)},'overlap':(['node','overlap.mjs'],'22 overlaps'),'saves':(['node','saves.mjs'],'ALL SAVES FINE'),
  'letgo':(['node','letgo.mjs'],'ALL FINE'),'end':(['node','end.mjs',TMP],'ALL FINE'),'water':(['node','water.mjs',TMP],'ALL FINE'),'plan':(['node','plan.mjs',TMP],''),
- 'phone':(['node','test.mjs',TMP],'ALL FINE'),'tv':(['node','tvtest.mjs',TMP],'ALL FINE'),
+ 'voice':(['node','voice.mjs',TMP],'ALL FINE'),'phone':(['node','test.mjs',TMP],'ALL FINE'),'tv':(['node','tvtest.mjs',TMP],'ALL FINE'),
  'remove':(['node','remove.mjs'],'ALL FINE'),**{f'timeline{k}':(['node','timeline.mjs',str(k)],'ALL RIGHT') for k in(1,2,3,4)}}
 def test(*names):
     N=[n for n in TESTS if not names or any(n.startswith(x) for x in names)];srv=None

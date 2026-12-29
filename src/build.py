@@ -3,7 +3,7 @@
   python build.py debug    debug.html                  with the debug panel (debug_server.py)
   python build.py follow   ../voice-page/pub/game.html silent, follows the phone (the voice page on the TV)
 page.html is the page, style.css its looks, texts.json every word of the game by its id, removed.json the slides ticked away."""
-import base64,json,os,sys
+import base64,json,os,re,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 DATA=['workshops.js','scenes.js','cards.js','places.js']                                                # what is in the game
 CODE=['game.js','viewer.js','map.js','geo.js','nav.js','intro.js','heat.js','roll.js','plan.js','charge.js']  # what it does
@@ -23,11 +23,16 @@ def sources():
         return seen[k]
     S={k:list(dict.fromkeys(num(x) for x in v if x[0] not in '~?')) for k,v in M.items()}
     return M,R,{k:v for k,v in S.items() if v},L
+def voice(mode):
+    """the recorded voice (voice-page/mine.py): the words they say, without spaces and signs -> [sound, seconds]. Not on GitHub: without them the computer voice reads"""
+    D='../voice-page/mine/'
+    if mode=='follow' or not os.path.exists(D+'mine.json'):return{}
+    return{re.sub('[^a-z0-9]+','',m['words'].lower()):['data:audio/mpeg;base64,'+base64.b64encode(open(f'{D}{k}.mp3','rb').read()).decode(),m['dur']] for k,m in json.loads(read(D+'mine.json')).items()}
 def build(mode):
     M,R,SRC,LINK=sources();dev=mode!='play'
     p=[f"const MODE='{mode}',TX={js(json.loads(read('texts.json')))},REMOVED={js(json.loads(read('removed.json')))},SRC={js(SRC)},LINK={js(LINK)};",
        "const tx=id=>{if(!(id in TX))throw Error('texts.json has no '+id);return TX[id]};",
-       *map(read,DATA),read('land.js'),f'const PHOTO={js(photos())};',read('edits.js'),
+       *map(read,DATA),read('land.js'),f'const PHOTO={js(photos())},VOICE={js(voice(mode))};',read('edits.js'),
        f"applyEdits({'{}' if dev else 'Object.fromEntries(REMOVED.map(k=>[`rm:${k}`,{rm:1}]))'});",*map(read,CODE)]
     if dev:p+=[f'const MAP={js(M)},REF={js(R)};',read('debug.js')]
     h=read('page.html')

@@ -36,11 +36,13 @@ baux:[tx('i_baux-q'),tx('i_baux-0'),w=>w.add('f','Fe',300,280).add('o','O',350,2
 const ITEM={'0:cu':'chal','0:li':'spod','0:c':'crude','0:al':'baux','0:co':'hete','1:ore':'spod','1:acid':'acid','1:water':'water','1:soda':'soda','2:ore':'hete','2:acid':'so2','2:oil':'oil','2:soda':'soda','3:ore':'chal','3:sand':'sand','3:bolt':'bolt','4:ore':'baux','4:lye':'lye','4:cryo':'cryo','4:bolt':'bolt','5:oil':'heavy','5:mill':'mill','5:pitch':'pitch','5:sbr':'sbr','5:cu':'cuf','6:li':'li2co3','6:co':'co3o4','6:air':'air','6:cb':'cb','6:pvdf':'pvdf','6:al':'alf','7:pos':'pos','7:can':'can','7:neg':'neg','7:sep':'sep','8:water':'salty','8:ely':'ely','9:seal':'seal','10:lamp':'lamp'};
 for(const k in CARD){const c=CARD[k];SC['i_'+k]={id:'i_'+k,q:c[0],bare:1,b:[[c[0]+'. '+c[1],c[2]],[c[3],c[4]]]}}
 /* ---------- fun facts, one page each ---------- */
+/* the n-th water molecule leaves the pond and drifts off, again and again */
+const RISE=n=>t=>{const u=(t/6+n*.41)%1;return[[215,325,610,705,800][n]+12*Math.sin(t*1.3+n*2),345-400*u,Math.min(1,u*7)]};
 const FACT={
 0:[['brine',tx('f_brine-q'),tx('f_brine-0'),'',[
  [tx('f_brine-1'),w=>w.zone('w',0,220,1000,340,'#2b7fb5','').add('l0','Li',300,350,'+').add('l1','Li',650,430,'+').add('n0','Na',200,460,'+').add('n1','Na',450,330,'+').add('n2','Na',560,480,'+').add('n3','Na',800,350,'+').water('v',[[150,290],[380,450],[520,280],[740,480],[880,290]])],
- [tx('f_brine-2'),w=>w.to('v*',200,50,150,0).to('n*',250,520,160,0).to('l0',330,440).zone('w',0,380,1000,180,'#2b7fb5','')],
- [tx('f_brine-3'),w=>w.gone('v*').to('l0',430,440).to('l1',580,440)],
+ [tx('f_brine-2'),w=>w.to('n*',250,520,160,0).to('l0',330,440).shines([[110,-20],[110,375]],[[500,-20],[500,375]],[[895,-20],[895,375]]).zone('w',0,380,1000,180,'#2b7fb5','').each('v*',(o,n)=>o.fn=RISE(n))],
+ [tx('f_brine-3'),w=>{w.sun=null;w.gone('v*').to('l0',430,440).to('l1',580,440)}],
  [tx('f_brine-4'),w=>w]]]],
 3:[['drum',tx('f_drum-q'),tx('f_drum-0'),'',[
  [tx('f_drum-1'),w=>w.zone('d',100,80,800,110,'#9aa3b0','turning drum').grid('e','e',180,115,6,1,130,0,'−').grid('c','Cu',150,420,7,1,115,0,'2+')],

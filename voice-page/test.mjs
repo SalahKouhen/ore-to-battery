@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{let p=q.url.split('?')[0];if(p==='/')p='/ind
 const b=await open('http://localhost:8791/',390,844,9503,true);let bad=0;const X=(n,c,i='')=>{if(!c)bad++;console.log(c?'ok  ':'BAD ',n,c?'':i)};
 const ev=e=>b.ev(e),C=(id,s)=>`document.getElementById('c:${id}').querySelector('${s}')`,tx=id=>ev(`document.getElementById('c:${id}').querySelector('.rows').innerText`),gest=async(id,s)=>{const r=await ev(`(()=>{const e=${C(id,s)};e.scrollIntoView({block:'center'});const q=e.getBoundingClientRect();return[q.x+q.width/2,q.y+q.height/2]})()`);await b.click(...r);await b.wait(500)};
 await ev('localStorage.clear();sessionStorage.clear();indexedDB.deleteDatabase("voice");window.STORE=null;0');await b.send('Page.reload');await b.wait(3000);
-X('summary counts',/18 of 619/.test(await ev(`document.getElementById('sum').textContent`)),await ev(`document.getElementById('sum').textContent`));
+X('summary counts',new RegExp('18 of '+JSON.parse(fs.readFileSync('pub/lines.json')).lines.length).test(await ev(`document.getElementById('sum').textContent`)),await ev(`document.getElementById('sum').textContent`));
 await b.shot(O+'/p0.png');X('nothing wider than the screen',await ev(`document.documentElement.scrollWidth<=390`));
 X('your take is in use',/My take 1 \(used\)/.test(await tx('g_co-1')));X('different words shown',/You said: .*two in the photo/.test(await tx('g_co-1')));X('damaged take flagged, computer voice used',/Computer voice \(used\)/.test(await tx('g_cu-1'))&&/start is missing/.test(await tx('g_cu-1')),await tx('g_cu-1'));
 await gest('g_co-0','.play');X('plays your take',/Stop/.test(await tx('g_co-0')),await tx('g_co-0'));await gest('g_co-0','.play');X('stops',!/Stop/.test(await tx('g_co-0')));

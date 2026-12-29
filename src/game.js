@@ -2,7 +2,8 @@
 let s=0,max=0,i=0,placed={},ion=Array(8).fill(0),kv=0,sel=null,timer=0,anim=0,drag=null;
 const KEY=MODE==='play'?'ore-to-battery-2':'ore-to-battery-debug-2',st=()=>S[s],step=()=>st().steps?.[i];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:3,s,max,missed,geo,hist}))}catch{}};
-const say=(m,bad)=>{$('say').innerHTML=rich(m);$('say').className=bad?'bad':''};
+/* shows a line in the workshop and reads it, if it is recorded. parts: the recorded lines it is made of. Gives the time the reading takes */
+const say=(m,bad,parts)=>{$('say').innerHTML=rich(m);$('say').className=bad?'bad':'';return V?0:readOut(parts||[m])};
 /* ---------- workshop scenes ---------- */
 const room=x=>`<svg viewBox="0 0 400 310" role="img" aria-label="${st().t}"><rect width="400" height="310" fill="#1f49c7"/><path d="M0 60H400M0 130H400M0 200H400" stroke="#2f5ade" stroke-width="3"/><rect y="262" width="400" height="48" fill="#132c80"/>${x}</svg>`;
 function look(){let f=[0,'#fff'],p,g=0;const a=st().steps||[];for(let j=0;j<i;j++){if(a[j].f)f=a[j].f;p=a[j].p;g=a[j].g||0}return{f,p,g}}
@@ -36,7 +37,7 @@ function cell(){const a=step(),chargeStage=s>=9,liq=s>8||i>1,lampOn=s===10&&i>=1
 function scene(){if(st().bins)return;if(step()?.k?.game)paintHeat();const a=step(),prev=st().steps[i-1];const v=(a?.k&&a.v)||prev?.v||st().v;const L=look();$('stage').innerHTML={tank,kiln,mill,rollers,stack,cell,coat}[v](L)}
 /* ---------- controls ---------- */
 function nav(){$('nav').innerHTML=S.map((x,j)=>`<button data-s="${j}" ${j>max?'disabled':''} ${j===s?'aria-current="step"':''} aria-label="Stage ${j+1}${j>max?', not reached yet':': '+x.t}" title="${j>max?'Not reached yet':x.t}">${j<max?ic(x.out[1]):`<b>${j>max?'?':j+1}</b>`}</button>`).join('');$('nav').children[s].scrollIntoView({block:'nearest',inline:'center'})}
-function ctl(){const a=step(),x=st();
+function ctl(){$('ctl').inert=false;const a=step(),x=st();
  $('task').innerHTML=`<h2>${s+1}. ${x.t}</h2>${x.goal?`<p>${x.goal}</p>`:''}`+(a&&!x.bins?`<p><strong>${a.ask}</strong></p>`:'');
  $('stage').style.touchAction=a?.c?'none':'';
  if(done()){$('ctl').innerHTML='<button class="go" id="again">Remember it, then move on</button>';$('again').onclick=endStage;return}
@@ -48,8 +49,8 @@ function ctl(){const a=step(),x=st();
 function bins(){const x=st();if(!x.bins)return;$('stage').innerHTML=`<div id="bins">${x.bins.map(b=>`<button class="bin" data-bin="${b[0]}">${b[1]}<small>${b[2]}</small>${x.items.filter(q=>placed[q[0]]===b[0]).map(q=>ic(q[2])).join('')}</button>`).join('')}</div>`}
 const done=()=>st().bins?Object.keys(placed).length===st().items.length:i>=st().steps.length;
 function draw(){nav();ctl();bins();scene();batBtn();arrows();sources($('ss'),shopIds());fit(1)}
-function load(n,quiet){lastList=[];shut();if(intro)hideIntro();if(BASE[n])S[n].steps.forEach((a,q)=>a.d=BASE[n][q]);cancelAnimationFrame(anim);anim=0;clearTimeout(timer);drag=null;s=n;i=0;placed={};sel=null;kv=0;ion=Array(8).fill(n===10?1:0);draw();say(st().bins?SAY0:'');save();if(TV)return;fill(n);if(n===0&&max===0&&geo<GEO.length){if(!geo&&hist.length<3)begin();else openGeo(geo);return}at=hist.findLastIndex(h=>h.s<n);if(!quiet&&SC['b_'+n]&&!hist.some(h=>h.s===n)){open_({k:'sc',list:['b_'+n],t:'b'});return}record();arrows()}
-function advance(){const a=step(),k=s+':'+(a.d||(a.k?'k':a.c?'c':'u'));i++;say(a.say);draw();const n=s,m=i;timer=setTimeout(()=>s===n&&i===m&&play(scenesFor(k)),1400)}
+function load(n,quiet){lastList=[];shut();if(intro)hideIntro();if(BASE[n])S[n].steps.forEach((a,q)=>a.d=BASE[n][q]);cancelAnimationFrame(anim);anim=0;clearTimeout(timer);drag=null;s=n;i=0;placed={};sel=null;kv=0;ion=Array(8).fill(n===10?1:0);draw();say(st().bins?SAY0:'',0,[]);save();if(TV)return;fill(n);if(n===0&&max===0&&geo<GEO.length){if(!geo&&hist.length<3)begin();else openGeo(geo);return}at=hist.findLastIndex(h=>h.s<n);if(!quiet&&SC['b_'+n]&&!hist.some(h=>h.s===n)){open_({k:'sc',list:['b_'+n],t:'b'});return}record();arrows();readShop()}
+function advance(){const a=step(),k=s+':'+(a.d||(a.k?'k':a.c?'c':'u'));i++;const ms=say(a.say);draw();$('ctl').inert=true;/* the next page waits until the line has been read */const n=s,m=i;timer=setTimeout(()=>{$('ctl').inert=false;s===n&&i===m&&play(scenesFor(k))},Math.max(1400,ms+300))}
 function drop(id,bin){const x=st();sel=null;
  if(x.bins){const want=x.to?.[id]||id;if(bin!==want){say(x.no[id],1);ctl();return}placed[id]=bin;say(yesSay(id));draw();const n=s;timer=setTimeout(()=>s===n&&play(scenesFor(n+':'+id)),900);return}
  const a=step();if(!a?.d)return;

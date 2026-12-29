@@ -38,6 +38,8 @@ const LAB={};class World{constructor(){this.o={};this.z={};this.t={};this.r={}}
  face(p,id){return this.each(p,o=>o.face=id)}
  /* coloured light falls from y0 to y1 and stops there, one colour every T seconds */
  rays(x,y0,y1,T){this.light={P:[[x,y0],[x,y1]],T,k:2};this.tm=1;return this}
+ /* sunlight, always coming in along these lines */
+ shines(...L){this.sun=L;this.tm=1;return this}
  /* light that comes in and bounces off again: P is its path */
  shine(P,T){this.light={P,T,k:1};this.tm=1;return this}
  arr(k,...p){this.r[k]=p;return this}noarr(k){delete this.r[k];return this}

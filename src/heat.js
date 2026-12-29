@@ -15,5 +15,5 @@ function stoke(){if(!H||!step()?.k)return;if(H.over){const k=step().k;heatUI(k);
   scene();
   if(H.hot>=HOT){draw();say('');open_({k:'ruin',list:[k.game],side:1})}
   else if(H.ok>=HOLD){cancelAnimationFrame(anim);anim=0;H=null;$('stoke').disabled=true;advance()}
-  else if(!H.left){cancelAnimationFrame(anim);anim=0;H.over=1;say(U.time+' '+k.low);$('stoke').textContent='Try again'}};
+  else if(!H.left){cancelAnimationFrame(anim);anim=0;H.over=1;say(U.time+' '+k.low,0,[U.time,k.low]);$('stoke').textContent='Try again'}};
  anim=requestAnimationFrame(f)}

@@ -11,7 +11,10 @@ const Stage=cv=>{const g=cv.getContext('2d');let live={},w=null,raf=0,last=0,sc=
   g.strokeStyle='#e9ecf8';HX.B.forEach(([i,j])=>{g.lineWidth=8*Q[i][3];g.beginPath();g.moveTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.stroke()});
   Q.slice().sort((p,q)=>p[2]-q[2]).forEach(q=>{g.save();g.translate(q[0],q[1]);g.scale(q[3]*.9,q[3]*.9);atom('C',0,0);g.restore()});
   g.globalAlpha=Math.abs(f-.5)*2;text(f<.5?'from above':'from the side',500,f<.5?545:380,24,'#ffe45c');g.globalAlpha=1}
- function light(t){const{P,T,k}=w.light,s=(t-t3)/1000,n=Math.floor(s/T)%6,D=P.slice(1).map((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1])),L=D.reduce((a,c)=>a+c,0),h=(L+130)*Math.min(1.2,(s%T)/T*k);g.lineWidth=7;g.lineJoin='round';g.strokeStyle=['#ff5a4d','#ff9a3c','#ffe45c','#5fd96a','#5ab4ff','#c58bff'][n];g.beginPath();let on=0;for(let d=Math.max(0,h-130);d<=Math.min(L,h);d+=3){let i=0,q=d;while(i<D.length-1&&q>D[i])q-=D[i++];const a=P[i],b=P[i+1],u=q/D[i],m=Math.sin(d/9)*12,x=a[0]+(b[0]-a[0])*u-(b[1]-a[1])/D[i]*m,y=a[1]+(b[1]-a[1])*u+(b[0]-a[0])/D[i]*m;on?g.lineTo(x,y):g.moveTo(x,y);on=1}g.stroke()}
+ function light(t){const{P,T,k}=w.light,s=(t-t3)/1000,n=Math.floor(s/T)%6,D=P.slice(1).map((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1])),L=D.reduce((a,c)=>a+c,0),h=(L+130)*Math.min(1.2,(s%T)/T*k);wave(P,D,L,h,['#ff5a4d','#ff9a3c','#ffe45c','#5fd96a','#5ab4ff','#c58bff'][n])}
+ function sun(t){const s=(t-t3)/1000;w.sun.forEach((P,n)=>{const L=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]);wave(P,[L],L,(L+130)*((s/2.6+n*.37)%1),'#ffe45c')})}
+ /* a wave of light, 130 long, that has come h along the path P */
+ function wave(P,D,L,h,c){g.lineWidth=7;g.lineJoin='round';g.strokeStyle=c;g.beginPath();let on=0;for(let d=Math.max(0,h-130);d<=Math.min(L,h);d+=3){let i=0,q=d;while(i<D.length-1&&q>D[i])q-=D[i++];const a=P[i],b=P[i+1],u=q/D[i],m=Math.sin(d/9)*12,x=a[0]+(b[0]-a[0])*u-(b[1]-a[1])/D[i]*m,y=a[1]+(b[1]-a[1])*u+(b[0]-a[0])/D[i]*m;on?g.lineTo(x,y):g.moveTo(x,y);on=1}g.stroke()}
  /* a graph: axes, the curve f, and a dot that follows at(seconds) */
  function plot(t){const{x0,y0,x1,y1,f,at}=w.plot,a=at((t-t3)/1000);g.lineWidth=5;g.lineJoin='round';g.strokeStyle='#e9ecf8';g.beginPath();g.moveTo(x0,y1);g.lineTo(x0,y0);g.lineTo(x1,y0);g.stroke();g.lineWidth=7;g.strokeStyle='#ffe45c';g.beginPath();for(let x=x0+90;x<=x1-20;x+=6)g.lineTo(x,y0-f(x));g.stroke();g.lineWidth=3;g.strokeStyle='#ffffff70';g.setLineDash([8,8]);g.beginPath();g.moveTo(a,130);g.lineTo(a,y0-f(a));g.stroke();g.setLineDash([]);g.beginPath();g.arc(a,y0-f(a),13,0,7);g.fillStyle='#ff5a4d';g.fill();g.stroke()}
  const put=nw=>{for(const q in live)live[q].wi=0;if(nw.hex||nw.tm)t3=performance.now();let n=0;for(const q in nw.o){const o=nw.o[q];if(!live[q]){const f=o.from||[o.x,o.y];live[q]={x:f[0],y:f[1],al:0,ty:o.ty,ch:o.ch,wi:0,j:0,h:(n*37)%11}}n++}w=nw;if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
@@ -20,13 +23,14 @@ const Stage=cv=>{const g=cv.getContext('2d');let live={},w=null,raf=0,last=0,sc=
   const k=Math.min(W/1000,H/560)*D;g.setTransform(1,0,0,1,0,0);g.fillStyle='#12267a';g.fillRect(0,0,cv.width,cv.height);g.setTransform(k,0,0,k,(cv.width-1000*k)/2,(cv.height-560*k)/2);
   for(const q in w.z){const[x,y,a,b,c,l]=w.z[q];g.fillStyle=c;g.fillRect(x,y,a,b);if(l)text(l,x+a/2,y+b-20,24,/^#(f|e|d0|c9|9a)/i.test(c)?'#0a1030':'#fff')}
   if(w.plot)plot(t);
-  for(const id in live){const o=w.o[id],v=live[id];const al=o&&o.a?1:0;v.al+=(al-v.al)*Math.min(1,dt*4);if(!o&&v.al<.02){delete live[id];continue}if(o){v.ty=o.ty;v.ch=o.ch;v.j+=((calm?0:o.j)-v.j)*dt*3;let tx=o.x,ty=o.y;if(o.way&&o.wb===w.beat&&v.wi<o.way.length){[tx,ty]=o.way[v.wi];if(Math.hypot(tx-v.x,ty-v.y)<40)v.wi++}if(o.fn){[tx,ty]=o.fn((t-t3)/1000);v.x=tx;v.y=ty}if(o.path&&!calm){[tx,ty]=along(o.path,t/1000/o.d+(o.ph||0));const s=Math.hypot(tx-v.x,ty-v.y);if(s>260){v.x=tx;v.y=ty}}const e=1-Math.exp(-dt*(o.path?7:2.1));v.x+=(tx-v.x)*e;v.y+=(ty-v.y)*e}}
+  for(const id in live){const o=w.o[id],v=live[id];const al=o&&o.a?1:0;v.al+=(al-v.al)*Math.min(1,dt*4);if(!o&&v.al<.02){delete live[id];continue}if(o){v.ty=o.ty;v.ch=o.ch;v.j+=((calm?0:o.j)-v.j)*dt*3;let tx=o.x,ty=o.y;if(o.way&&o.wb===w.beat&&v.wi<o.way.length){[tx,ty]=o.way[v.wi];if(Math.hypot(tx-v.x,ty-v.y)<40)v.wi++}if(o.fn){let ta;[tx,ty,ta]=o.fn((t-t3)/1000);v.x=tx;v.y=ty;if(ta!=null&&o.a)v.al=ta}if(o.path&&!calm){[tx,ty]=along(o.path,t/1000/o.d+(o.ph||0));const s=Math.hypot(tx-v.x,ty-v.y);if(s>260){v.x=tx;v.y=ty}}const e=1-Math.exp(-dt*(o.path?7:2.1));v.x+=(tx-v.x)*e;v.y+=(ty-v.y)*e}}
   const draw=(v,id)=>{if(v.al<.02)return;g.globalAlpha=v.al;if(w.o[id]?.cable){g.lineWidth=6;g.strokeStyle='#e9ecf8';g.beginPath();g.moveTo(v.x,0);g.lineTo(v.x,v.y-46);g.stroke()}const m=MOL[v.ty],P=partsOf(v.ty),h=v.h,jt=(i,z)=>Math.sin(t/1000*(5+(h+i*3)%4)+h+i*2+z)*v.j,to=live[w.o[id]?.face],an=to?Math.atan2(v.y-to.y,v.x-to.x)-Math.PI/2:0,ca=Math.cos(an),sa=Math.sin(an);const Q=P.map((p,i)=>[p[0],v.x+p[1]*ca-p[2]*sa+jt(i,0),v.y+p[1]*sa+p[2]*ca+jt(i,1.7),p[3]]);
    if(P.length>1){const B=m.bonds||(m.chain?P.slice(1).map((_,i)=>[i,i+1]):m.loop?P.map((_,i)=>[i,(i+1)%P.length]):v.ty==='sol'?[[0,1],[0,2],[0,3],[2,4],[3,5],[4,5]]:P.slice(1).map((_,i)=>[0,i+1]));g.lineWidth=9;g.strokeStyle='#e9ecf8';g.beginPath();B.forEach(([a,b])=>{g.moveTo(Q[a][1],Q[a][2]);g.lineTo(Q[b][1],Q[b][2])});g.stroke()}
    Q.forEach(q=>atom(q[0],q[1],q[2]));Q.forEach(q=>{if(q[3]){const r=EL[q[0]][1],x=q[1]+r*.8,y=q[2]-r*.8;g.beginPath();g.arc(x,y,14,0,7);g.fillStyle='#ffe45c';g.fill();text(q[3],x,y+1,16,'#0a1030')}});if(v.ch){const r=P.length>1?Math.max(...P.map(p=>Math.abs(p[1])))+20:EL[v.ty][1];const x=v.x+r*.85,y=v.y-(P.length>1?34:r*.85);if(v.ty!=='e'){g.beginPath();g.arc(x,y,15,0,7);g.fillStyle=/−/.test(v.ch)?'#a5ecff':'#ffe45c';g.fill();text(v.ch,x,y+1,18,'#0a1030')}}g.globalAlpha=1};
   const big=[],small=[];for(const id in live)(partsOf(live[id].ty).length>6?big:small).push(id);big.concat(small).forEach(id=>draw(live[id],id));
   if(w.hex)hex3(t);
   if(w.light)light(t);
+  if(w.sun)sun(t);
   for(const q in w.r){const[a,b,c,d]=w.r[q],n=Math.atan2(d-b,c-a);g.strokeStyle=g.fillStyle='#ffe45c';g.lineWidth=7;g.beginPath();g.moveTo(a,b);g.lineTo(c-14*Math.cos(n),d-14*Math.sin(n));g.stroke();g.beginPath();g.moveTo(c,d);g.lineTo(c-26*Math.cos(n-.5),d-26*Math.sin(n-.5));g.lineTo(c-26*Math.cos(n+.5),d-26*Math.sin(n+.5));g.fill()}
   for(const q in w.t){const[s,x,y]=w.t[q];text(s,x,y,28,'#ffe45c')}}
  return{loop(id){if(cy&&cy.id===id)return;live={};sc='loop';sb=-1;cy={id,L:loopOf(id),i:0,t:0};turnTo(cy)},set(id,b){cy=null;if(id!==sc){live={};sc=id;sb=-1}sb=b;put(worldAt(id,b))},stop(){cy=null;cancelAnimationFrame(raf);raf=0;w=null;live={};sc=''}}};
@@ -48,8 +52,8 @@ function shut(){clearTimeout(vt);hush();V=null;$('mol').hidden=true;$('geo').hid
 /* what follows when a list of pages is finished, by its tag t */
 /* the end of the game: back to the title slide for another round. max stays, so every workshop is still unlocked */
 const CONT={p:()=>{if(done())endStage();else if(step()?.u)discharge();else if(step()?.c&&ion[0]>=1)say(U.skin)},trip:()=>s===S.length-1?begin():load(s+1)};
-function closeV(){if(V?.ret){const r=V.ret;shut();V=r;paintV();return}const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card')record();arrows()}
-const play=list=>{if(!list.length){CONT.p();record();arrows();return}lastList=list;open_({k:'sc',list,t:'p'})};
+function closeV(){if(V?.ret){const r=V.ret;shut();V=r;paintV();return}const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card'){record();readShop()}arrows()}
+const play=list=>{if(!list.length){CONT.p();record();arrows();readShop();return}lastList=list;open_({k:'sc',list,t:'p'})};
 const nextUp=n=>n===S.length-1?'Start again':'Next: '+S[n+1].t;
 function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=true;stageCv.stop();arrows();return}
  record();arrows();
@@ -73,7 +77,14 @@ function step_(){if(!V)return;const p=nextP();if(!p)return closeV();Object.assig
 function mark(ok){const id=cid();missed=missed.filter(x=>x!==id);if(!ok)missed.push(id);save();const p=nextP();if(p){Object.assign(V,p,{rev:0});paintV()}else closeV()}
 /* ---------- voice ---------- */
 const au=new Audio();let sound=true;const hush=()=>{au.onended=null;au.pause();try{speechSynthesis.cancel()}catch{}};
+/* VOICE: the recordings, found by their words, so a line whose words change is never read with an old recording */
+const mine=t=>VOICE[spoken(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'')];
+/* plays the recordings of these lines one after another, leaving out those that have none. Gives the time it takes, in ms */
+function readOut(list){hush();const q=sound?list.map(mine).filter(Boolean):[],ms=q.reduce((a,c)=>a+c[1]*1000,0),go=()=>{au.onended=null;if(q.length){au.src=q.shift()[0];au.onended=go;au.play().catch(()=>{})}};go();return ms}
+/* in the workshop: its name and what to do, or only the next thing to do */
+function readShop(){if(V||intro||TV||done())return;const x=st(),a=step();readOut(x.bins?(Object.keys(placed).length?[]:[x.t,x.goal,SAY0]):i?[a.ask]:[x.t,x.goal,a.ask])}
 function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;
+ if(!TV&&!V.paused){const t=hint()?st().items.find(q=>q[0]===V.item)?.[1]:V.k==='made'?$('mq').textContent:(V.k==='quiz'&&!V.rev?$('mq').textContent+'. ':'')+textOf();if(readOut([t]))return}
  if(!c||hint()||V.paused||!textOf().trim())return;
  if(window.SRV){if(TV){au.src='/a/'+c+'.mp3?'+(window.DURV||'');let fb=0;const other=()=>{if(!fb&&V===me){fb=1;try{const u=new SpeechSynthesisUtterance(textOf());u.lang='en-GB';speechSynthesis.speak(u)}catch{}}};au.onerror=other;au.play().catch(()=>{})}return}
  if(sound&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(textOf());const v=speechSynthesis.getVoices().filter(x=>/^en/.test(x.lang));u.voice=v.find(x=>/natural|neural|premium|enhanced/i.test(x.name)&&/GB/.test(x.lang))||v.find(x=>/natural|neural|google uk/i.test(x.name))||v.find(x=>/GB/.test(x.lang))||v[0]||null;u.rate=.95;speechSynthesis.speak(u)}}

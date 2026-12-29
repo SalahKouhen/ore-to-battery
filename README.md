@@ -27,7 +27,7 @@ read that one file. Words typed in the debug panel or on the voice page come in 
   - What it does: `game.js` (dragging, drawing the workshops), `viewer.js` (drawing the atoms), `geo.js` and `map.js` (globe), `nav.js` (back, forward and saving), `intro.js`, `heat.js`, `roll.js`, `plan.js` (battery outline), `charge.js` (charging, and starting the game).
   - `build.py` joins them into one HTML file, `check.js` tests every scene, `debug.js` and `debug_server.py` are the debug mode.
 - `sources/`: the source of every fact (see its README). `photos/`: the pictures in the game.
-- `voice-page/`: the page for recording the voice on a phone. With `#tv` at the end of its address it shows the game and follows the phone.
+- `voice-page/`: the page for recording the voice on a phone. `mine.py` prepares the recordings for the game; they are not on GitHub, and without them the computer voice reads. With `#tv` at the end of its address it shows the game and follows the phone.
 - `test/tools/`: the browser tests.
 - `tv/`: the older version with the phone as controller. `src/mktv.py` makes it from `src/index2.html`; `audio/` is its voice.
 
