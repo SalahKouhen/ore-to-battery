@@ -3590,5 +3590,13 @@
   "alts": [
    "It has a density lower than other common metals, about one-third that of steel."
   ]
+ },
+ "radna": {
+  "key": "w:Ionic_radius",
+  "url": "https://en.wikipedia.org/wiki/Ionic_radius",
+  "quote": "Table of effective ionic radii: sodium 1+, 102 pm. Bigger than lithium 1+ at 76 pm.",
+  "n": 1,
+  "alts": [],
+  "table": 1
  }
 }

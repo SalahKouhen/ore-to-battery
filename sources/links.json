@@ -2055,5 +2055,11 @@
   "n": "Wikipedia: Aluminium",
   "q": "It has a density lower than other common metals, about one-third that of steel.",
   "u": "https://en.wikipedia.org/wiki/Aluminium#:~:text=It%20has%20a%20density%20lower%20than,one%2Dthird%20that%20of%20steel"
+ },
+ "radna": {
+  "n": "Wikipedia: Ionic radius",
+  "q": "Table of effective ionic radii: sodium 1+, 102 pm. Bigger than lithium 1+ at 76 pm.",
+  "u": "https://en.wikipedia.org/wiki/Ionic_radius#:~:text=Table%20of%20effective%20ionic%20radii%3A%20sodium,at%2076%20pm",
+  "t": 1
  }
 }

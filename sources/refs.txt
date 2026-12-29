@@ -388,3 +388,4 @@ hfcalcium | w:Hydrofluoric_acid_burn | Formation of insoluble calcium fluoride
 hffumes | w:Hydrogen_fluoride | fumes strongly in air
 alkalilose | w:Alkali_metal | readily lose their outermost electron
 alumlight | w:Aluminium | density lower than other common metals
+radna | w:Ionic_radius | =Table of effective ionic radii: sodium 1+, 102 pm. Bigger than lithium 1+ at 76 pm.

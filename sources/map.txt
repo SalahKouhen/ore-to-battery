@@ -9,7 +9,7 @@ hete | 0 hetis | 1 hetis | 2 hetcu | 3 closer radcharge co3hard | 4 hetname kobo
 grap | 0 gr3 grcond | 1 gr3 | 2 gr3 intercal | 3 intercalis intercal | 4 grgraph grwrite gr3
 chal | 0 chalcis chalctet | 1 chalctet sulfidebond ionopp | 2 ionopp oreOS | 3 chalcname
 baux | 0 baux aloxide alumlight | 1 baux hydroxide closer | 2 bauxred baux | 3 coulomb closer radcharge | 4 bauxfound bauxred
-f_brine | 0 brinemost brineis rockshare uyunimirror | 1 brineis | 2 brinepond halite | 3 brinemonths solvshell | 4 pondnext pondsalt
+f_brine | 0 brinemost brineis rockshare uyunimirror | 1 brineis | 2 brinepond halite radna | 3 brinemonths solvshell | 4 pondnext pondsalt
 i_acid | 0 sulfuric | 1 sulfuric hswap
 i_water | 0 waterpol watershape | 1 solvshell
 i_soda | 0 sodaash | 1 li2co3low sodasol
