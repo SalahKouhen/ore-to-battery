@@ -344,7 +344,10 @@ const D={
  [tx('eats-0'),w=>{seqN(7).forEach(i=>w.add('o'+i,'O',200+i*100,380).add('c'+i,'Co',200+i*100,460,'3+'));w.add('h0','HF',400,270,'',[300,90]).add('h1','HF',600,270,'',[700,90]).txt('t','the housing',500,530)}],
  [tx('eats-1'),w=>w.gone('h*').gone('o3').add('w','H2O',500,90,'',[500,380]).to('c3',500,260).ch('c3','2+').add('f0','F',430,260,'−',[400,270]).add('f1','F',570,260,'−',[600,270])],
  [tx('eats-2'),w=>w.gone('*').zone('g',0,430,1000,130,'#3b4150','graphite').txt('t','the skin breaks up',500,390).add('l0','Li',200,300,'+',[440,300]).add('k0','F',255,300,'−',[330,120]).add('l1','Li',745,300,'+',[560,300]).add('k1','F',800,300,'−',[670,120]).add('g','CO2',400,130,'',[500,300]).add('u','H2O',620,150,'',[520,270])],
- [tx('eats-3'),w=>w.gone('*').noz('g').add('v','H2O',220,280).add('y0','HF',770,240).add('y1','HF',770,320).arr('a',320,230,680,230).arr('b',680,330,320,330).txt('t','water makes acid',500,185).txt('t2','acid makes water',500,385)]]]],
+ [tx('eats-3'),w=>{w.gone('*').noz('g').not('t');w.hold=9000;const T=8,go=(a,b,A,B,dx)=>t=>{const p=(t%T)/T,u=Math.min(1,Math.max(0,(p-a)/(b-a))),q=(A+(B-A)*u*u*(3-2*u))*Math.PI/180;return[500+dx+330*Math.cos(q),275+125*Math.sin(q),+(p>=a&&p<b+.04)]};
+ /* water breaks up the salt at the top, which makes two hydrogen fluorides; those take an oxygen from the housing at the bottom, which makes water again */
+ w.add('salt','PF6',500,70,'−').jig('salt',4);seqN(7).forEach(i=>w.add('o'+i,'O',200+i*100,460).add('c'+i,'Co',200+i*100,525,'3+'));
+ w.add('v','H2O',500,400).fly('v',go(0,.42,90,270,0)).add('y0','HF',500,150).fly('y0',go(.48,.92,-90,90,-32)).add('y1','HF',500,150).fly('y1',go(.48,.92,-90,90,32)).txt('s','the salt',330,70).txt('t1','water makes acid',500,245).txt('t2','acid makes water',500,305).txt('t','the housing',82,560-67)}]]]],
 '8:ely':[['salt',tx('salt-q'),tx('salt-a'),tx('salt-4'),tx('salt-5'),[
  [tx('salt-0'),w=>w.grid('s','sol',160,130,5,3,170,140).each('s*',(o,i)=>o.x+=(i/5|0)%2*50)],
  [tx('salt-1'),w=>w.gone('s*').add('l','Li',430,280,'+').add('p','PF6',540,280,'−')],
@@ -366,10 +369,6 @@ const D={
  [tx('snap-0'),w=>w.add('m','ring',500,230).add('a','e',403,335,'−').add('b','e',413,365,'−').txt('t','a full link',250,345)],
  [tx('snap-1'),w=>w.add('x','e',350,350,'−',[60,350]).jig('m',7).txt('t','one too many',210,345)],
  [tx('snap-2'),w=>{w.each('m',o=>{o.ty='ringopen';o.j=2});w.to('a',338,310).to('x',352,350).to('b',742,445).txt('t','the link snaps',200,430)}]]],
-['gold',tx('gold-q'),tx('gold-a'),'','',[
- [tx('gold-0'),w=>w.zone('h',90,120,700,330,'#8a5a3b','a hair').zone('k',880,120,1.5,330,'#ffd24a','').txt('t','the skin',880,490)],
- [tx('gold-1'),w=>w.noz('h').noz('k').not('t').zone('k',499,100,2,360,'#ffd24a','').shine([[60,280],[940,280]],3).txt('t','light goes straight through',500,520)],
- [tx('gold-2'),w=>{w.noz('k').not('t');w.light=null;[['#23262d',0,'empty'],['#2f55c8',1,''],['#b8323a',2,''],['#e3b23c',4,'full']].forEach(([c,n,l],j)=>{w.zone('b'+j,70+j*225,130,185,300,c,'');seqN(n).forEach(i=>w.add('l'+j+i,'Li',162+j*225,175+i*70,'+'));if(l)w.txt('w'+j,l,162+j*225,480)})}]]],
 ['stop',tx('stop-q'),tx('stop-a'),tx('stop-3'),tx('stop-4'),[
  [tx('stop-0'),w=>w.zone('g',0,0,260,560,'#3b4150','graphite').zone('k',260,0,120,560,'#e8a50c','').add('e0','e',150,180,'−').add('e1','e',150,380,'−').add('m0','sol',460,180).add('m1','sol',460,380)&&w.to('e0',235,180).to('e1',235,380)],
  [tx('stop-1'),w=>w.txt('t','liquid is safe',560,60)],
@@ -381,8 +380,12 @@ const D={
 /* the energy, step by step: coulombs, times volts, is joules; and what that would lift. Its last two pages are drawings (SPIC in places.js) */
 ['lift',tx('lift-q'),tx('lift-a'),'','',[
  [tx('lift-0'),w=>w.grid('e','e',230,110,10,5,60,64,'−').txt('t','1 coulomb: about 6,000,000,000,000,000,000 electrons',500,480)],
- [tx('lift-1'),w=>{w.gone('*').not('t');[[247,250,155,6],[247,100,6,156],[247,97,506,6],[747,100,6,156],[598,250,155,6]].forEach((r,j)=>w.zone('w'+j,...r,'#8fa0d8',''));w.zone('p',385,200,230,300,'#15151d','').zone('b',405,225,190,250,'#38c172','phone battery').txt('t','about 15,000 coulombs',500,40);seqN(8).forEach(i=>w.add('r'+i,'e',400,120,'−'));w.run('r*',[[400,250],[250,250],[250,100],[750,100],[750,250],[600,250]],4)}],
- [tx('lift-2'),w=>{w.gone('*').noz('p').noz('b').not('t');seqN(5).forEach(j=>w.noz('w'+j));w.zone('g',60,230,300,330,'#3b4150','').zone('h',640,430,300,130,'#4b4270','').arr('v',800,205,800,375).txt('v','4 volts',880,300).txt('t','15,000 coulombs × 4 joules each = 60,000 joules',500,60);seqN(4).forEach(i=>w.add('f'+i,'e',100,205,'−'));w.run('f*',[[100,205],[355,205],[640,405],[900,405]],3.5)}],
+ [tx('lift-1'),w=>{w.gone('*').not('t');[[387,77,6,153],[387,77,366,6],[747,77,6,153]].forEach((r,j)=>w.zone('w'+j,...r,'#8fa0d8',''));w.zone('p',490,35,160,90,'#15151d','').zone('b',505,45,130,70,'#2b7fb5','phone').zone('g',240,230,300,290,'#3b4150','graphite').zone('s',540,230,60,290,'#ffffff','').zone('o',600,230,300,290,'#4b4270','cobalt oxide').txt('t','coulombs left',118,400);
+ /* 15 electrons, 1,000 coulombs each: they cross the wire once, one after the other, and stay on the other side. Then it starts again full */
+ const T=15,q=t=>t%(T+3),N=t=>Math.min(15,Math.max(0,Math.floor(q(t)-.5)+1));w.hold=17500;w.count={at:t=>(15-N(t))*1000,x:118,y:350};w.tm=1;
+ seqN(15).forEach(i=>{const n=i%5,r=i/5|0,x=290+[2,1,3,0,4][n]*50,y=280+r*65,P=[[x,y],[390,230],[390,80],[750,80],[750,230],[650+[0,4,1,3,2][n]*50,410-r*65]],L=P.slice(1).map((b,k)=>Math.hypot(b[0]-P[k][0],b[1]-P[k][1])),D=L.reduce((a,c)=>a+c,0);
+  w.add('r'+i,'e',x,y,'−').fly('r'+i,t=>{let d=D*Math.min(1,Math.max(0,(q(t)-.5-i)/2)),k=0;while(k<4&&d>L[k])d-=L[k++];const u=Math.min(1,d/L[k]);return[P[k][0]+(P[k+1][0]-P[k][0])*u,P[k][1]+(P[k+1][1]-P[k][1])*u,1]})})}],
+ [tx('lift-2'),w=>{w.count=w.hold=null;w.gone('*').noz('p').noz('b').noz('g').noz('s').noz('o').not('t');seqN(3).forEach(j=>w.noz('w'+j));w.zone('g',60,230,300,330,'#3b4150','').zone('h',640,430,300,130,'#4b4270','').arr('v',800,205,800,375).txt('v','4 volts',880,300).txt('t','15,000 coulombs × 4 joules each = 60,000 joules',500,60);seqN(4).forEach(i=>w.add('f'+i,'e',100,205,'−'));w.run('f*',[[100,205],[355,205],[640,405],[900,405]],3.5)}],
  [tx('lift-3'),w=>w.gone('*').noarr('v').not('v').not('t').noz('g').noz('h')],
  [tx('lift-4'),w=>w]]]],
 '9:seal':[['gas',tx('gas-q'),tx('gas-a'),tx('gas-4'),tx('gas-5'),[

@@ -58,7 +58,19 @@ const FACT={
  [tx('f_dug-4'),w=>w.each('o*',o=>{o.ty='H2O';o.ch=''}).to('a',830,250).to('f',930,200).to('o0',750,300).to('o1',850,360).to('o2',950,330)]]]],
 9:[['thin',tx('f_thin-q'),tx('f_thin-0'),tx('f_thin-3'),[
  [tx('f_thin-1'),w=>w.zone('g',0,0,250,560,'#3b4150','graphite').zone('k',250,0,300,560,'#e8a50c','').grid('c','CO3',310,90,3,5,90,95).add('l','Li',800,280,'+')],
- [tx('f_thin-2'),w=>w.run('l',[[800,280],[560,280],[440,230],[340,330],[180,280]],5)]]]],
+ [tx('f_thin-2'),w=>w.run('l',[[800,280],[560,280],[440,230],[340,330],[180,280]],5)]]],
+['gold',tx('f_gold-q'),tx('f_gold-0'),'',[
+ ['',w=>w],
+ [tx('f_gold-1'),w=>w.zone('lo',300,350,560,150,'#3b4150','electrons').zone('hi',300,60,560,180,'#1f3aa0','empty places').grid('e','e',420,395,5,1,85,0,'−').add('j','e',340,395,'−').fly('j',t=>{const u=Math.min(1,Math.max(0,(t%2.4-1.3)/.5));return[340,395-u*250]}).shine([[20,120],[325,385]],2.4)],
+ /* red light: too weak to get an electron past the filled places. Blue light: strong enough */
+ [tx('f_gold-2'),w=>{w.light=null;w.gone('*').zone('hi',300,20,560,160,'#1f3aa0','empty places').zone('mid',300,180,560,130,'#59638a','filled').zone('r',414,250,12,150,'#ff5a4d','').zone('u',714,70,12,330,'#5ab4ff','').txt('t','red light',420,535).txt('t2','blue light',720,535).grid('f','e',340,215,2,1,45,0,'−').grid('h','e',470,215,5,1,50,0,'−').add('h9','e',800,215,'−').grid('l','Li',930,120,1,3,0,110,'+').add('a','e',420,400,'−').add('b','e',720,400,'−');
+  w.fly('a',t=>{const u=(t%2.4)/2.4;return[420,400-140*Math.max(0,Math.sin(u*Math.PI*1.4))]}).fly('b',t=>[720,400-330*Math.min(1,Math.max(0,(t%2.4-.3)/.7))])}],
+ /* free electrons: they follow the slow light and send it back; the fast light gets in */
+ [tx('f_gold-3'),w=>{w.gone('*').not('t').not('t2');w.z={};w.zone('g',500,0,500,560,'#3b4150','').add('a','e',545,150,'−').fly('a',t=>[545,150+48*Math.sin(t*2.6)]).add('b','e',545,420,'−').fly('b',t=>[545,420+5*Math.sin(t*13)]).txt('t','red bounces back',760,150).txt('t2','blue gets in',760,350);w.sun=[[[20,60],[500,150],'#ff5a4d',16],[[500,150],[20,240],'#ff5a4d',16],[[20,420],[860,420],'#5ab4ff',5]];w.tm=1}],
+ [tx('f_gold-4'),w=>{w.sun=null;w.gone('*').not('t').not('t2');w.z={};['#ff5a4d','#ff9a3c','#ffe45c','#5fd96a','#5ab4ff','#a06bff'].forEach((c,i)=>[[0,1],[2,3,4],[4,5]].forEach((L,r)=>{const x=L.includes(i);w.zone('c'+r+i,250+i*80,70+r*150,76,100,x?'#0a1030':c,x?'lost':'')}));['a little lithium','more lithium','full'].forEach((s,r)=>w.txt('n'+r,s,125,120+r*150))}],
+ [tx('f_gold-5'),w=>['#4f86c6','#c0504d','#e3b23c'].forEach((c,r)=>w.arr('a'+r,745,120+r*150,800,120+r*150).zone('s'+r,820,70+r*150,140,100,c,['blue','red','gold'][r]))],
+ [tx('f_gold-6'),w=>{w.gone('*');w.z={};w.t={};w.r={}}],
+ [tx('f_gold-7'),w=>w.zone('h',90,120,700,330,'#8a5a3b','a hair').zone('k',880,120,1.5,330,'#ffd24a','').txt('t','the skin',880,490)]]]],
 10:[['lfp',tx('f_lfp-q'),tx('f_lfp-0'),tx('f_lfp-4'),[
  [tx('f_lfp-1'),w=>w.add('r','CoO',500,280).jig('r',5).add('o','O2',760,100,'',[640,250])],
  [tx('f_lfp-2'),w=>w.gone('*').add('f0','Fe',330,280,'2+').add('f1','Fe',670,280,'2+').add('p','P',500,280)&&around(500,280,58,4,.8).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1]))],

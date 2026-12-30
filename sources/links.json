@@ -2410,5 +2410,91 @@
   "n": "Wikipedia: Octet rule",
   "q": "The octet rule is a rule of thumb in chemistry that describes the strong tendency for main-group elements to bond in such a way that each atom has eight electrons (an \"octet\") in its valence shell, giving it the same electronic configuration as a noble gas atom.",
   "u": "https://en.wikipedia.org/wiki/Octet_rule#:~:text=The%20octet%20rule%20is%20a%20rule,a%20noble%20gas%20atom"
+ },
+ "kitcolour": {
+  "n": "https://publikationen.bibliothek.kit.edu/1000186261/168687567, page 2",
+  "q": "color change during intercalation, with stage 1 (LiC6) appearing golden, stage 2 (LiC12) red, and stage 2L (LiC18) blue.",
+  "u": "https://publikationen.bibliothek.kit.edu/1000186261/168687567#page=2",
+  "p": 2
+ },
+ "kitopen": {
+  "n": "https://publikationen.bibliothek.kit.edu/1000186261/168687567, page 4",
+  "q": "Light microscope images of the graphite anode surfaces: a) pristine before building into the cell, b-l’) after cell opening and washing in DMC",
+  "u": "https://publikationen.bibliothek.kit.edu/1000186261/168687567#page=4",
+  "p": 4
+ },
+ "graphabs": {
+  "n": "https://arxiv.org/pdf/1407.1416, page 6",
+  "q": "This absorption results from interband transitions in the Dirac spectrum of graphene, which give a nearly constant optical conductivity ������ ≈ πe2/2h where e is the elemental charge and h Planck’s constant.",
+  "u": "https://arxiv.org/pdf/1407.1416#page=6",
+  "p": 6
+ },
+ "paulilight": {
+  "n": "https://arxiv.org/pdf/1407.1416, page 2",
+  "q": "This unusual property results from the unique band structure of the graphene layer; intercalation heavily dopes ultrathin graphite, shifting the Fermi level upward more than any other band engineering method15,19-24, suppressing interband optical transitions due to Pauli blocking thus increasing transmittance of light in the visible range.",
+  "u": "https://arxiv.org/pdf/1407.1416#page=2",
+  "p": 2
+ },
+ "limoist": {
+  "n": "https://www.osti.gov/pages/biblio/1210129-operando-nmr-xrd-study-chemically-synthesized-licx-oxidation-dry-room-environment",
+  "q": "There is minimal reactivity between LiC6 and N2, CO2 or O2; however, LiC6 reacts with moisture to form lithium (hydr)oxide.",
+  "u": "https://www.osti.gov/pages/biblio/1210129-operando-nmr-xrd-study-chemically-synthesized-licx-oxidation-dry-room-environment#:~:text=There%20is%20minimal%20reactivity%20between,to%20form%20lithium%20%28hydr%29oxide"
+ },
+ "liflam": {
+  "n": "Wikipedia: Lithium-ion battery",
+  "q": "Lithium-ion batteries can be a fire or explosion hazard as they contain flammable electrolytes.",
+  "u": "https://en.wikipedia.org/wiki/Lithium-ion_battery#:~:text=Lithium%2Dion%20batteries%20can%20be%20a%20fire,they%20contain%20flammable%20electrolytes"
+ },
+ "zengblock": {
+  "n": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf, page 4",
+  "q": "According to previous research, the Ef of graphene (0 eV) can be significantly changed by intercalation and generally shifted up to 1.5 eV for LiC6.30 When the photon energy is lower than 2Ef, it will block the interband optical transitions and cause changes in the optical absorption accordingly.",
+  "u": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf#page=4",
+  "p": 4
+ },
+ "zengdrude": {
+  "n": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf, page 7",
+  "q": "According to previous research results, the doping concentration is high to 1.7 × 1022 cm−3 for LiC6 and corresponds to Ef ≈ 1.5 eV,30,32 which is almost the highest doping at present.8 The increase of Ef leads to a decrease in interband optical transitions but an increase in intraband",
+  "u": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf#page=7",
+  "p": 7
+ },
+ "zengcarrier": {
+  "n": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf, page 7",
+  "q": "carrier density gradually increases, which upshifts the Ef of graphene.",
+  "u": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf#page=7",
+  "p": 7
+ },
+ "zeng18": {
+  "n": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf, page 3",
+  "q": "During Li intercalation stages, the reflectance of LiC18 shows a lower average reflectance than before Li intercalation, reducing from 17.8 to 8.7% at 0.8 μm, as the blue line described.",
+  "u": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf#page=3",
+  "p": 3
+ },
+ "zeng12": {
+  "n": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf, page 3",
+  "q": "The reflectance of LiC12 (red line) displays an enormous change between 5.1% at 0.58 μm and 32.6% at 0.83 μm, with a broad valley generated in the wavelength range of 0.45 to 0.6 μm.",
+  "u": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf#page=3",
+  "p": 3
+ },
+ "zeng6": {
+  "n": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf, page 3",
+  "q": "For full intercalation of LiC6 (yellow line), the reflectance is higher than before Li Intercalation in the whole visible spectrum, increasing from 17.8 to 50.7% at 0.8 μm.",
+  "u": "https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf#page=3",
+  "p": 3
+ },
+ "kitdrude": {
+  "n": "https://publikationen.bibliothek.kit.edu/1000186261/168687567, page 2",
+  "q": "The observed color change is well understood and results from the absorption of photons at speciﬁc wavelengths known as the Drude edge.",
+  "u": "https://publikationen.bibliothek.kit.edu/1000186261/168687567#page=2",
+  "p": 2
+ },
+ "plasmaref": {
+  "n": "Wikipedia: Drude model",
+  "q": "Light with angular frequency below the plasma frequency will be totally reflected.",
+  "u": "https://en.wikipedia.org/wiki/Drude_model#:~:text=Light%20with%20angular%20frequency%20below%20the,will%20be%20totally%20reflected"
+ },
+ "redenergy": {
+  "n": "Wikipedia: Photon energy",
+  "q": "The amount of energy is directly proportional to the photon's electromagnetic frequency and thus, equivalently, is inversely proportional to the wavelength.",
+  "u": "https://en.wikipedia.org/wiki/Photon_energy#:~:text=The%20amount%20of%20energy%20is%20directly,proportional%20to%20the%20wavelength"
  }
 }

@@ -6,8 +6,8 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.u{transform:translateY(-90px)}.j{transform:scaleY(5.5)}.d{transform:scaleY(.04)}}</style>
 <rect width="1000" height="480" fill="#24408f"/><rect y="430" width="1000" height="50" fill="#16255f"/>
 <rect class="o" x="60" y="200" width="124" height="218" rx="18" fill="#15151d" stroke="#fff" style="stroke:#fff"/><rect x="74" y="222" width="96" height="176" rx="6" fill="#0c1a55"/><rect class="d" x="74" y="222" width="96" height="176" rx="6" fill="#38c172"/><path d="M128 262L100 318H120L114 360 146 300H125Z" fill="#fff"/>
-<path class="o" d="M184 400H330" fill="none" style="stroke-width:14"/><path class="w" d="M184 400H330" fill="none" stroke="#a5ecff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
-<rect class="j" x="500" y="410" width="60" height="20" fill="#9aa3b5"/>
+<path class="o" d="M184 400H240Q256 400 256 412T272 424H492" fill="none" style="stroke-width:14"/><path class="w" d="M184 400H240Q256 400 256 412T272 424H492" fill="none" stroke="#a5ecff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+<rect class="j" x="500" y="410" width="60" height="20" fill="#9aa3b5"/><rect class="o" x="488" y="414" width="84" height="22" rx="4" fill="#6d7584"/>
 <path class="l" d="M940 410V320M924 410H956M924 320H956"/><text x="884" y="376" font-size="30" fill="#fff">1 m</text>
 <g class="u"><rect class="o" x="330" y="392" width="510" height="20" rx="4" fill="#ffd43b"/>
 <path class="t o" d="M390 186Q366 230 372 282L364 306 380 304 382 280Q380 232 402 200Z" fill="#7f8897"/>

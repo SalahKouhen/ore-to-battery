@@ -455,3 +455,18 @@ bothnuc | w:Chemical_bond | Electrons shared between two nuclei will be attracte
 twoorb | w:Atomic_orbital | two electrons may occupy a single orbital
 shell8 | w:Electron_shell | the second shell can hold up to eight electrons
 octtend | w:Octet_rule | the strong tendency for main-group elements to bond in such a way that each atom has eight electrons
+kitcolour | https://publikationen.bibliothek.kit.edu/1000186261/168687567 | with stage 1 (LiC6) appearing golden
+kitopen | https://publikationen.bibliothek.kit.edu/1000186261/168687567 | cell opening and washing in DMC
+graphabs | https://arxiv.org/pdf/1407.1416 | This absorption results from interband transitions
+paulilight | https://arxiv.org/pdf/1407.1416 | suppressing interband optical transitions due to Pauli blocking
+limoist | https://www.osti.gov/pages/biblio/1210129-operando-nmr-xrd-study-chemically-synthesized-licx-oxidation-dry-room-environment | LiC6 reacts with moisture
+liflam | w:Lithium-ion_battery | flammable electrolyte
+zengblock | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf | When the photon energy is lower than 2Ef, it will block
+zengdrude | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf | but an increase in intraband
+zengcarrier | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf | carrier density gradually increases, which upshifts
+zeng18 | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf | the reflectance of LiC18 shows a lower average reflectance
+zeng12 | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf | broad valley generated in the wavelength range
+zeng6 | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e7a.pdf | For full intercalation of LiC6
+kitdrude | https://publikationen.bibliothek.kit.edu/1000186261/168687567 | known as the Drude edge
+plasmaref | w:Drude model | Light with angular frequency below the plasma frequency will be totally reflected
+redenergy | w:Photon energy | directly proportional to the photon
