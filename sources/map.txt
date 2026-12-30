@@ -97,7 +97,7 @@ i_seal | 0 gasform | 1 gasform
 follow | 0 libovervolt | 1 ionopp | 2 zhangsep | 3 ionopp | 4 ~pic
 skin | 0 xufirst seiself | 1 seiself seigas | 2 seigas seico3 | 3 peledheal | 4 ~pic
 snap | 0 covpair | 1 antibond antioppose | 2 ecopen antioppose
-f_gold | 0 licolour kitcolour | 1 graphabs | 2 zengblock paulilight redenergy | 3 plasmaref zengdrude | 4 kitdrude zengcarrier plasmaref | 5 zeng18 zeng12 zeng6 | 6 kitopen limoist liflam | 7 seinm hair
+f_gold | 0 licolour kitcolour | 1 sheetbond sheetpi | 2 pihalf twoorb | 3 graphabs grapheneabs | 4 zengblock paulilight redenergy | 5 plasmaref zengdrude | 6 kitdrude zengcarrier plasmaref | 7 zeng18 zeng12 zeng6 | 8 kitopen limoist liflam | 9 seinm hair
 stop | 0 peledlayer seipassiv | 1 peledtunnel | 2 seipassiv | 3 zhuskin peledlayer | 4 ~pic
 hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt voltjc | 3 libovervolt | 4 ~pic
 lift | 0 coulnum | 1 phonemah ahcoul | 2 voltjc phonemah lib42 | 3 applej | 4 applej elemass
@@ -213,3 +213,4 @@ i_heavy | 0 cokercrack | 1 cokercrack petcoke
 x_graph | 0 carbsub
 p.dipole | = phdipole
 x_hf | 0 xuwater hffumes | 1 hfdeep hfpain | 2 hfcalcium hfheart
+n.wy | = leadshare evshare

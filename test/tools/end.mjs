@@ -8,7 +8,7 @@ await click('gtrips');X('the map opens',await P()==='g_map-0');X('its button say
 await click('gbatt');X('the battery opens',await P()==='b_full-0');if(O)await b.shot(O+'/end-bat.png');await click('vnext');X('back on the last page',await P()==='g_tend-1');
 await click('gbatt');await T(`move(-1)`);await b.wait(500);X('back arrow returns too',await P()==='g_tend-1');X('timeline untouched',n0===await T('hist.length+","+at'));
 X('button',await T(`document.getElementById('gnext').textContent`)==='Start again');await click('gnext');X('Start again: the title slide',await P()==='intro0');X('everything still unlocked',await T('max')===11);
-await click('ts');X('then the contents',await P()==='intro1');await click('istart');X('then the first globe question, unanswered',await P()==='g_li-0'&&!await T('V.g.hit'));
+await click('ts');X('then the contents',await P()==='intro1');await click('istart');X('then what the game is about',await P()==='intro2');await click('istart');X('then the first globe question, unanswered',await P()==='g_li-0'&&!await T('V.g.hit'));
 await T(`document.getElementById('gskip').click()`);await b.wait(900);X('then the sorting, with nothing placed',await P()==='shop0'&&await T('Object.keys(placed).length')===0);
 X('all 11 workshops can be opened',await T(`load(9);s`)===9);X('still unlocked in the save',JSON.parse(await T(`localStorage.getItem(KEY)`)).max===11);
 X('no errors',!b.errs.length);console.log(b.errs,bad?bad+' BAD':'ALL FINE');await b.close();process.exit()

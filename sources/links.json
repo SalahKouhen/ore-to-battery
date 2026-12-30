@@ -2496,5 +2496,36 @@
   "n": "Wikipedia: Photon energy",
   "q": "The amount of energy is directly proportional to the photon's electromagnetic frequency and thus, equivalently, is inversely proportional to the wavelength.",
   "u": "https://en.wikipedia.org/wiki/Photon_energy#:~:text=The%20amount%20of%20energy%20is%20directly,proportional%20to%20the%20wavelength"
+ },
+ "leadshare": {
+  "n": "https://www.bestmag.co.uk/lead-batteries-set-to-retain-30-market-share/",
+  "q": "Lead-acid retains a market share of over 30%, he said.",
+  "u": "https://www.bestmag.co.uk/lead-batteries-set-to-retain-30-market-share/#:~:text=Lead%2Dacid%20retains%20a%20market%20share%20of%20over"
+ },
+ "evshare": {
+  "n": "https://iea.blob.core.windows.net/assets/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf, page 92",
+  "q": "Electric vehicles (EVs) remained the primary source of global battery deployment, accounting for more than 70% of the total in 2025, slightly down from almost 80% in 2024.",
+  "u": "https://iea.blob.core.windows.net/assets/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf#page=92",
+  "p": 92
+ },
+ "sheetbond": {
+  "n": "Wikipedia: Graphene",
+  "q": "In a graphene sheet, each atom is connected to its three nearest carbon neighbors by σ-bonds, and a delocalized π-bond, which contributes to a valence band that extends over the whole sheet.",
+  "u": "https://en.wikipedia.org/wiki/Graphene#:~:text=In%20a%20graphene%20sheet%2C%20each%20atom,over%20the%20whole%20sheet"
+ },
+ "sheetpi": {
+  "n": "Wikipedia: Graphene",
+  "q": "In a graphene sheet, each atom is connected to its three nearest carbon neighbors by σ-bonds, and a delocalized π-bond, which contributes to a valence band that extends over the whole sheet.",
+  "u": "https://en.wikipedia.org/wiki/Graphene#:~:text=In%20a%20graphene%20sheet%2C%20each%20atom,over%20the%20whole%20sheet"
+ },
+ "pihalf": {
+  "n": "Wikipedia: Graphene",
+  "q": "These orbitals hybridize together to form two half-filled bands of free-moving electrons, π, and π∗, which are responsible for most of graphene's notable electronic properties.",
+  "u": "https://en.wikipedia.org/wiki/Graphene#:~:text=These%20orbitals%20hybridize%20together%20to%20form,graphene%27s%20notable%20electronic%20properties"
+ },
+ "grapheneabs": {
+  "n": "Wikipedia: Graphene",
+  "q": "Graphene exhibits unique optical properties, showing unexpectedly high opacity for an atomic monolayer in vacuum, absorbing approximately πα ≈ 2.3% of light from visible to infrared wavelengths,[5][6][113] where α is the fine-structure constant.",
+  "u": "https://en.wikipedia.org/wiki/Graphene#:~:text=Graphene%20exhibits%20unique%20optical%20properties%2C%20showing,is%20the%20fine%2Dstructure%20constant"
  }
 }

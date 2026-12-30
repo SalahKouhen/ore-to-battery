@@ -4329,5 +4329,59 @@
   "alts": [
    "The amount of energy is directly proportional to the photon's electromagnetic frequency and thus, equivalently, is inversely proportional to the wavelength."
   ]
+ },
+ "leadshare": {
+  "key": "https://www.bestmag.co.uk/lead-batteries-set-to-retain-30-market-share/",
+  "url": "https://www.bestmag.co.uk/lead-batteries-set-to-retain-30-market-share/",
+  "quote": "Lead-acid retains a market share of over 30%, he said.",
+  "n": 1,
+  "alts": [
+   "Lead-acid retains a market share of over 30%, he said."
+  ]
+ },
+ "evshare": {
+  "key": "https://iea.blob.core.windows.net/assets/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf",
+  "url": "https://iea.blob.core.windows.net/assets/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf",
+  "quote": "Electric vehicles (EVs) remained the primary source of global battery deployment, accounting for more than 70% of the total in 2025, slightly down from almost 80% in 2024.",
+  "n": 1,
+  "alts": [
+   "Electric vehicles (EVs) remained the primary source of global battery deployment, accounting for more than 70% of the total in 2025, slightly down from almost 80% in 2024."
+  ]
+ },
+ "sheetbond": {
+  "key": "w:Graphene",
+  "url": "https://en.wikipedia.org/wiki/Graphene",
+  "quote": "In a graphene sheet, each atom is connected to its three nearest carbon neighbors by σ-bonds, and a delocalized π-bond, which contributes to a valence band that extends over the whole sheet.",
+  "n": 1,
+  "alts": [
+   "In a graphene sheet, each atom is connected to its three nearest carbon neighbors by σ-bonds, and a delocalized π-bond, which contributes to a valence band that extends over the whole sheet."
+  ]
+ },
+ "sheetpi": {
+  "key": "w:Graphene",
+  "url": "https://en.wikipedia.org/wiki/Graphene",
+  "quote": "In a graphene sheet, each atom is connected to its three nearest carbon neighbors by σ-bonds, and a delocalized π-bond, which contributes to a valence band that extends over the whole sheet.",
+  "n": 1,
+  "alts": [
+   "In a graphene sheet, each atom is connected to its three nearest carbon neighbors by σ-bonds, and a delocalized π-bond, which contributes to a valence band that extends over the whole sheet."
+  ]
+ },
+ "pihalf": {
+  "key": "w:Graphene",
+  "url": "https://en.wikipedia.org/wiki/Graphene",
+  "quote": "These orbitals hybridize together to form two half-filled bands of free-moving electrons, π, and π∗, which are responsible for most of graphene's notable electronic properties.",
+  "n": 1,
+  "alts": [
+   "These orbitals hybridize together to form two half-filled bands of free-moving electrons, π, and π∗, which are responsible for most of graphene's notable electronic properties."
+  ]
+ },
+ "grapheneabs": {
+  "key": "w:Graphene",
+  "url": "https://en.wikipedia.org/wiki/Graphene",
+  "quote": "Graphene exhibits unique optical properties, showing unexpectedly high opacity for an atomic monolayer in vacuum, absorbing approximately πα ≈ 2.3% of light from visible to infrared wavelengths,[5][6][113] where α is the fine-structure constant.",
+  "n": 1,
+  "alts": [
+   "Graphene exhibits unique optical properties, showing unexpectedly high opacity for an atomic monolayer in vacuum, absorbing approximately πα ≈ 2.3% of light from visible to infrared wavelengths,[5][6][113] where α is the fine-structure constant."
+  ]
  }
 }

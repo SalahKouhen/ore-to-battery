@@ -26,7 +26,7 @@ const src=id=>{if(/-[qz]$/.test(id))return'<p class="soft">A title. The facts an
 const unsourced=id=>(refs(id)||[]).some(x=>x[0]==='?');
 const card=id=>{const e=E[id]||{};return`<div class="dt ${has(id)?'ed':e.ok?'ok':''}" data-id="${esc(id)}"><h4>${esc(kind(id))}</h4><textarea class="tx" rows="2" placeholder="Empty: nothing is shown in the game" aria-label="${esc(kind(id))}">${esc(val(id))}</textarea>${src(id)}<div><label><input type="checkbox" class="ck" ${e.ok?'checked':''}> Checked</label>${has(id)?'<button class="rs">Put the old text back</button>':''}<button class="nt">${e.note?'Note':'Add a note'}</button>${view==='all'?'<button class="gt">Show it in the game</button>':''}</div><textarea class="no" rows="1" placeholder="Note for Claude" aria-label="Note for Claude" ${e.note?'':'hidden'}>${esc(e.note||'')}</textarea>${(e.done||[]).map(d=>`<p class="dn"><b>Done.</b> You wrote: “${esc(d[0])}”${d[1]?`<br>Claude: ${esc(d[1])}`:''}</p>`).join('')}</div>`};
 function onScreen(){const L=[];const lab=(id,b)=>{const w=worldAt(id,b);const raw=Object.keys(LBL).filter(l=>LBL[l].has(id+'-'+b)&&(Object.values(w.t).some(t=>t[0]===(LAB[l]??l))||Object.values(w.z).some(z=>z[5]===(LAB[l]??l))));return raw.map(l=>'L:'+l)};
- if(intro)return Object.keys(INTRO).filter(k=>/^t/.test(k)!==!!intro.p).map(k=>'n.'+k);
+ if(intro)return Object.keys(INTRO).filter(k=>(/^t/.test(k)?0:/^w/.test(k)?2:1)===intro.p).map(k=>'n.'+k);
  if(V){const id=V.k==='made'?null:cid();if(V.k==='made')return[`s${V.s??s}.out`];
   if(V.k==='geo'&&isMap())return V.g.pt?['u.at_'+V.g.pt,...(!mapPic(V.g.pt).trip?(OREPIC[MPIC[V.g.pt]]||[]).map(o=>'p.'+o.k):[])]:['g_map-q','g_map-0',...mapNow().dots.map(p=>'u.at_'+p)];if(V.k==='geo')return[id+'-q',id+'-'+V.b,...(!V.b&&gOf().hint?['h.'+gOf().k,'m.wrong','m.sea',...(gOf().trip?[]:['m.yes'])]:[]),...(!gOf().trip&&V.b===1?(OREPIC[gOf().k]||[]).map(o=>'p.'+o.k):[])];if(V.k==='quiz')return V.rev?[id+(SC[id].qz?'-z':'-q'),id+'-a',...lab(id,'a')]:[id+(SC[id].qz?'-z':'-q')];
   if(hint())return[id+'-q'];if(isBat())return[id+'-q',id+'-'+V.b,'u.bh','u.bc','u.bo','u.bnext'];L.push(id+'-q');L.push(id+'-'+V.b,...(SPIC[id+'-'+V.b]?['p.'+SPIC[id+'-'+V.b].k]:[]),...lab(id,V.b));return L}
@@ -49,7 +49,7 @@ D.addEventListener('change',e=>{if(e.target.matches('.rmc')){const r=e.target.cl
 D.addEventListener('click',e=>{const c=e.target.closest('.dt'),id=c?.dataset.id;if(e.target.matches('.rs')){keep(id,{text:null});live();c.outerHTML=card(id);stat()}if(e.target.matches('.nt')){const n=c.querySelector('.no');n.hidden=false;n.focus()}if(e.target.matches('.gt'))go(id)});
 
 /* jump to where a text is shown */
-function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n\.t/.test(id)?0:1,0,()=>openGeo(0,1));tab('now');return}if(V){V.then=V.ret=null;closeV()}if(id.startsWith('L:'))id=[...LBL[id.slice(2)]][0];
+function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n\.t/.test(id)?0:/^n\.w/.test(id)?2:1,0,()=>openGeo(0,1));tab('now');return}if(V){V.then=V.ret=null;closeV()}if(id.startsWith('L:'))id=[...LBL[id.slice(2)]][0];
  if(m=/^s(\d+)\.out$/.exec(id)){load(+m[1],1);if(V){V.then=null;closeV()}lastList=Object.keys(SCENES).filter(k=>k.split(':')[0]===m[1]).flatMap(scenesFor);open_({k:'made',list:lastList,side:1})}
  else if(m=/^s(\d+)\.(?:(\d+)\.(\w+))?/.exec(id)){load(+m[1],1);if(m[2]!==undefined){const x=st(),n=+m[2]+(m[3]==='say'?1:0);for(let j=0;j<n;j++)if(x.steps[j].d)placed[x.steps[j].d]=1;i=n;if(s===9&&n)ion.fill(1);if(m[3]==='say')say(x.steps[n-1].say);draw()}}
  else if(/^[hm]\./.test(id)){const k=id.slice(2),m=id[0]==='m';go('g_'+(m?'li':k)+'-0');if(k==='yes'){V.g.hit=gOf().c;V.g.msg=yes()}else{V.g.bad=1;V.g.miss=k==='sea'?'':gOf().c==='China'?'India':'China';V.g.msg=wrong()}paintGeo();return}
@@ -59,7 +59,7 @@ function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n
  tab('now')}
 D.where=r=>[...new Set(Object.keys(LBL).filter(l=>r.test(l)).flatMap(l=>[...LBL[l]]))];D.go=go;const tab=v=>{view=v;$('dnow').setAttribute('aria-pressed',v==='now');$('dall').setAttribute('aria-pressed',v==='all');$('dfi').hidden=v==='now';paint();D.scrollTop=0};
 /* read what is on the screen now */
-const aloud=()=>intro?readOut(intro.p?[INTRO.head]:[INTRO.title]):V?speak():readShop();
+const aloud=()=>intro?readOut(introSay()):V?speak():readShop();
 $('dnow').onclick=()=>tab('now');$('dall').onclick=()=>tab('all');$('dq').oninput=paint;$('dsnd').onclick=()=>{sound=!sound;$('dsnd').textContent=sound?'Sound on':'Sound off';$('dsnd').setAttribute('aria-pressed',sound);sound?aloud():hush()};
 /* the game without the debug panel, and back again at the same place */
 {const B=document.createElement('button');B.id='dback';B.textContent='Back to debug';B.hidden=true;document.body.append(B);let was_=false;

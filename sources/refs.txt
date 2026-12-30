@@ -470,3 +470,9 @@ zeng6 | https://laserspec.sxu.edu.cn/docs/2023-12/41f5c06542fa4bc895d556c41d023e
 kitdrude | https://publikationen.bibliothek.kit.edu/1000186261/168687567 | known as the Drude edge
 plasmaref | w:Drude model | Light with angular frequency below the plasma frequency will be totally reflected
 redenergy | w:Photon energy | directly proportional to the photon
+leadshare | https://www.bestmag.co.uk/lead-batteries-set-to-retain-30-market-share/ | Lead-acid retains a market share of over 30%
+evshare | https://iea.blob.core.windows.net/assets/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf | accounting for more than 70% of the total in 2025
+sheetbond | w:Graphene | each atom is connected to its three nearest carbon neighbors
+sheetpi | w:Graphene | a valence band that extends over the whole sheet
+pihalf | w:Graphene | two half-filled bands of free-moving electrons
+grapheneabs | w:Graphene | of light from visible to infrared wavelengths

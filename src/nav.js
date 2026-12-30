@@ -1,7 +1,7 @@
 /* ---------- back and forward through one timeline of the whole game ---------- */
 /* hist: every state the player has been in, in the order of the game; at: the one on show.
    An entry holds the workshop (s stage, i step, p what has been placed and in which order, e lithium ions, o order of the steps)
-   and the page over it (k kind, l list, n and b place in it, t what comes after). Section s=-3 title, -2 contents, -1 globe, 0 to 11 workshops.
+   and the page over it (k kind, l list, n and b place in it, t what comes after). Section s=-3 title, -2 contents and (b 1) what the game is about, -1 globe, 0 to 11 workshops.
    Going back really puts the game back in that state. Doing the same again walks along the timeline; doing something else
    replaces what came after it in that workshop. Ingredient cards and replays (V.side) are detours and are not on it. */
 let hist=[],at=-1;
@@ -13,7 +13,7 @@ const GLOBE={s:-1,i:0,p:[],e:NIL,o:0};
 const ek=e=>e?JSON.stringify([e.s,e.i,e.p,e.e,e.o,e.k,e.l,e.n,e.b,e.t]):'';
 const shopNow=()=>({s,i,p:Object.entries(placed),e:ion,o:BASE[s]?S[s].steps.map(a=>a.d):0});
 /* the state on show, or null in between two states and on detours */
-function nowAt(){if(intro)return intro.real?ent({...GLOBE,s:intro.p?-2:-3},intro.p?'c':'t',0,0,0):null;
+function nowAt(){if(intro)return intro.real?ent({...GLOBE,s:intro.p?-2:-3},intro.p?'c':'t',0,0,intro.p>1?1:0):null;
  if(!V)return done()||step()?.u?null:ent(shopNow(),'shop',0,0,0);
  if(V.side||V.k==='card')return null;
  const g=V.k==='geo'&&!gOf().trip,e=ent(g?GLOBE:shopNow(),V.k,V.list||0,V.n,V.b,V.t);if(V.k==='geo'&&V.g?.hit)e.h=1;return e}
@@ -34,7 +34,7 @@ function synth(n,order){const o=[],pages=(w,k,l,t)=>l.forEach((id,q)=>(k==='quiz
 function fill(n){for(let q=-1;q<n;q++)if(!hist.some(h=>h.s===q)){const j=hist.findIndex(h=>h.s>q);hist.splice(j<0?hist.length:j,0,...synth(q))}}
 /* the pages of a workshop's fun fact; they are not on the timeline */
 const factPages=n=>factsFor(n).flatMap((id,q,l)=>SC[id].b.map((_,b)=>({k:'sc',l,n:q,b})));
-const START=()=>[ent({...GLOBE,s:-3},'t',0,0,0),ent({...GLOBE,s:-2},'c',0,0,0)];
+const START=()=>[ent({...GLOBE,s:-3},'t',0,0,0),ent({...GLOBE,s:-2},'c',0,0,0),ent({...GLOBE,s:-2},'c',0,0,1)];
 const okE=e=>e&&typeof e==='object'&&Array.isArray(e.p)&&e.s>=-1&&e.s<S.length&&['shop','sc','quiz','made','geo'].includes(e.k)&&(e.k==='shop'||Array.isArray(e.l)&&e.l.every(x=>SC[x])&&(e.k==='made'||e.n<e.l.length&&e.b<SC[e.l[e.n]].b.length))&&(e.s<0||e.i<=(S[e.s].steps?.length||0));
 /* games saved while there were 12 workshops (no v): coating the foils was the 8th, and is now the end of the 6th and 7th. A workshop that was finished gets its new pages */
 function upgrade(o){return factSave(oilSave(coatSave(o)))}
@@ -59,7 +59,7 @@ function readHist(h){h=Array.isArray(h)?h:[];if(typeof h[0]==='string'){const sc
  return[...START(),...h]}
 /* put the game into the state of entry j */
 function show(j){const e=hist[j];shut();hideIntro();halt();at=j;
- if(e.s<-1){openIntro(e.k==='c'?1:0,1);return}
+ if(e.s<-1){openIntro(e.k==='c'?1+e.b:0,1);save();return}
  held=null;s=Math.max(e.s,0);i=e.i;placed=Object.fromEntries(e.p);ion=e.e?[...e.e]:[...NIL];if(e.o)S[s].steps.forEach((a,q)=>a.d=e.o[q]);draw();
  const x=st(),p=e.p[e.p.length-1];say(x.bins?(p?yesSay(p[0]):SAY0):i?x.steps[i-1].say:'');save();
  if(e.k==='shop'){arrows();readShop();return}

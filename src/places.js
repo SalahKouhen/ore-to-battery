@@ -57,7 +57,8 @@ l1:tx('n.l1'),
 l2:tx('n.l2'),
 l3:tx('n.l3'),
 l4:tx('n.l4'),
-l5:tx('n.l5'),go:tx('n.go')};
+l5:tx('n.l5'),go:tx('n.go'),
+wt:tx('n.wt'),wy:tx('n.wy'),wc:tx('n.wc'),wl:tx('n.wl'),wm:tx('n.wm'),wb:tx('n.wb'),wd:tx('n.wd')};
 const INTROPIC=[['rock','#cbd8c4','#f3c9de'],['roll','#d07a43'],['pile','#565a63'],['can'],['lamp']];
 /* what the globe says after a tap; * is the country */
 const GMSG={wrong:tx('m.wrong'),sea:tx('m.sea'),yes:tx('m.yes')};
@@ -134,7 +135,7 @@ SC.b_full={id:'b_full',q:tx('b_full-q'),bare:1,b:[[tx('b_full-0'),null]]};
 SPIC['f_dug-0']={k:'c_o',cap:tx('p.c_o'),alt:'A dark grey, shiny lump of graphite',by:'Robert M. Lavinsky, CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg'};
 ruin('x_graph',w=>{w.add('s0','sheet',500,430).add('s1','short',330,330);seqN(9).forEach(i=>w.add('c'+i,'C',120+i*95,90+(i*67)%130,'',[300+i*50,330]));w.jig('c*',6)});
 SPIC['f_gold-0']={fit:1,k:'gold_discs',cap:tx('p.gold_discs'),alt:'Six round discs of graphite: grey, blue-grey, plum, orange, gold and bright gold',by:'Bolsinger and others 2025, CC BY 4.0, cropped, labels added',from:'Advanced Energy and Sustainability Research',url:'https://doi.org/10.1002/aesr.202500181'};
-SPIC['f_gold-6']={fit:1,k:'gold_grains',cap:tx('p.gold_grains'),alt:'Grains of graphite under a microscope: grey, then blue and pink, then pink, then gold',by:'Bolsinger and others 2025, CC BY 4.0, cropped, labels added',from:'Advanced Energy and Sustainability Research',url:'https://doi.org/10.1002/aesr.202500181'};
+SPIC['f_gold-8']={fit:1,k:'gold_grains',cap:tx('p.gold_grains'),alt:'Grains of graphite under a microscope: grey, then blue and pink, then pink, then gold',by:'Bolsinger and others 2025, CC BY 4.0, cropped, labels added',from:'Advanced Energy and Sustainability Research',url:'https://doi.org/10.1002/aesr.202500181'};
 SPIC['glow-2']={k:'dipole',fit:1,clip:'inset(4.4% 0 0 0)',pre:'Animation',cap:tx('p.dipole'),alt:'Glowing green rings spreading out from two small dots',by:'Jacopo Bertolotti, CC0, cropped',url:'https://commons.wikimedia.org/wiki/File:Electric_dipole_radiation.gif'};
 /* salty water put into the cell */
 SC.x_hf={id:'x_hf',q:tx('x_hf-q'),b:[
