@@ -19,7 +19,7 @@ function nowAt(){if(intro)return intro.real?ent({...GLOBE,s:intro.p?-2:-3},intro
  const g=V.k==='geo'&&!gOf().trip,e=ent(g?GLOBE:shopNow(),V.k,V.list||0,V.n,V.b,V.t);if(V.k==='geo'&&V.g?.hit)e.h=1;return e}
 const settledAt=()=>{const e=nowAt();return!!e&&ek(e)===ek(hist[at])};
 function record(){if(TV)return;const e=nowAt();if(!e)return;const k=ek(e);
- if(ek(hist[at])===k){if(e.h)hist[at].h=1;return}
+ if(ek(hist[at])===k){if(e.h&&!hist[at].h){hist[at].h=1;save()}return}
  let j=ek(hist[at+1])===k?at+1:hist.findIndex(h=>ek(h)===k);
  if(j<0){hist=hist.filter((h,q)=>q<=at||h.s!==e.s);j=at+1;hist.splice(j,0,e)}at=j;save()}
 /* a stage as it goes when played straight through */

@@ -93,7 +93,7 @@ def send():
     o=mac('rm -rf /tmp/otb && mkdir /tmp/otb && cd /tmp/otb && tar xf - && D=~/ore-to-battery-tv/debug && mv refs.txt map.txt refs.json map.json links.json $D/sources/ && mv * $D/src/ && md5 -q $D/src/debug.html; curl -s -o /dev/null -w "%{http_code}" localhost:8770/',b).decode().split()
     print('  on the Mac:','same file' if o[0]==hashlib.md5(open('src/debug.html','rb').read()).hexdigest() else 'DIFFERENT FILE','| server',o[1],'| edits saved in',J)
 TESTS={**{f'play{k}':(['node','play.mjs',str(k)],'ALL PASSED') for k in range(6)},'overlap':(['node','overlap.mjs'],'22 overlaps'),'saves':(['node','saves.mjs'],'ALL SAVES FINE'),
- 'letgo':(['node','letgo.mjs'],'ALL FINE'),'end':(['node','end.mjs',TMP],'ALL FINE'),'water':(['node','water.mjs',TMP],'ALL FINE'),'plan':(['node','plan.mjs',TMP],''),
+ 'resume':(['node','resume.mjs'],'ALL FINE'),'letgo':(['node','letgo.mjs'],'ALL FINE'),'end':(['node','end.mjs',TMP],'ALL FINE'),'water':(['node','water.mjs',TMP],'ALL FINE'),'plan':(['node','plan.mjs',TMP],''),
  'voice':(['node','voice.mjs',TMP],'ALL FINE'),'phone':(['node','test.mjs',TMP],'ALL FINE'),'tv':(['node','tvtest.mjs',TMP],'ALL FINE'),
  'remove':(['node','remove.mjs'],'ALL FINE'),**{f'timeline{k}':(['node','timeline.mjs',str(k)],'ALL RIGHT') for k in(1,2,3,4)}}
 def test(*names):

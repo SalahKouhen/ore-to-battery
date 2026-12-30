@@ -1,7 +1,8 @@
 /* ---------- state ---------- */
 let s=0,max=0,i=0,placed={},ion=Array(8).fill(0),kv=0,sel=null,timer=0,anim=0,drag=null;
 const KEY=MODE==='play'?'ore-to-battery-2':'ore-to-battery-debug-2',st=()=>S[s],step=()=>st().steps?.[i];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:3,s,max,missed,geo,hist}))}catch{}};
+/* here: the page on show, so that a game that is closed opens at the same page again */
+const saved=()=>({v:3,s,max,missed,geo,hist,here:hist[at]}),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved()))}catch{}};
 /* shows a line in the workshop and reads it, if it is recorded. parts: the recorded lines it is made of. Gives the time the reading takes */
 const say=(m,bad,parts)=>{$('say').innerHTML=rich(m);$('say').className=bad?'bad':'';return V?0:readOut(parts||[m])};
 /* ---------- workshop scenes ---------- */
