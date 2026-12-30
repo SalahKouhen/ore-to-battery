@@ -4065,5 +4065,58 @@
    "A typical human eye will respond to wavelengths from about 380 to about 750 nanometers.",
    "Limits of the eye's overall range of sensitivity extends from about 310 to 1,050 nanometers"
   ]
+ },
+ "coulnum": {
+  "key": "w:Coulomb",
+  "url": "https://en.wikipedia.org/wiki/Coulomb",
+  "quote": "One coulomb is about 6.241509 × 10^18 elementary charges, so that many electrons.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "phonemah": {
+  "key": "w:Samsung_Galaxy_S24",
+  "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+  "quote": "The Galaxy S24, S24+, S24 Ultra, and S24 FE contain internal 4,000 mAh, 4,900 mAh, 5,000 mAh, and 4,700 mAh Li-ion batteries respectively.",
+  "n": 1,
+  "alts": [
+   "The Galaxy S24, S24+, S24 Ultra, and S24 FE contain internal 4,000 mAh, 4,900 mAh, 5,000 mAh, and 4,700 mAh Li-ion batteries respectively."
+  ]
+ },
+ "ahcoul": {
+  "key": "w:Ampere-hour",
+  "url": "https://en.wikipedia.org/wiki/Ampere-hour",
+  "quote": "Thus 1 A⋅h equals 3600 A⋅s or 3.6 kC (kilocoulombs).",
+  "n": 1,
+  "alts": [
+   "Thus 1 A⋅h equals 3600 A⋅s or 3.6 kC (kilocoulombs)."
+  ]
+ },
+ "voltjc": {
+  "key": "w:Volt",
+  "url": "https://en.wikipedia.org/wiki/Volt",
+  "quote": "It can also be expressed as amperes times ohms (current times resistance, Ohm's law), webers per second (magnetic flux per time), watts per ampere (power per current), or joules per coulomb (energy per charge), which is also equivalent to electronvolts per elementary charge:",
+  "n": 1,
+  "alts": [
+   "It can also be expressed as amperes times ohms (current times resistance, Ohm's law), webers per second (magnetic flux per time), watts per ampere (power per current), or joules per coulomb (energy per charge), which is also equivalent to electronvolts per elementary charge:"
+  ]
+ },
+ "applej": {
+  "key": "w:Joule",
+  "url": "https://en.wikipedia.org/wiki/Joule",
+  "quote": "The energy required to lift an apple up 1 m, assuming the apple has a mass of 101.97 g.",
+  "n": 1,
+  "alts": [
+   "The energy required to lift an apple up 1 m, assuming the apple has a mass of 101.97 g."
+  ]
+ },
+ "elemass": {
+  "key": "w:African_bush_elephant",
+  "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+  "quote": "Under optimal conditions where individuals are capable of reaching full growth potential, fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t (6.6 short tons) on average (with 90% of fully grown males under optimal conditions being between 3.04–3.36 m (10.0–11.0 ft) and 5.2–6.9 t (5.7–7.6 short tons)).",
+  "n": 1,
+  "alts": [
+   "Under optimal conditions where individuals are capable of reaching full growth potential, fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t (6.6 short tons) on average (with 90% of fully grown males under optimal conditions being between 3.04–3.36 m (10.0–11.0 ft) and 5.2–6.9 t (5.7–7.6 short tons))."
+  ]
  }
 }

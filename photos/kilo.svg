@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480"><style>
+.o{stroke:#15151d;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}text{font-family:Rubik,Arial,sans-serif;font-weight:700;text-anchor:middle}
+@keyframes u{0%,12%{transform:translateY(0)}48%,80%{transform:translateY(-240px)}100%{transform:translateY(0)}}
+.u{animation:u 6s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.u{animation:none;transform:translateY(-240px)}}</style>
+<rect width="1000" height="480" fill="#24408f"/><rect y="430" width="1000" height="50" fill="#16255f"/>
+<path class="l" d="M690 430V190M670 430H710M670 190H710"/><text x="800" y="308" font-size="40" fill="#fff">1 metre</text>
+<path class="l" stroke-dasharray="4 14" d="M380 190H660"/>
+<g class="u"><path class="o" d="M448 322Q448 276 500 276T552 322" fill="none" style="stroke-width:16"/><path class="o" d="M424 322H576L600 430H400Z" fill="#c9d0da"/><text x="500" y="392" font-size="44" fill="#15151d">1 kg</text></g>
+</svg>

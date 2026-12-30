@@ -110,6 +110,8 @@ SC.hall.b.push([tx('hall-5'),null],
  [tx('hall-6'),
  w=>{w.gone('*').noarr('u').noz('n').noz('c');[0,1,2,3].forEach(j=>w.add('b'+j,'Al',230+(j%2)*84,230+(j>>1)*84));[0,1,2].forEach(j=>w.add('d'+j,'CO2',700,170+j*105));w.txt('a','4 aluminium',272,410).txt('b','3 carbon dioxide',700,470)}]);
 SPIC['hall-5']={fit:1,k:'kettle',cap:'',alt:'A cartoon person sits waiting beside a steaming kettle while the hands of the clock on the wall spin round'};
+SPIC['lift-3']={fit:1,k:'kilo',cap:'',alt:'A one kilogram weight is lifted by one metre'};
+SPIC['lift-4']={fit:1,k:'elephant',cap:'',alt:'A phone battery runs empty while it lifts an elephant of 6,000 kilograms by one metre'};
 SPIC['i_mill-0']={fit:1,k:'mill',cap:'',alt:'A drum with a spinning rotor inside, and grains tumbling between the two'};
 /* the question round asks this instead of the title */
 SC.grap.qz=tx('grap-z');SC.f_drum.qz=tx('f_drum-z');

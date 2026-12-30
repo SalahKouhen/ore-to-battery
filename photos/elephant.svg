@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480"><style>
+.o{stroke:#15151d;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.l{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}text{font-family:Rubik,Arial,sans-serif;font-weight:700;text-anchor:middle}
+@keyframes u{0%,8%{transform:translateY(0)}62%,100%{transform:translateY(-90px)}}@keyframes d{0%,8%{transform:scaleY(1)}62%,100%{transform:scaleY(.04)}}@keyframes w{0%,8%{stroke-dashoffset:0}62%,100%{stroke-dashoffset:-400}}
+@keyframes t{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}@keyframes e{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}@keyframes j{0%,8%{transform:scaleY(1)}62%,100%{transform:scaleY(5.5)}}
+.u{animation:u 9s ease-in-out infinite}.d{animation:d 9s ease-in-out infinite;transform-origin:0 398px}.w{animation:w 9s ease-in-out infinite}.t{animation:t 2.6s ease-in-out infinite;transform-origin:386px 190px}.e{animation:e 3.4s ease-in-out infinite;transform-origin:672px 170px}.j{animation:j 9s ease-in-out infinite;transform-origin:0 430px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.u{transform:translateY(-90px)}.j{transform:scaleY(5.5)}.d{transform:scaleY(.04)}}</style>
+<rect width="1000" height="480" fill="#24408f"/><rect y="430" width="1000" height="50" fill="#16255f"/>
+<rect class="o" x="60" y="200" width="124" height="218" rx="18" fill="#15151d" stroke="#fff" style="stroke:#fff"/><rect x="74" y="222" width="96" height="176" rx="6" fill="#0c1a55"/><rect class="d" x="74" y="222" width="96" height="176" rx="6" fill="#38c172"/><path d="M128 262L100 318H120L114 360 146 300H125Z" fill="#fff"/>
+<path class="o" d="M184 400H330" fill="none" style="stroke-width:14"/><path class="w" d="M184 400H330" fill="none" stroke="#a5ecff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+<rect class="j" x="500" y="410" width="60" height="20" fill="#9aa3b5"/>
+<path class="l" d="M940 410V320M924 410H956M924 320H956"/><text x="884" y="376" font-size="30" fill="#fff">1 m</text>
+<g class="u"><rect class="o" x="330" y="392" width="510" height="20" rx="4" fill="#ffd43b"/>
+<path class="t o" d="M390 186Q366 230 372 282L364 306 380 304 382 280Q380 232 402 200Z" fill="#7f8897"/>
+<g fill="#6d7584"><path class="o" d="M452 260H508V390H452Z"/><path class="o" d="M604 260H658V390H604Z"/></g>
+<path class="o" d="M384 390V200Q388 120 480 112 580 92 650 128L700 200 690 290 664 300V390H606V304Q540 316 446 300V390Z" fill="#8d97a7"/>
+<path class="o" d="M640 130Q700 92 748 128 780 154 780 206 782 270 792 312 800 342 822 330L834 348Q800 374 772 344 748 312 744 262 700 262 676 232Z" fill="#8d97a7"/>
+<path class="o" d="M742 240Q784 262 818 236 794 284 738 262Z" fill="#fff6e0"/>
+<path class="e o" d="M672 128Q604 118 602 178 604 244 652 262 690 236 690 180Z" fill="#a5aebd"/>
+<circle cx="734" cy="172" r="7" fill="#15151d"/><g fill="#e8e2d0"><path d="M392 388v-10h12v10zM410 388v-10h12v10zM428 388v-10h12v10zM612 388v-10h12v10zM630 388v-10h12v10zM648 388v-10h12v10z"/></g>
+<text x="502" y="226" font-size="36" fill="#15151d">6,000 kg</text></g>
+</svg>

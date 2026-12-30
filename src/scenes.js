@@ -360,7 +360,14 @@ const D={
 '9:c':[['hill',tx('hill-q'),tx('hill-a'),tx('hill-3'),tx('hill-4'),[
  [tx('hill-0'),w=>w.zone('a',60,220,330,340,'#3b4150','graphite, high').zone('b',610,420,330,140,'#4b4270','oxide, low').grid('l','Li',670,385,4,1,70,0,'+')],
  [tx('hill-1'),w=>w.to('l*',120,185,70,0).arr('u',600,380,420,200)],
- [tx('hill-2'),w=>w.noarr('u').txt('t','about 4 volts high',620,250).arr('h',500,410,500,230)]]]],
+ [tx('hill-2'),w=>w.noarr('u').txt('t','about 4 volts high',690,300).arr('h',500,410,500,230)]]],
+/* the energy, step by step: coulombs, times volts, is joules; and what that would lift. Its last two pages are drawings (SPIC in places.js) */
+['lift',tx('lift-q'),tx('lift-a'),'','',[
+ [tx('lift-0'),w=>w.grid('e','e',230,110,10,5,60,64,'−').txt('t','1 coulomb: about 6,000,000,000,000,000,000 electrons',500,480)],
+ [tx('lift-1'),w=>{w.gone('*').not('t');[[247,250,155,6],[247,100,6,156],[247,97,506,6],[747,100,6,156],[598,250,155,6]].forEach((r,j)=>w.zone('w'+j,...r,'#8fa0d8',''));w.zone('p',385,200,230,300,'#15151d','').zone('b',405,225,190,250,'#38c172','phone battery').txt('t','about 15,000 coulombs',500,40);seqN(8).forEach(i=>w.add('r'+i,'e',400,120,'−'));w.run('r*',[[400,250],[250,250],[250,100],[750,100],[750,250],[600,250]],4)}],
+ [tx('lift-2'),w=>{w.gone('*').noz('p').noz('b').not('t');seqN(5).forEach(j=>w.noz('w'+j));w.zone('g',60,230,300,330,'#3b4150','').zone('h',640,430,300,130,'#4b4270','').arr('v',800,205,800,375).txt('v','4 volts',880,300).txt('t','15,000 coulombs × 4 joules each = 60,000 joules',500,60);seqN(4).forEach(i=>w.add('f'+i,'e',100,205,'−'));w.run('f*',[[100,205],[355,205],[640,405],[900,405]],3.5)}],
+ [tx('lift-3'),w=>w.gone('*').noarr('v').not('v').not('t').noz('g').noz('h')],
+ [tx('lift-4'),w=>w]]]],
 '9:seal':[['gas',tx('gas-q'),tx('gas-a'),tx('gas-4'),tx('gas-5'),[
  [tx('gas-0'),w=>{cellBase(w);w.zone('b',328,180,154,210,'#0b1440','gas').add('g0','CO2',405,240).add('g1','CO2',405,320).add('l0','Li',600,280,'+').add('l1','Li',600,130,'+')}],
  [tx('gas-1'),w=>w.to('l0',550,280).to('l1',200,130)],

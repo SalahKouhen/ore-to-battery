@@ -2338,5 +2338,36 @@
   "n": "Wikipedia: Visible spectrum",
   "q": "A typical human eye will respond to wavelengths from about 380 to about 750 nanometers.",
   "u": "https://en.wikipedia.org/wiki/Visible_spectrum#:~:text=A%20typical%20human%20eye%20will%20respond,to%20about%20750%20nanometers"
+ },
+ "coulnum": {
+  "n": "Wikipedia: Coulomb",
+  "q": "One coulomb is about 6.241509 × 10^18 elementary charges, so that many electrons.",
+  "u": "https://en.wikipedia.org/wiki/Coulomb#:~:text=One%20coulomb%20is%20about%206.241509,so%20that%20many%20electrons",
+  "t": 1
+ },
+ "phonemah": {
+  "n": "Wikipedia: Samsung Galaxy S24",
+  "q": "The Galaxy S24, S24+, S24 Ultra, and S24 FE contain internal 4,000 mAh, 4,900 mAh, 5,000 mAh, and 4,700 mAh Li-ion batteries respectively.",
+  "u": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24#:~:text=FE%20contain%20internal%204%2C000%20mAh%2C%204%2C900,mAh%20Li%2Dion%20batteries%20respectively"
+ },
+ "ahcoul": {
+  "n": "Wikipedia: Ampere-hour",
+  "q": "Thus 1 A⋅h equals 3600 A⋅s or 3.6 kC (kilocoulombs).",
+  "u": "https://en.wikipedia.org/wiki/Ampere-hour#:~:text=or%203.6%20kC%20%28kilocoulombs%29"
+ },
+ "voltjc": {
+  "n": "Wikipedia: Volt",
+  "q": "It can also be expressed as amperes times ohms (current times resistance, Ohm's law), webers per second (magnetic flux per time), watts per ampere (power per current), or joules per coulomb (energy per charge), which is also equivalent to electronvolts per elementary charge:",
+  "u": "https://en.wikipedia.org/wiki/Volt#:~:text=It%20can%20also%20be%20expressed%20as,electronvolts%20per%20elementary%20charge"
+ },
+ "applej": {
+  "n": "Wikipedia: Joule",
+  "q": "The energy required to lift an apple up 1 m, assuming the apple has a mass of 101.97 g.",
+  "u": "https://en.wikipedia.org/wiki/Joule#:~:text=The%20energy%20required%20to%20lift%20an,mass%20of%20101.97%20g"
+ },
+ "elemass": {
+  "n": "Wikipedia: African bush elephant",
+  "q": "Under optimal conditions where individuals are capable of reaching full growth potential, fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t (6.6 short tons) on average (with 90% of fully grown males under optimal conditions being between 3.04–3.36 m (10.0–11.0 ft) and 5.2–6.9 t (5.7–7.6 short tons)).",
+  "u": "https://en.wikipedia.org/wiki/African_bush_elephant#:~:text=Under%20optimal%20conditions%20where%20individuals%20are,optimal%20conditions%20being%20between"
  }
 }

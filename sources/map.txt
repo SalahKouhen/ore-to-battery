@@ -95,7 +95,8 @@ skin | 0 xufirst seiself | 1 seiself seigas | 2 seigas seico3 | 3 peledheal | 4 
 snap | 0 covpair | 1 antibond antioppose | 2 ecopen antioppose
 gold | 0 seinm hair | 1 lightnm seinm | 2 licolour
 stop | 0 peledlayer seipassiv | 1 peledtunnel | 2 seipassiv | 3 zhuskin peledlayer | 4 ~pic
-hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt | 3 libovervolt | 4 ~pic
+hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt voltjc | 3 libovervolt | 4 ~pic
+lift | 0 coulnum | 1 phonemah ahcoul | 2 voltjc phonemah lib42 | 3 applej | 4 applej elemass
 gas | 0 seigas | 1 pcshell | 2 suckgas gasform | 3 suckgas gasform | 4 gasform | 5 ~pic
 f_thin | 0 peledthick hair goal | 1 peledthick | 2 peledlayer | 3 goal
 i_lamp | 0 lampis | 1 lampis joule

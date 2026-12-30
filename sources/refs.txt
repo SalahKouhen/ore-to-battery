@@ -441,3 +441,9 @@ ecopen | paper:peled | open-EC radical anions reacting
 licolour | w:Graphite_intercalation_compound | the color changes from blue, to red, to gold
 seinm | paper:peled | is in the range of 10
 lightnm | w:Visible_spectrum | nanometers|nanometres
+coulnum | w:Coulomb | =One coulomb is about 6.241509 × 10^18 elementary charges, so that many electrons.
+phonemah | w:Samsung_Galaxy_S24 | contain internal 4,000
+ahcoul | w:Ampere-hour | equals 3600
+voltjc | w:Volt | joules per coulomb
+applej | w:Joule | The energy required to lift an apple up 1 m
+elemass | w:African_bush_elephant | tall at the shoulder and weigh 6.0
