@@ -14,7 +14,7 @@ for(const id in SC){const c=SC[id],b=c.b,card=id.startsWith('i_');T(id+'-q',()=>
  c.part=b.map((x,i)=>i?x[0]:c.bare?(card?x[0].slice(c.q.length+2):x[0]):x[0].slice((c.q+sep(c)).length));
  b.forEach((x,i)=>{T(id+'-'+i,()=>c.part[i],v=>c.part[i]=v)})}
 if(typeof S!=='undefined'){S.forEach((x,n)=>{const p='s'+n+'.',F=(id,o,k)=>o[k]!==undefined&&typeof o[k]==='string'&&T(p+id,()=>o[k],v=>o[k]=v);
- F('t',x,'t');F('goal',x,'goal');F('out',x.out,0);x.items.forEach(q=>F('i.'+q[0],q,1));(x.bins||[]).forEach(q=>{F('bin.'+q[0]+'.name',q,1);F('bin.'+q[0],q,2)});for(const k in x.no||{})F('no.'+k,x.no,k);
+ F('t',x,'t');F('goal',x,'goal');F('out',x.out,0);x.items.forEach(q=>F('i.'+q[0],q,1));(x.bins||[]).forEach(q=>{F('bin.'+q[0]+'.name',q,1);F('bin.'+q[0],q,2)});for(const k in x.no||{})F('no.'+k,x.no,k);for(const k in x.turn||{})F('turn.'+k,x.turn,k);
  (x.steps||[]).forEach((a,i)=>{F(i+'.ask',a,'ask');F(i+'.say',a,'say');if(a.k)['name','want','low','high'].forEach(k=>F(i+'.'+k,a.k,k))})});
  for(const o of[...Object.values(OREPIC).flat(),...Object.values(SPIC)])T('p.'+o.k,()=>o.cap,v=>o.cap=v);
  for(const g of[...GEO,...TRIP])if(g.hint)T('h.'+g.k,()=>g.hint,v=>g.hint=v);for(const k in GMSG)T('m.'+k,()=>GMSG[k],v=>GMSG[k]=v);

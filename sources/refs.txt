@@ -418,3 +418,23 @@ cuone | w:Copper | one s-orbital electron on top of a filled d-electron shell
 cufilled | w:Copper | contribute little to interatomic interactions
 licuhp | https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure | no copper compounds are known to date
 licugpa | https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure | Pressures as low as 1 GPa
+covpair | w:Covalent_bond | sharing of electrons to form electron pairs
+covoctet | w:Covalent_bond | surrounded by eight electrons (the octet rule)
+lcoform | w:Lithium_cobalt_oxide | formally in the trivalent oxidation state
+lcocharge | w:Lithium_cobalt_oxide | the cobalt is partially oxidized to the +4 state
+co4take | https://par.nsf.gov/servlets/purl/10510025 | oxidized the propylene carbonate
+liatomr | w:Lithium | =Atomic radius
+coatomr | w:Cobalt | =Atomic radius
+liion76 | w:Ionic_radius | =Lithium
+coion55 | w:Ionic_radius | =Cobalt
+fzeff | w:Fluorine | The outer electrons are ineffective at nuclear shielding
+fseven | w:Fluorine | requiring one more to be filled
+enshell | w:Electronegativity | the less positive charge they will experience
+zhuvolts | paper:zhu | graphite anode (0.01
+thinpower | https://dx.doi.org/10.3390/batteries8080101 | as the thickness of the electrode decreased
+hfwater | https://escholarship.org/content/qt8fn9h4dk/qt8fn9h4dk.pdf | The water produced will further react with LiPF6
+hfdiss | https://www.osti.gov/pages/servlets/purl/1607632 | HF generated through LiPF6 hydrolysis significantly increases
+hfcarb | https://par.nsf.gov/servlets/purl/10510025 | but rather chemically decomposes to form insoluble LiF
+antibond | w:Antibonding_molecular_orbital | weakens the chemical bond between two atoms
+antioppose | w:Antibonding_molecular_orbital | opposes bonding if it is occupied
+ecopen | paper:peled | open-EC radical anions reacting

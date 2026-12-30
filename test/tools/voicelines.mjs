@@ -9,7 +9,7 @@ const J=JSON.parse(await T(`(()=>{const o=[],P=(g,id,kind,text)=>text&&o.push({g
    if(!x.bins&&['shop','quiz','made'].includes(e.k)){while(li<e.i){const a=x.steps[li];P(g,p+li+'.say','Workshop result',a.say);li++}}
    if(!x.bins&&e.k==='shop'&&!asked.has(e.i)&&x.steps[e.i]){asked.add(e.i);P(g,p+e.i+'.ask','Workshop instructions',x.steps[e.i].ask)}
    if(e.k==='geo'){const G=TRIP.find(t=>'g_'+t.k===e.l[e.n]);if(e.b===0&&G?.hint)setTimeout(()=>0);x_(g,e);if(e.b===0&&G?.hint)P(g,'h.'+G.k,'Globe hint',G.hint)}else x_(g,e)});
-  for(const k in x.no||{})P(g,p+'no.'+k,'Wrong choice',x.no[k]);P(g,p+'out','What you made','You made: '+x.out[0]);(x.steps||[]).forEach((a,i)=>{if(a.k)['low','high'].forEach(k=>P(g,p+i+'.'+k,k==='low'?'Too low':'Too high',a.k[k]))})});
+  for(const k in x.no||{})P(g,p+'no.'+k,'Wrong choice',x.no[k]);if(n===8)SC.x_hf.b.forEach((_,j)=>P(g,'x_hf-'+j,'When water gets in','?'));if(x.turn){P(g,'u.turn','Workshop instructions',U.turn);for(const k in x.turn)P(g,p+'turn.'+k,'Wrong way up',x.turn[k])}P(g,p+'out','What you made','You made: '+x.out[0]);(x.steps||[]).forEach((a,i)=>{if(a.k)['low','high'].forEach(k=>P(g,p+i+'.'+k,k==='low'?'Too low':'Too high',a.k[k]))})});
  return JSON.stringify({o,groups:['Opening and globe',...S.map((x,n)=>(n+1)+'. '+x.t)]})})()`));
 const seen=new Set(),out=[];for(const e of J.o){if(e.text==='?')e.text=C[e.id];if(!e.text||seen.has(e.id))continue;seen.add(e.id);out.push(e)}
 let rest=0;for(const k in C)if(!seen.has(k)&&!k.startsWith('i_')&&!R.has(k)&&!(k.endsWith('-q')&&R.has(k.slice(0,-2)+'-quiz'))&&!(k.endsWith('-a')&&R.has(k.slice(0,-2)+'-quiz'))){rest++;out.push({g:J.groups.length,id:k,kind:k.startsWith('x_')?'When something goes wrong':'Extra page',text:C[k]})}

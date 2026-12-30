@@ -60,7 +60,7 @@ function readHist(h){h=Array.isArray(h)?h:[];if(typeof h[0]==='string'){const sc
 /* put the game into the state of entry j */
 function show(j){const e=hist[j];shut();hideIntro();halt();at=j;
  if(e.s<-1){openIntro(e.k==='c'?1:0,1);return}
- s=Math.max(e.s,0);i=e.i;placed=Object.fromEntries(e.p);ion=e.e?[...e.e]:[...NIL];if(e.o)S[s].steps.forEach((a,q)=>a.d=e.o[q]);draw();
+ held=null;s=Math.max(e.s,0);i=e.i;placed=Object.fromEntries(e.p);ion=e.e?[...e.e]:[...NIL];if(e.o)S[s].steps.forEach((a,q)=>a.d=e.o[q]);draw();
  const x=st(),p=e.p[e.p.length-1];say(x.bins?(p?yesSay(p[0]):SAY0):i?x.steps[i-1].say:'');save();
  if(e.k==='shop'){arrows();readShop();return}
  V={k:e.k,list:e.l,n:e.n,b:e.b,rep:0,paused:false,t:e.t};if(e.t==='trip')V.end=nextUp(s);if(e.k==='geo')V.g=geoView(e.h);if(e.t==='p')lastList=e.l;paintV()}

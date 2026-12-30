@@ -63,6 +63,10 @@ const INTROPIC=[['rock','#cbd8c4','#f3c9de'],['roll','#d07a43'],['pile','#565a63
 const GMSG={wrong:tx('m.wrong'),sea:tx('m.sea'),yes:tx('m.yes')};
 /* tapping a material shows only what it is made of: no text, no voice. Materials not listed here show the first picture of their card, without its labels */
 const HINT={
+/* a cell with a pump over its hole: the gas goes up the pipe, then two aluminium atoms close the hole, and again */
+i_seal:w=>{w.zone('l',280,370,440,120,'#fbe9a9','').zone('a',250,200,30,320,'#c9d0da','').zone('b',720,200,30,320,'#c9d0da','').zone('c',250,490,500,30,'#c9d0da','').zone('d',250,200,180,30,'#c9d0da','').zone('e',570,200,180,30,'#c9d0da','').zone('p',418,0,12,180,'#8b95a8','').zone('q',570,0,12,180,'#8b95a8','').add('s0','sol',355,425).add('s1','sol',645,425);
+ seqN(3).forEach(i=>w.add('g'+i,'CO2',500,300).fly('g'+i,t=>{const u=(t%7-i*.9)/2.2;return u<0||u>1?[500,-90,0]:[500,410-500*u,1]}));
+ seqN(2).forEach(i=>w.add('k'+i,'Al',466+i*68,215).fly('k'+i,t=>{const u=t%7;return u<4.4?[466+i*68,-60,0]:[466+i*68,-60+275*Math.min(1,(u-4.4)/.9),1]}))},
 i_water:w=>w.water('w',[[250,190],[430,350],[610,190],[770,350]]),
 i_air:w=>w.add('o0','O2',280,190).add('o1','O2',520,340).add('o2','O2',740,200),
 i_spod:w=>[330,500,670].forEach((x,i)=>w.add('c'+i,'tight',x,280).add('l'+i,'Li',x,280,'+')),

@@ -137,7 +137,9 @@ async function tv(){const f=el('iframe',{id:'tv',src:'game.html',title:'The game
  addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data?.ready){up=true;send(T);send(N)}});document.body.append(f);
  const d=await window.claude?.use?.('db');if(!d){f.remove();return warn('Sign in to Claude in this browser, then open this page again.')}
  let was='';d.collection('lines').limit(1000).onSnapshot(s=>{const t={};s.docs.forEach(x=>{const v=x.data().text;if(typeof v==='string')t[x.id]=v});const j=JSON.stringify(t);if(j!==was){was=j;send(T={texts:t})}},()=>setTimeout(()=>location.reload(),5000));
- d.doc('now/line').onSnapshot(s=>{if(s.exists)send(N={id:s.data().id,g:s.data().g})},()=>{})}
+ d.doc('now/line').onSnapshot(s=>{if(s.exists)send(N={id:s.data().id,g:s.data().g})},()=>setTimeout(()=>location.reload(),5000));
+ /* the live connection can die without a word: look for ourselves now and then, and start again when we were not told */
+ let late=0;setInterval(()=>d.doc('now/line').get().then(s=>{late=s.exists&&s.data().id!==N?.id?late+1:0;if(late>1)location.reload()}).catch(()=>{}),8000)}
 addEventListener('hashchange',()=>location.reload());
 async function start(){if(location.hash==='#tv')return tv();
  const J=await(await fetch('lines.json')).json();G=J.groups;L=J.lines;L.forEach(l=>BY[l.id]=l);BY.page={id:'page',text:''};$('c:page').append(noteBox('page'));

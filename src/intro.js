@@ -12,5 +12,5 @@ function openIntro(p=1,real=0,then){intro={p,real,then};$('intro').hidden=false;
 const hideIntro=()=>{hush();intro=null;$('intro').hidden=true};
 function closeIntro(){if(intro?.real){const f=way(1);hideIntro();f();return}const f=intro?.then;hideIntro();f?f():$('contents').focus({preventScroll:true})}
 /* the very start of the game */
-function begin(){shut();halt();s=0;i=0;placed={};ion=[...NIL];draw();hist=START();at=-1;openIntro(0,1)}
+function begin(){shut();halt();held=null;s=0;i=0;placed={};ion=[...NIL];draw();hist=START();at=-1;openIntro(0,1)}
 $('contents').onclick=()=>openIntro();

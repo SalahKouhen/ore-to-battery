@@ -3861,5 +3861,181 @@
    "Pressures as low as 1 GPa lead to the formation of a complex layered phase LiCu, displaying two-dimensional kagomé lattice layers of Cu atoms.",
    "Pressures as low as 1 GPa lead to the formation of a complex layered phase LiCu, displaying two-dimensional kagomé lattice layers of Cu atoms."
   ]
+ },
+ "covpair": {
+  "key": "w:Covalent_bond",
+  "url": "https://en.wikipedia.org/wiki/Covalent_bond",
+  "quote": "A covalent bond is a chemical bond that involves the sharing of electrons to form electron pairs between atoms.",
+  "n": 1,
+  "alts": [
+   "A covalent bond is a chemical bond that involves the sharing of electrons to form electron pairs between atoms."
+  ]
+ },
+ "covoctet": {
+  "key": "w:Covalent_bond",
+  "url": "https://en.wikipedia.org/wiki/Covalent_bond",
+  "quote": "In the diagram of methane shown here, the carbon atom has a valence of four and is, therefore, surrounded by eight electrons (the octet rule), four from the carbon itself and four from the hydrogens bonded to it.",
+  "n": 1,
+  "alts": [
+   "In the diagram of methane shown here, the carbon atom has a valence of four and is, therefore, surrounded by eight electrons (the octet rule), four from the carbon itself and four from the hydrogens bonded to it."
+  ]
+ },
+ "lcoform": {
+  "key": "w:Lithium_cobalt_oxide",
+  "url": "https://en.wikipedia.org/wiki/Lithium_cobalt_oxide",
+  "quote": "The cobalt atoms are formally in the trivalent oxidation state (Co3+) and are sandwiched between two layers of oxygen atoms (O2−).",
+  "n": 1,
+  "alts": [
+   "The cobalt atoms are formally in the trivalent oxidation state (Co3+) and are sandwiched between two layers of oxygen atoms (O2−)."
+  ]
+ },
+ "lcocharge": {
+  "key": "w:Lithium_cobalt_oxide",
+  "url": "https://en.wikipedia.org/wiki/Lithium_cobalt_oxide",
+  "quote": "During charging, the cobalt is partially oxidized to the +4 state, with some lithium ions moving to the electrolyte, resulting in a range of compounds LixCoO2 with 0 < x < 1.",
+  "n": 1,
+  "alts": [
+   "During charging, the cobalt is partially oxidized to the +4 state, with some lithium ions moving to the electrolyte, resulting in a range of compounds LixCoO2 with 0 < x < 1."
+  ]
+ },
+ "co4take": {
+  "key": "https://par.nsf.gov/servlets/purl/10510025",
+  "url": "https://par.nsf.gov/servlets/purl/10510025",
+  "quote": "The authors speculated that when x ≥ 0.35 in Li1−xCoO2, Co4+ oxidized the propylene carbonate (PC) solvent to form a polymer shell",
+  "n": 1,
+  "alts": [
+   "The authors speculated that when x ≥ 0.35 in Li1−xCoO2, Co4+ oxidized the propylene carbonate (PC) solvent to form a polymer shell"
+  ]
+ },
+ "liatomr": {
+  "key": "w:Lithium",
+  "url": "https://en.wikipedia.org/wiki/Lithium",
+  "quote": "Atomic radius",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "coatomr": {
+  "key": "w:Cobalt",
+  "url": "https://en.wikipedia.org/wiki/Cobalt",
+  "quote": "Atomic radius",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "liion76": {
+  "key": "w:Ionic_radius",
+  "url": "https://en.wikipedia.org/wiki/Ionic_radius",
+  "quote": "Lithium",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "coion55": {
+  "key": "w:Ionic_radius",
+  "url": "https://en.wikipedia.org/wiki/Ionic_radius",
+  "quote": "Cobalt",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "fzeff": {
+  "key": "w:Fluorine",
+  "url": "https://en.wikipedia.org/wiki/Fluorine",
+  "quote": "The outer electrons are ineffective at nuclear shielding, and experience a high effective nuclear charge of 9 − 2 = 7; this affects the atom's physical properties.",
+  "n": 1,
+  "alts": [
+   "The outer electrons are ineffective at nuclear shielding, and experience a high effective nuclear charge of 9 − 2 = 7; this affects the atom's physical properties."
+  ]
+ },
+ "fseven": {
+  "key": "w:Fluorine",
+  "url": "https://en.wikipedia.org/wiki/Fluorine",
+  "quote": "Fluorine atoms have nine electrons, one fewer than neon, and electron configuration 1s22s22p5: two electrons in a filled inner shell and seven in an outer shell requiring one more to be filled.",
+  "n": 1,
+  "alts": [
+   "Fluorine atoms have nine electrons, one fewer than neon, and electron configuration 1s22s22p5: two electrons in a filled inner shell and seven in an outer shell requiring one more to be filled."
+  ]
+ },
+ "enshell": {
+  "key": "w:Electronegativity",
+  "url": "https://en.wikipedia.org/wiki/Electronegativity",
+  "quote": "On the most basic level, electronegativity is determined by factors like the nuclear charge (the more protons an atom has, the more \"pull\" it will have on electrons) and the number and location of other electrons in the electron shells (the more electrons an atom has, the farther from the nucleus the valence electrons will be, and as a result, the less positive charge they will experience—both because of their increased distance from the nucleus and because the other electrons in the lower energy core orbitals will act to shield the valence electrons from the positively charged nucleus).",
+  "n": 1,
+  "alts": [
+   "On the most basic level, electronegativity is determined by factors like the nuclear charge (the more protons an atom has, the more \"pull\" it will have on electrons) and the number and location of other electrons in the electron shells (the more electrons an atom has, the farther from the nucleus the valence electrons will be, and as a result, the less positive charge they will experience—both because of their increased distance from the nucleus and because the other electrons in the lower energy core orbitals will act to shield the valence electrons from the positively charged nucleus)."
+  ]
+ },
+ "zhuvolts": {
+  "key": "paper:zhu",
+  "url": "paper:zhu",
+  "quote": "LiCoO2 cathode(~4 V vs Li/Li+) [21], LiFePO4 cathode (3.45 V vs Li/Li+) [22], and graphite anode (0.01–0.25 V vs Li/Li+) [23].",
+  "n": 1,
+  "alts": [
+   "LiCoO2 cathode(~4 V vs Li/Li+) [21], LiFePO4 cathode (3.45 V vs Li/Li+) [22], and graphite anode (0.01–0.25 V vs Li/Li+) [23]."
+  ]
+ },
+ "thinpower": {
+  "key": "https://dx.doi.org/10.3390/batteries8080101",
+  "url": "https://dx.doi.org/10.3390/batteries8080101",
+  "quote": "The power density of the cell increased from 1813.2 Wh/Kg to 3204.3 Wh/Kg; DC internal resistance Rdis decreased from 7.50 mΩ to 3.34 mΩ as the thickness of the electrode decreased.",
+  "n": 1,
+  "alts": [
+   "The power density of the cell increased from 1813.2 Wh/Kg to 3204.3 Wh/Kg; DC internal resistance Rdis decreased from 7.50 mΩ to 3.34 mΩ as the thickness of the electrode decreased."
+  ]
+ },
+ "hfwater": {
+  "key": "https://escholarship.org/content/qt8fn9h4dk/qt8fn9h4dk.pdf",
+  "url": "https://escholarship.org/content/qt8fn9h4dk/qt8fn9h4dk.pdf",
+  "quote": "The water produced will further react with LiPF6 and also cause H2 production at the negative electrode by the reduction of either H2O or HF.",
+  "n": 1,
+  "alts": [
+   "The water produced will further react with LiPF6 and also cause H2 production at the negative electrode by the reduction of either H2O or HF."
+  ]
+ },
+ "hfdiss": {
+  "key": "https://www.osti.gov/pages/servlets/purl/1607632",
+  "url": "https://www.osti.gov/pages/servlets/purl/1607632",
+  "quote": "However, HF generated through LiPF6 hydrolysis significantly increases the observed TM concentrations (E2), indicating that HF-attack is an important pathway at low voltages.33 Surprisingly, the effect of added water disappears in the charged-cathode system; the aged E1 and E2 solutions exhibit very similar TM concentrations, indicating that HF-attack is not relevant at high voltage.",
+  "n": 1,
+  "alts": [
+   "However, HF generated through LiPF6 hydrolysis significantly increases the observed TM concentrations (E2), indicating that HF-attack is an important pathway at low voltages.33 Surprisingly, the effect of added water disappears in the charged-cathode system; the aged E1 and E2 solutions exhibit very similar TM concentrations, indicating that HF-attack is not relevant at high voltage."
+  ]
+ },
+ "hfcarb": {
+  "key": "https://par.nsf.gov/servlets/purl/10510025",
+  "url": "https://par.nsf.gov/servlets/purl/10510025",
+  "quote": "generation64,149,150).6,7,64 The fact that none of these studies observe O2 evolution in the voltage range attributed to Li2CO3 decomposition indicates that Li2CO3 is not electrochemically oxidized (Li2CO3 → 2Li+ + 2e− + 1/2O2 + CO2) but rather chemically decomposes to form insoluble LiF, which is an important CEI component that likely remains bound to the active particle surface (Li2CO3 + 2HF → 2LiF + H2O + CO2).65 Further, this work implies that the synthesis and handling of cathodes directly impacts the amount of Li2CO3 on the particle surface and thus the quantity of LiF in the CEI since it is catalytically converted to LiF by HF.",
+  "n": 1,
+  "alts": [
+   "generation64,149,150).6,7,64 The fact that none of these studies observe O2 evolution in the voltage range attributed to Li2CO3 decomposition indicates that Li2CO3 is not electrochemically oxidized (Li2CO3 → 2Li+ + 2e− + 1/2O2 + CO2) but rather chemically decomposes to form insoluble LiF, which is an important CEI component that likely remains bound to the active particle surface (Li2CO3 + 2HF → 2LiF + H2O + CO2).65 Further, this work implies that the synthesis and handling of cathodes directly impacts the amount of Li2CO3 on the particle surface and thus the quantity of LiF in the CEI since it is catalytically converted to LiF by HF."
+  ]
+ },
+ "antibond": {
+  "key": "w:Antibonding_molecular_orbital",
+  "url": "https://en.wikipedia.org/wiki/Antibonding_molecular_orbital",
+  "quote": "In theoretical chemistry, an antibonding orbital is a type of molecular orbital that weakens the chemical bond between two atoms and helps to raise the energy of the molecule relative to the separated atoms.",
+  "n": 1,
+  "alts": [
+   "In theoretical chemistry, an antibonding orbital is a type of molecular orbital that weakens the chemical bond between two atoms and helps to raise the energy of the molecule relative to the separated atoms."
+  ]
+ },
+ "antioppose": {
+  "key": "w:Antibonding_molecular_orbital",
+  "url": "https://en.wikipedia.org/wiki/Antibonding_molecular_orbital",
+  "quote": "The higher-energy orbital is the antibonding orbital, which is less stable and opposes bonding if it is occupied.",
+  "n": 1,
+  "alts": [
+   "The higher-energy orbital is the antibonding orbital, which is less stable and opposes bonding if it is occupied."
+  ]
+ },
+ "ecopen": {
+  "key": "paper:peled",
+  "url": "paper:peled",
+  "quote": "The authors found that polymerization reactions initiated by open vinylene carbonate (VC) or open-EC radical anions reacting with VC molecules are thermodynamically more favorable than those reacting with EC molecules.",
+  "n": 1,
+  "alts": [
+   "The authors found that polymerization reactions initiated by open vinylene carbonate (VC) or open-EC radical anions reacting with VC molecules are thermodynamically more favorable than those reacting with EC molecules."
+  ]
  }
 }

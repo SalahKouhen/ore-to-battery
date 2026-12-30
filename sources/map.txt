@@ -57,34 +57,42 @@ i_co3o4 | 0 co3o4 co3o4mix | 1 cobaltox lcolayer
 i_air | 0 air21 | 1 o2electroneg
 bring | 0 lcoheat | 1 lcoheat | 2 lcoheat
 host | 0 antlayer lcoox | 1 lcoox cobaltox | 2 lcoox | 3 lcoox | 4 ~pic
+balance | 0 lcoox | 1 lcoform lcoox | 2 lcoform
 o2 | 0 co3o4mix lcoox lcoox | 1 o2electroneg | 2 lcoheat | 3 redox o2electroneg | 4 ~pic
 layers | 0 antmixed | 1 antcalc radcharge diffanneal | 2 antlayer | 3 libdis | 4 diffequil annealing | 5 ~pic
+sizes | 0 liatomr coatomr | 1 lcoform | 2 radcharge liion76 coion55
 i_pvdf | 0 zhubind pvdfside | 1 fneg pvdfstab
 i_cb | 0 cbis | 1 cbbatt
 i_sbr | 0 sbris rubchain | 1 sbrside
 cufoil | 0 zhualloy libovervolt | 1 zhualloy sdifoil | 2 zhucu
 four | 0 althree zintlmove | 1 zintlmove zintldia | 2 lialtype diasub zintldia | 3 lialtype zhualloy
+bond4 | 0 covpair | 1 covpair covoctet | 2 covoctet | 3 diasub
 nofour | 0 cuone cufilled althree | 1 cuone zintlmove | 2 cufilled licuhp zhucu | 3 licuhp licugpa
 rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw
 wire | 0 cbbatt | 1 cbbatt cbis grcond | 2 cbnet | 3 metalbond cbnet | 4 ~pic
+sides | 0 libovervolt lcocharge | 1 zhualloy | 2 lcocharge zhucu | 3 libflow zhuvolts
 alfoil | 0 xuproton sdifoil | 1 zhucu cudiss | 2 zhuskin zhupass | 3 zhucu xual | 4 ~pic
+used | 0 libdis | 1 lcocharge | 2 lcocharge co4take xuproton
 pvdf | 0 pvdfstab | 1 fneg cfstrong | 2 pvdfstab | 3 ptfe cfstrong | 4 ~pic
+fluor | 0 fzeff fseven | 1 fzeff | 2 enshell | 3 fseven fneg
 i_pos | 0 zhubind zhusides | 1 libdis zhangtouch
 i_can | 0 libcase | 1 libcase mvtr
 i_neg | 0 zhusides sbrside | 1 zhusides xulic6
 i_sep | 0 zhangpe zhangpore | 1 zhangsep
-face | 0 zhusides | 1 conductor zhucu | 2 ~idea | 3 ~pic
+face | 0 zhusides | 1 conductor zhucu | 2 thinpower | 3 ~pic
 holes | 0 zhangpe band | 1 band | 2 zhangpore liradius | 3 zhangsep | 4 ~pic
 wait | 0 libdis | 1 zhangtouch dendr | 2 libdis | 3 libext | 4 ~pic
 seal | 0 diffusion | 1 mvtr | 2 metfilm | 3 metfilm vacdry
 i_salty | 0 nacl | 1 xuproton watersplit xuwater
 i_ely | 0 xusalt hexaf | 1 electrolytesalt libwater ely
 dry | 0 vacdry | 1 xuwater hexaf | 2 xuwater lipfwater | 3 bakevac boilvac | 4 xuwater | 5 ~pic
+eats | 0 hfdiss | 1 hfdiss hfwater | 2 hfcarb | 3 hfwater xuwater
 salt | 0 xuions elydef | 1 weakan electrolytesalt | 2 pcshell | 3 xuions zhangsep | 4 xupull purewater | 5 ~pic
 nowalk | 0 conductor metalbond | 1 band elyecond | 2 libext libflow | 3 metalbond band | 4 ~pic
 i_seal | 0 gasform | 1 gasform
 follow | 0 libovervolt | 1 ionopp | 2 zhangsep | 3 ionopp | 4 ~pic
 skin | 0 xufirst seiself | 1 seiself seigas | 2 seigas seico3 | 3 peledheal | 4 ~pic
+snap | 0 covpair | 1 antibond antioppose | 2 ecopen antioppose
 stop | 0 peledlayer seipassiv | 1 peledtunnel | 2 seipassiv | 3 zhuskin peledlayer | 4 ~pic
 hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt | 3 libovervolt | 4 ~pic
 gas | 0 seigas | 1 pcshell | 2 suckgas gasform | 3 suckgas gasform | 4 gasform | 5 ~pic

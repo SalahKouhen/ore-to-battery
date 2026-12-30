@@ -6,6 +6,8 @@ function settled(j){ion[j]=1;scene();ctl();
 function push(n){if(anim||!step()?.c)return;let last=performance.now();const f=t=>{const j=cur();if(j<0){anim=0;return}ion[j]=Math.min(1,ion[j]+Math.min(50,t-last)/800);last=t;if(ion[j]>=1){n--;settled(j);if(n<=0||j===0||cur()<0){anim=0;return}}scene();anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
 function discharge(){let p=0,last=performance.now();const f=t=>{p+=Math.min(50,t-last)/9000;last=t;for(let q=0;q<7;q++)ion[7-q]=1-cl((p-q*.11)/.3);scene();if(p<1)anim=requestAnimationFrame(f);else{anim=0;advance()}};anim=requestAnimationFrame(f)}
 const pt=e=>{const g=$('stage').querySelector('svg'),m=g.getScreenCTM();return[(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]};
+/* a tap on the piece in your hand turns it over */
+$('stage').addEventListener('click',e=>{if(held&&e.target.closest('#held'))flip()});
 $('stage').addEventListener('pointerdown',e=>{if(!step()?.c||anim)return;const j=cur(),[x,y]=pt(e),q=wire(ion[j]);if(Math.hypot(x-q[0],y-q[1])<34){drag={el:j};$('stage').setPointerCapture(e.pointerId);e.preventDefault()}});
 $('stage').addEventListener('pointermove',e=>{if(drag?.el===undefined)return;const j=drag.el,[x,y]=pt(e);let b=ion[j],bd=1e9;for(let d=-.12;d<=.121;d+=.01){const t=cl(ion[j]+d),q=wire(t),h=Math.hypot(x-q[0],y-q[1]);if(h<bd){bd=h;b=t}}ion[j]=Math.min(b,.999);if(b>.95){drag=null;settled(j)}else scene()});
 const endE=()=>{if(drag?.el!==undefined)drag=null};$('stage').addEventListener('pointerup',endE);$('stage').addEventListener('pointercancel',endE);
