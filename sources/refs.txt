@@ -447,3 +447,11 @@ ahcoul | w:Ampere-hour | equals 3600
 voltjc | w:Volt | joules per coulomb
 applej | w:Joule | The energy required to lift an apple up 1 m
 elemass | w:African_bush_elephant | tall at the shoulder and weigh 6.0
+dtorus | w:Atomic_orbital | a torus in between two pear-shaped regions
+dquarter | w:Table_of_spherical_harmonics | =Worked out from the shapes (l = 2): the up and down cloud goes as 3z²−r², the square cloud as √3(x²−y²). Squared, the first gives 1 above and below and 1/4 at the four around; the second gives 0 and 3/4. Together that is 1 everywhere.
+agdissolve | https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper | silver also dissolves, but is rapidly removed from solution
+agse | https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper | reacts with copper selenides to form
+bothnuc | w:Chemical_bond | Electrons shared between two nuclei will be attracted to both of them
+twoorb | w:Atomic_orbital | two electrons may occupy a single orbital
+shell8 | w:Electron_shell | the second shell can hold up to eight electrons
+octtend | w:Octet_rule | the strong tendency for main-group elements to bond in such a way that each atom has eight electrons

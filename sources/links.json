@@ -2369,5 +2369,46 @@
   "n": "Wikipedia: African bush elephant",
   "q": "Under optimal conditions where individuals are capable of reaching full growth potential, fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t (6.6 short tons) on average (with 90% of fully grown males under optimal conditions being between 3.04–3.36 m (10.0–11.0 ft) and 5.2–6.9 t (5.7–7.6 short tons)).",
   "u": "https://en.wikipedia.org/wiki/African_bush_elephant#:~:text=Under%20optimal%20conditions%20where%20individuals%20are,optimal%20conditions%20being%20between"
+ },
+ "dtorus": {
+  "n": "Wikipedia: Atomic orbital",
+  "q": "The fifth and final d orbital consists of three regions of high probability density: a torus in between two pear-shaped regions placed symmetrically on its z axis.",
+  "u": "https://en.wikipedia.org/wiki/Atomic_orbital#:~:text=The%20fifth%20and%20final%20d%20orbital,on%20its%20z%20axis"
+ },
+ "dquarter": {
+  "n": "Wikipedia: Table of spherical harmonics",
+  "q": "Worked out from the shapes (l = 2): the up and down cloud goes as 3z²−r², the square cloud as √3(x²−y²). Squared, the first gives 1 above and below and 1/4 at the four around; the second gives 0 and 3/4. Together that is 1 everywhere.",
+  "u": "https://en.wikipedia.org/wiki/Table_of_spherical_harmonics#:~:text=Worked%20out%20from%20the%20shapes%20%28l,that%20is%201%20everywhere",
+  "t": 1
+ },
+ "agdissolve": {
+  "n": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper",
+  "q": "As the copper dissolves, silver also dissolves, but is rapidly removed from solution by a variety of reactions.",
+  "u": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper#:~:text=As%20the%20copper%20dissolves%2C%20silver%20also,a%20variety%20of%20reactions"
+ },
+ "agse": {
+  "n": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper",
+  "q": "Much of the silver, however, reacts with copper selenides to form, progressively, (CU,Ag) 2se, AgCuSe and Ag2se.",
+  "u": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper#:~:text=Much%20of%20the%20silver%2C%20however%2C%20reacts"
+ },
+ "bothnuc": {
+  "n": "Wikipedia: Chemical bond",
+  "q": "Electrons shared between two nuclei will be attracted to both of them. \"Constructive quantum mechanical wavefunction interference\"[1] stabilizes the paired nuclei (see Theories of chemical bonding).",
+  "u": "https://en.wikipedia.org/wiki/Chemical_bond#:~:text=Electrons%20shared%20between%20two%20nuclei%20will,Theories%20of%20chemical%20bonding%29"
+ },
+ "twoorb": {
+  "n": "Wikipedia: Atomic orbital",
+  "q": "Thus, two electrons may occupy a single orbital, so long as they have different values of ms.",
+  "u": "https://en.wikipedia.org/wiki/Atomic_orbital#:~:text=Thus%2C%20two%20electrons%20may%20occupy%20a,different%20values%20of%20ms"
+ },
+ "shell8": {
+  "n": "Wikipedia: Electron shell",
+  "q": "Each shell can contain only a fixed number of electrons: the first shell can hold up to two electrons, the second shell can hold up to eight electrons, the third shell can hold up to 18, continuing as the general formula of the nth shell being able to hold up to 2(n2) electrons.",
+  "u": "https://en.wikipedia.org/wiki/Electron_shell#:~:text=Each%20shell%20can%20contain%20only%20a,to%20hold%20up%20to"
+ },
+ "octtend": {
+  "n": "Wikipedia: Octet rule",
+  "q": "The octet rule is a rule of thumb in chemistry that describes the strong tendency for main-group elements to bond in such a way that each atom has eight electrons (an \"octet\") in its valence shell, giving it the same electronic configuration as a noble gas atom.",
+  "u": "https://en.wikipedia.org/wiki/Octet_rule#:~:text=The%20octet%20rule%20is%20a%20rule,a%20noble%20gas%20atom"
  }
 }

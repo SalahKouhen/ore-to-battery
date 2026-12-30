@@ -4118,5 +4118,76 @@
   "alts": [
    "Under optimal conditions where individuals are capable of reaching full growth potential, fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t (6.6 short tons) on average (with 90% of fully grown males under optimal conditions being between 3.04–3.36 m (10.0–11.0 ft) and 5.2–6.9 t (5.7–7.6 short tons))."
   ]
+ },
+ "dtorus": {
+  "key": "w:Atomic_orbital",
+  "url": "https://en.wikipedia.org/wiki/Atomic_orbital",
+  "quote": "The fifth and final d orbital consists of three regions of high probability density: a torus in between two pear-shaped regions placed symmetrically on its z axis.",
+  "n": 1,
+  "alts": [
+   "The fifth and final d orbital consists of three regions of high probability density: a torus in between two pear-shaped regions placed symmetrically on its z axis."
+  ]
+ },
+ "dquarter": {
+  "key": "w:Table_of_spherical_harmonics",
+  "url": "https://en.wikipedia.org/wiki/Table_of_spherical_harmonics",
+  "quote": "Worked out from the shapes (l = 2): the up and down cloud goes as 3z²−r², the square cloud as √3(x²−y²). Squared, the first gives 1 above and below and 1/4 at the four around; the second gives 0 and 3/4. Together that is 1 everywhere.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "agdissolve": {
+  "key": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper",
+  "url": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper",
+  "quote": "As the copper dissolves, silver also dissolves, but is rapidly removed from solution by a variety of reactions.",
+  "n": 1,
+  "alts": [
+   "As the copper dissolves, silver also dissolves, but is rapidly removed from solution by a variety of reactions."
+  ]
+ },
+ "agse": {
+  "key": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper",
+  "url": "https://onemine.org/documents/the-behaviour-of-silver-during-the-electrorefining-of-copper",
+  "quote": "Much of the silver, however, reacts with copper selenides to form, progressively, (CU,Ag) 2se, AgCuSe and Ag2se.",
+  "n": 1,
+  "alts": [
+   "Much of the silver, however, reacts with copper selenides to form, progressively, (CU,Ag) 2se, AgCuSe and Ag2se."
+  ]
+ },
+ "bothnuc": {
+  "key": "w:Chemical_bond",
+  "url": "https://en.wikipedia.org/wiki/Chemical_bond",
+  "quote": "Electrons shared between two nuclei will be attracted to both of them. \"Constructive quantum mechanical wavefunction interference\"[1] stabilizes the paired nuclei (see Theories of chemical bonding).",
+  "n": 1,
+  "alts": [
+   "Electrons shared between two nuclei will be attracted to both of them. \"Constructive quantum mechanical wavefunction interference\"[1] stabilizes the paired nuclei (see Theories of chemical bonding)."
+  ]
+ },
+ "twoorb": {
+  "key": "w:Atomic_orbital",
+  "url": "https://en.wikipedia.org/wiki/Atomic_orbital",
+  "quote": "Thus, two electrons may occupy a single orbital, so long as they have different values of ms.",
+  "n": 1,
+  "alts": [
+   "Thus, two electrons may occupy a single orbital, so long as they have different values of ms."
+  ]
+ },
+ "shell8": {
+  "key": "w:Electron_shell",
+  "url": "https://en.wikipedia.org/wiki/Electron_shell",
+  "quote": "Each shell can contain only a fixed number of electrons: the first shell can hold up to two electrons, the second shell can hold up to eight electrons, the third shell can hold up to 18, continuing as the general formula of the nth shell being able to hold up to 2(n2) electrons.",
+  "n": 1,
+  "alts": [
+   "Each shell can contain only a fixed number of electrons: the first shell can hold up to two electrons, the second shell can hold up to eight electrons, the third shell can hold up to 18, continuing as the general formula of the nth shell being able to hold up to 2(n2) electrons."
+  ]
+ },
+ "octtend": {
+  "key": "w:Octet_rule",
+  "url": "https://en.wikipedia.org/wiki/Octet_rule",
+  "quote": "The octet rule is a rule of thumb in chemistry that describes the strong tendency for main-group elements to bond in such a way that each atom has eight electrons (an \"octet\") in its valence shell, giving it the same electronic configuration as a noble gas atom.",
+  "n": 1,
+  "alts": [
+   "The octet rule is a rule of thumb in chemistry that describes the strong tendency for main-group elements to bond in such a way that each atom has eight electrons (an \"octet\") in its valence shell, giving it the same electronic configuration as a noble gas atom."
+  ]
  }
 }

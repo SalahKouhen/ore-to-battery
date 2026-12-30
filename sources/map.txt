@@ -33,7 +33,9 @@ i_bolt | 0 electropl | 1 electropl
 hold | 0 chalcshare chalcions | 1 smeltso2 elling | 2 elling
 smelt | 0 smeltso2 | 1 smeltso2 | 2 smeltso2 slag | 3 slag cu99 | 4 goldair elling
 plate | 0 cu99 lessnoble | 1 lessnoble | 2 electropl | 3 lessnoble chalctrace anodeslime | 4 ionopp silverplate
-sludge | 0 chalctrace slimesell | 1 lessnoble | 2 slimesell | 3 slimesell
+ring | 0 dtorus egpoint | 1 dquarter | 2 dquarter
+silver | 0 agdissolve | 1 agdissolve agse | 2 slimesell
+sludge | 0 chalctrace slimesell | 1 lessnoble | 2 slimesell agdissolve | 3 slimesell
 tug | 0 shieldnet | 1 zeffrow ionfecu | 2 ionagau hydsize noblewhy | 3 fshield ionagau
 slide | 0 metalbond | 1 metalslide | 2 ionbrittle brittle2 | 3 metalshine metalhot metalshiny shinefree
 f_drum | 0 grownmost drum | 1 drum electropl | 2 electropl | 3 drumpat slowdrum | 4 slowdrum
@@ -66,6 +68,8 @@ i_cb | 0 cbis | 1 cbbatt
 i_sbr | 0 sbris rubchain | 1 sbrside
 cufoil | 0 zhualloy libovervolt | 1 zhualloy sdifoil | 2 zhucu
 four | 0 althree zintlmove | 1 zintlmove zintldia | 2 lialtype diasub zintldia | 3 lialtype zhualloy
+pair | 0 covpair | 1 bothnuc | 2 bothnuc
+eight | 0 twoorb shell8 | 1 octtend | 2 shell8 shieldnet
 bond4 | 0 covpair | 1 covpair covoctet | 2 covoctet | 3 diasub
 nofour | 0 cuone cufilled althree | 1 cuone zintlmove | 2 cufilled licuhp zhucu | 3 licuhp licugpa
 rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw
