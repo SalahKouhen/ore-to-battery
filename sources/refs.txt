@@ -401,3 +401,20 @@ axlong | w:Jahn–Teller_effect | normally takes the form of elongating the bond
 pbratio | w:Pilling–Bedworth_ratio | =Room the oxide takes up compared with the metal it came from: aluminium oxide 1.28, iron(III) oxide 2.14.
 rustroom | w:Rust | the oxides take up more volume than the original metal
 rustfresh | w:Rust | fresh iron is exposed
+slimesell | w:Copper_extraction | settle to the bottom of the cell as anode slime
+shieldnet | w:Shielding_effect | reducing the net attraction exerted by the nucleus
+zeffrow | https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s27-01-general-trends-among-the-trans.html | due to an increase in the effective nuclear charge
+noblewhy | https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s27-01-general-trends-among-the-trans.html | relatively low enthalpies of hydration are all major factors in the noble character
+hydsize | w:Metal_ions_in_aqueous_solution | increase with the charge and decrease as the size of the metal ion increases
+ionfecu | w:Molar_ionization_energies_of_the_elements | =Energy to remove the first and second electron, in kJ per mole: iron 762.5 and 1561.9, copper 745.5 and 1957.9.
+ionagau | w:Molar_ionization_energies_of_the_elements | =Energy to remove the first electron, in kJ per mole: copper 745.5, silver 731.0, gold 890.1.
+fshield | https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.18%3A_The_Effects_of_Shielding_on_Periodic_Properties | with the f orbitals being the least effective
+althree | w:Aluminium | can surrender its three outermost electrons
+zintlmove | w:Zintl_phase | it formally moves to the right in its row of the periodic table
+zintldia | w:Zintl_phase | consists of a polyanion
+lialtype | https://pmc.ncbi.nlm.nih.gov/articles/PMC6515420 | ten phases which crystallize in the NaTl structure type
+diasub | https://pmc.ncbi.nlm.nih.gov/articles/PMC6515420 | leading to a diamond sublattice
+cuone | w:Copper | one s-orbital electron on top of a filled d-electron shell
+cufilled | w:Copper | contribute little to interatomic interactions
+licuhp | https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure | no copper compounds are known to date
+licugpa | https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure | Pressures as low as 1 GPa

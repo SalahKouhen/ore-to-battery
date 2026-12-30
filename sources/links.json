@@ -2122,5 +2122,92 @@
   "n": "Wikipedia: Rust",
   "q": "As they form and flake off from the surface, fresh iron is exposed, and the corrosion process continues until either all of the iron is consumed or all of the oxygen, water, carbon dioxide or sulfur dioxide in the system are removed or consumed.",
   "u": "https://en.wikipedia.org/wiki/Rust#:~:text=As%20they%20form%20and%20flake%20off,are%20removed%20or%20consumed"
+ },
+ "slimesell": {
+  "n": "Wikipedia: Copper extraction",
+  "q": "More noble metals and less soluble elements such as silver, gold, selenium, and tellurium settle to the bottom of the cell as anode slime, which forms a salable by-product.",
+  "u": "https://en.wikipedia.org/wiki/Copper_extraction#:~:text=More%20noble%20metals%20and%20less%20soluble,forms%20a%20salable%20by%2Dproduct"
+ },
+ "shieldnet": {
+  "n": "Wikipedia: Shielding effect",
+  "q": "In chemistry, the shielding effect, sometimes referred to as atomic shielding, screening effect, or electron shielding, describes the phenomenon where inner-core electrons repel outer electrons, reducing the net attraction exerted by the nucleus.",
+  "u": "https://en.wikipedia.org/wiki/Shielding_effect#:~:text=In%20chemistry%2C%20the%20shielding%20effect%2C%20sometimes,exerted%20by%20the%20nucleus"
+ },
+ "zeffrow": {
+  "n": "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s27-01-general-trends-among-the-trans.html",
+  "q": "As we saw in the s-block and p-block elements, the size of neutral atoms of the d-block elements gradually decreases from left to right across a row, due to an increase in the effective nuclear charge (Zeff) with increasing atomic number.",
+  "u": "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s27-01-general-trends-among-the-trans.html#:~:text=As%20we%20saw%20in%20the%20s%2Dblock,with%20increasing%20atomic%20number"
+ },
+ "noblewhy": {
+  "n": "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s27-01-general-trends-among-the-trans.html",
+  "q": "The relatively high ionization energies and electronegativities and relatively low enthalpies of hydration are all major factors in the noble character of metals such as Pt and Au.",
+  "u": "https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s27-01-general-trends-among-the-trans.html#:~:text=The%20relatively%20high%20ionization%20energies%20and,as%20Pt%20and%20Au"
+ },
+ "hydsize": {
+  "n": "Wikipedia: Metal ions in aqueous solution",
+  "q": "The strength of the M-O bond tends to increase with the charge and decrease as the size of the metal ion increases.",
+  "u": "https://en.wikipedia.org/wiki/Metal_ions_in_aqueous_solution#:~:text=The%20strength%20of%20the%20M%2DO%20bond,the%20metal%20ion%20increases"
+ },
+ "ionfecu": {
+  "n": "Wikipedia: Molar ionization energies of the elements",
+  "q": "Energy to remove the first and second electron, in kJ per mole: iron 762.5 and 1561.9, copper 745.5 and 1957.9.",
+  "u": "https://en.wikipedia.org/wiki/Molar_ionization_energies_of_the_elements#:~:text=These%20tables%20list%20values%20of%20molar%20ionization%20energies",
+  "t": 1
+ },
+ "ionagau": {
+  "n": "Wikipedia: Molar ionization energies of the elements",
+  "q": "Energy to remove the first electron, in kJ per mole: copper 745.5, silver 731.0, gold 890.1.",
+  "u": "https://en.wikipedia.org/wiki/Molar_ionization_energies_of_the_elements#:~:text=These%20tables%20list%20values%20of%20molar%20ionization%20energies",
+  "t": 1
+ },
+ "fshield": {
+  "n": "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.18%3A_The_Effects_of_Shielding_on_Periodic_Properties",
+  "q": "As a reminder, s orbitals are the most effective at shielding, followed by the p and d orbitals with the f orbitals being the least effective.",
+  "u": "https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215%3A_Chemistry_of_the_Elements_Fall_2023/01%3A_Atoms_and_Electronic_Structure/1.18%3A_The_Effects_of_Shielding_on_Periodic_Properties#:~:text=As%20a%20reminder%2C%20s%20orbitals%20are,being%20the%20least%20effective"
+ },
+ "althree": {
+  "n": "Wikipedia: Aluminium",
+  "q": "Aluminium can surrender its three outermost electrons in many chemical reactions (see below).",
+  "u": "https://en.wikipedia.org/wiki/Aluminium#:~:text=Aluminium%20can%20surrender%20its%20three%20outermost,chemical%20reactions%20%28see%20below%29"
+ },
+ "zintlmove": {
+  "n": "Wikipedia: Zintl phase",
+  "q": "Thus, the valence electron concentration (VEC) of the anionic element is increased, and it formally moves to the right in its row of the periodic table.",
+  "u": "https://en.wikipedia.org/wiki/Zintl_phase#:~:text=Thus%2C%20the%20valence%20electron%20concentration%20%28VEC%29,of%20the%20periodic%20table"
+ },
+ "zintldia": {
+  "n": "Wikipedia: Zintl phase",
+  "q": "NaTl consists of a polyanion (—Tl−—)n with a covalent diamond structure.",
+  "u": "https://en.wikipedia.org/wiki/Zintl_phase#:~:text=NaTl%20consists%20of%20a%20polyanion,a%20covalent%20diamond%20structure"
+ },
+ "lialtype": {
+  "n": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6515420",
+  "q": "Altogether there are ten phases which crystallize in the NaTl structure type (LiAl [21], LiGa, LiIn, LiZn, LiCd [12], NaIn [22], NaTl [10], hp-KTl [17], hp-RbTl, and hp-CsTl [18]).",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6515420#:~:text=Altogether%20there%20are%20ten%20phases%20which"
+ },
+ "diasub": {
+  "n": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6515420",
+  "q": "As can be seen in Table 5, in both the cubic and the tetragonal NaTl structures, each sodium and thallium atom, respectively, is coordianted tetrahedrally by four atoms of the same sort, leading to a diamond sublattice.",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6515420#:~:text=As%20can%20be%20seen%20in%20Table,to%20a%20diamond%20sublattice"
+ },
+ "cuone": {
+  "n": "Wikipedia: Copper",
+  "q": "Copper, silver, and gold are in group 11 of the periodic table; these three metals have one s-orbital electron on top of a filled d-electron shell and are characterized by high ductility and electrical and thermal conductivity.",
+  "u": "https://en.wikipedia.org/wiki/Copper#:~:text=Copper%2C%20silver%2C%20and%20gold%20are%20in,electrical%20and%20thermal%20conductivity"
+ },
+ "cufilled": {
+  "n": "Wikipedia: Copper",
+  "q": "The filled d-shells in these elements contribute little to interatomic interactions, which are dominated by the s-electrons through metallic bonds.",
+  "u": "https://en.wikipedia.org/wiki/Copper#:~:text=The%20filled%20d%2Dshells%20in%20these%20elements,s%2Delectrons%20through%20metallic%20bonds"
+ },
+ "licuhp": {
+  "n": "https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure",
+  "q": "Lithium is known to react with gold and silver; however, no copper compounds are known to date.",
+  "u": "https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure#:~:text=Lithium%20is%20known%20to%20react%20with,are%20known%20to%20date"
+ },
+ "licugpa": {
+  "n": "https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure",
+  "q": "Pressures as low as 1 GPa lead to the formation of a complex layered phase LiCu, displaying two-dimensional kagomé lattice layers of Cu atoms.",
+  "u": "https://www.osti.gov/pages/biblio/1440597-enhanced-reactivity-lithium-copper-high-pressure#:~:text=Pressures%20as%20low%20as%201%20GPa,layers%20of%20Cu%20atoms"
  }
 }

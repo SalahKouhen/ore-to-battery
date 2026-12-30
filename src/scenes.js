@@ -17,6 +17,8 @@ MOL.CH4={p:[['C',0,0],['H',0,-44],['H',-44,0],['H',44,0],['H',0,44]]};
  const H=hs.map(i=>{let u=0,v=0;[P[i-1],P[i+1]].forEach(q=>{if(q){u-=q[0]-P[i][0];v-=q[1]-P[i][1]}});const l=Math.hypot(u,v)||1;return['H',P[i][0]+u/l*44-c(0),P[i][1]+v/l*44-c(1)]});
  MOL[k]={p:[...P.map(q=>['C',q[0]-c(0),q[1]-c(1)]),...H],bonds:[...P.slice(1).map((_,i)=>[i,i+1]),...hs.map((i,j)=>[i,n+j])]}});
 /* a piece of oil: carbons in a row, two hydrogens on each and one at either end */
+/* a flat net of atoms, each joined to its neighbours: aluminium with lithium's electrons, and diamond */
+[['alnet','Al'],['cnet','C']].forEach(([k,e])=>{const B=[];seqN(12).forEach(i=>{if(i%4<3)B.push([i,i+1]);if(i<8)B.push([i,i+4])});MOL[k]={p:seqN(12).map(i=>[e,(i%4-1.5)*84,((i/4|0)-1)*84]),bonds:B}});
 [['hchain',6],['hshort',3]].forEach(([k,n])=>{const x=i=>(i-(n-1)/2)*62;MOL[k]={p:[...seqN(n).map(i=>['C',x(i),0]),...seqN(n).map(i=>['H',x(i),-46]),...seqN(n).map(i=>['H',x(i),46]),['H',x(0)-46,0],['H',x(n-1)+46,0]],bonds:[...seqN(n-1).map(i=>[i,i+1]),...seqN(n).flatMap(i=>[[i,n+i],[i,2*n+i]]),[0,3*n],[n-1,3*n+1]]}});
 const LAB={};class World{constructor(){this.o={};this.z={};this.t={};this.r={}}
  add(id,ty,x,y,ch,from){this.o[id]={ty,x,y,ch:ch||'',j:1.5,from,a:1,bt:this.beat};return this}
@@ -57,6 +59,13 @@ const around=(x,y,r,n,s=0)=>seqN(n).map(i=>[x+Math.cos(i/n*6.283+s)*r,y+Math.sin
 const cellBase=w=>w.zone('g',60,70,250,420,'#3b4150','graphite').zone('o',690,70,250,420,'#4b4270','metal oxide').zone('s',488,70,24,420,'#ffffff','');
 const metal=(w,ty,n=5)=>w.grid('m',ty,190,170,8,3,90,100).each('m*',o=>o.j=.8)&&seqN(n).forEach(i=>w.add('e'+i,'e',240+i*130,220+(i%2)*100,'−'));
 /* key: stage:step -> list of scenes. id, question, answer, where else it applies, memory line, beats */
+/* falls from (x,y) to (X,Y) after t0 seconds */
+const FALL=(x,y,X,Y,t0)=>t=>{const u=Math.min(1,Math.max(0,(t-t0)/1.1));return[x+(X-x)*Math.min(1,u*1.6),y+(Y-y)*u*u]};
+/* n electrons going round at distance r; n outer electrons standing on the right, below, above and left */
+const PAIR=(w,k,x,y,n,r)=>seqN(n).forEach(i=>w.add(k+i,'e',x+r,y,'−').fly(k+i,t=>{const a=t*.9+i*6.283/n;return[x+r*Math.cos(a),y+r*Math.sin(a)]}));
+const OUT=(w,k,x,y,n)=>{[[65,0],[0,-65],[0,65],[-65,0]].slice(0,n).forEach(([a,b],i)=>w.add(k+i,'e',x+a,y+b,'−'));return w};
+/* a bar standing on y=450, h high */
+const BAR=(w,k,x,h,c,l)=>w.zone(k,x-65,450-h,130,h,c,l);
 /* six neighbours around a metal at x: four in a flat square seen from the side, one above, one below. CLOUD: the electron clouds that point at them */
 const SIX=(x,a,b,v)=>[[x-a,265-b],[x+a,265-b],[x-a,265+b],[x+a,265+b],[x,265-v],[x,265+v]];
 const CLOUD=(x,a,b)=>[[x,265,0,-100,'#ffd43b'],[x,265,0,100,'#ffd43b'],...[[-1,-1],[1,-1],[-1,1],[1,1]].map(([p,q])=>[x,265,p*a*.8,q*b*.8,'#5fd9c4'])];
@@ -143,7 +152,17 @@ const D={
  [tx('plate-0'),w=>w.zone('l',60,80,122,400,'#8a5230','dirty').zone('r',830,80,90,400,'#e0915a','pure').grid('c','Cu',150,120,1,4,0,90).add('i','Fe',92,390).add('y','S',92,210).add('ag','Ag',92,120).add('au','Au',92,300)],
  [tx('plate-1'),w=>w.ch('c1','2+').ch('c2','2+').to('c1',330,220).to('c2',380,340).add('e0','e',170,50,'−').add('e1','e',300,30,'−').run('e*',[[125,80],[125,28],[875,28],[875,80]],3)],
  [tx('plate-2'),w=>w.to('c1',805,230).to('c2',805,330).ch('c1','').ch('c2','')],
- [tx('plate-3'),w=>w.to('i',500,300).ch('i','2+').to('au',250,520).to('ag',330,520)]]]],
+ [tx('plate-3'),w=>{w.by('y',20,0).zone('l',60,80,20,400,'#8a5230','').ch('c0','2+').ch('c3','2+').to('c0',680,130).to('c3',680,430).to('i',500,300).ch('i','2+').fly('au',FALL(92,300,250,520,1)).fly('ag',FALL(92,120,330,520,1.4))}]]],
+ ['sludge',tx('sludge-q'),tx('sludge-a'),'','',[
+ [tx('sludge-0'),w=>{w.zone('l',110,70,370,310,'#8a5230','').grid('m','Cu',150,115,5,4,72,72);[['m7','Au'],['m16','Ag']].forEach(([k,e])=>{w.o[k].ty=e})}],
+ [tx('sludge-1'),w=>{w.noz('l');seqN(20).filter(i=>i!==7&&i!==16).forEach((i,n)=>w.to('m'+i,560+(n%6)*72,100+(n/6|0)*105).ch('m'+i,'2+'))}],
+ [tx('sludge-2'),w=>w.fly('m7',FALL(294,187,294,505,.5)).fly('m16',FALL(222,331,222,505,.9))],
+ [tx('sludge-3'),w=>w.add('g0','Au',366,505,'',[366,-40]).add('g1','Ag',438,505,'',[438,-40]).add('g2','Ag',150,505,'',[150,-40]).add('g3','Au',258,450,'',[258,-40]).add('g4','Ag',330,450,'',[330,-40]).txt('t0','anode slime',294,390)]]],
+ ['tug',tx('tug-q'),tx('tug-a'),'','',[
+ [tx('tug-0'),w=>[['Fe','26 protons'],['Cu','29 protons'],['Ag','47 protons'],['Au','79 protons']].forEach(([e,l],i)=>{const x=130+i*247;w.add('a'+i,e,x,250);PAIR(w,'e'+i,x,250,e==='Fe'?2:1,78);w.txt('t'+i,l,x,400)})],
+ [tx('tug-1'),w=>{w.gone('*');seqN(4).forEach(i=>w.not('t'+i));BAR(w,'p',300,258,'#b05a33','iron');BAR(w,'q',700,300,'#d98246','copper');w.add('b0','Fe',300,150).add('b1','Cu',700,108).txt('u','energy to pull two electrons off',500,525)}],
+ [tx('tug-2'),w=>{w.noz('p').noz('q').not('u').gone('*').add('d0','Cu',260,270,'2+').add('d1','Ag',740,270,'+').water('h',around(260,270,78,4,.785)).water('k',around(740,270,122,4,.785)).face('h*','d0').face('k*','d1').txt('v0','small, 2 plus: held tightly',260,470).txt('v1','big, 1 plus: held loosely',740,470)}],
+ [tx('tug-3'),w=>{w.gone('*').not('v0').not('v1');BAR(w,'p',250,251,'#d98246','copper');BAR(w,'q',500,246,'#9aa3b5','silver');BAR(w,'r',750,300,'#b8860b','gold');w.add('f0','Cu',250,157).add('f1','Ag',500,162).add('f2','Au',750,108).txt('u','energy to pull the first electron off',500,525)}]]]],
 '3:k':[['f_drum',tx('f_drum-q'),tx('f_drum-a'),'','',[
  [tx('f_drum-0'),w=>w.zone('w',-900,230,2800,330,'#2b7fb5','').drums({x:420,y:230,r:170,T:12})],
  [tx('f_drum-1'),w=>{seqN(10).forEach(i=>w.add('e'+i,'e',560,230,'−').fly('e'+i,t=>{const a=i*.628-t*.5236;return[420+138*Math.cos(a),230+138*Math.sin(a)]}));DROP.forEach((q,i)=>w.add('c'+i,'Cu',q[0],q[1],'2+'))}],
@@ -225,7 +244,17 @@ const D={
 '5:cu':[['cufoil',tx('cufoil-q'),tx('cufoil-a'),'','',[
  [tx('cufoil-0'),w=>w.grid('m','Al',220,300,4,3,72,72).grid('n','Cu',610,300,4,3,72,72).add('l0','Li',290,130,'+').add('l1','Li',690,130,'+').add('l2','Li',380,130,'+')],
  [tx('cufoil-1'),w=>w.to('l0',330,336).to('l2',400,408).each('m*',(o,i)=>{o.x+=(i%4-1.5)*26;o.y+=((i/4|0)-1)*24}).jig('m*',5)],
- [tx('cufoil-2'),w=>w.to('l1',720,232)]]]],
+ [tx('cufoil-2'),w=>w.to('l1',720,232)]]],
+ ['four',tx('four-q'),tx('four-a'),'','',[
+ [tx('four-0'),w=>{w.add('a','Al',230,270).add('l','Li',560,270);OUT(w,'ae',230,270,3);w.add('le','e',560,205,'−')}],
+ [tx('four-1'),w=>w.ch('a','−').ch('l','+').to('le',165,270).add('c','C',830,270)&&OUT(w,'ce',830,270,4).txt('t0','four outer electrons',230,400).txt('t1','carbon: also four',830,400)],
+ [tx('four-2'),w=>w.gone('*').not('t0').not('t1').add('n0','alnet',250,250).add('n1','cnet',750,250).txt('t2','aluminium, drawn flat',250,420).txt('t3','diamond, drawn flat',750,420)],
+ [tx('four-3'),w=>w.gone('n1').not('t3').not('t2').to('n0',500,250)&&seqN(6).forEach(i=>w.add('g'+i,'Li',416+(i%3)*84,208+(i/3|0)*84,'+',[416+(i%3)*84,-40]))]]],
+ ['nofour',tx('nofour-q'),tx('nofour-a'),'','',[
+ [tx('nofour-0'),w=>{w.add('a','Al',280,270).add('u','Cu',720,270);OUT(w,'ae',280,270,3);OUT(w,'ue',720,270,1);w.txt('t0','three to share',280,400).txt('t1','one to share',720,400)}],
+ [tx('nofour-1'),w=>w.add('l0','Li',470,130,'+').add('l1','Li',910,130,'+').add('x0','e',215,270,'−',[470,130]).add('x1','e',720,335,'−',[910,130]).txt('t0','now four',280,400).txt('t1','now two',720,400)],
+ [tx('nofour-2'),w=>{w.gone('*').not('t0').not('t1').grid('m','Cu',260,280,7,3,80,80).each('m*',o=>o.j=.8);seqN(6).forEach(i=>w.add('f'+i,'e',300+i*80,i%2?400:320,'−'));seqN(3).forEach(i=>w.add('g'+i,'Li',340+i*160,170,'+',[340+i*160,30]))}],
+ [tx('nofour-3'),w=>{w.gone('*').zone('p',180,70,640,70,'#9aa3b5','').zone('q',180,410,640,70,'#9aa3b5','').grid('k','Cu',290,190,7,1,70,0).grid('r','Li',290,255,7,1,70,0).grid('s','Cu',290,320,7,1,70,0).arr('d',500,20,500,64).arr('e',500,540,500,486)}]]]],
 '5:sbr':[['rub',tx('rub-q'),tx('rub-a'),tx('rub-3'),'',[
  [tx('rub-0'),w=>w.add('w0','worm',500,160).jig('w0',4)],
  [tx('rub-1'),w=>w.add('s0','short',300,380).add('s1','short',700,380).to('w0',500,320).add('w1','worm',500,440)],
