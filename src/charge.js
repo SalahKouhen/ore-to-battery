@@ -1,6 +1,6 @@
 /* ---------- charging and discharging ---------- */
 function settled(j){ion[j]=1;scene();ctl();
- if(j===0){timer=setTimeout(()=>s===9&&play(scenesFor('9:one')),900)}
+ if(j===0){timer=setTimeout(()=>s===9&&soon(()=>play(scenesFor('9:one'))),900)}
  else say(['','',U.slid,U.volts][Math.min(j+1,3)]);
  if(cur()<0)advance()}
 function push(n){if(anim||!step()?.c)return;let last=performance.now();const f=t=>{const j=cur();if(j<0){anim=0;return}ion[j]=Math.min(1,ion[j]+Math.min(50,t-last)/800);last=t;if(ion[j]>=1){n--;settled(j);if(n<=0||j===0||cur()<0){anim=0;return}}scene();anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
@@ -22,7 +22,7 @@ $('stage').addEventListener('click',e=>{const b=e.target.closest('.bin');if(!b||
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.s)});
 $('unote').textContent=U.note;
 /* ---------- start ---------- */
-function start(d){let o=d;if(o?.s===undefined)try{o=JSON.parse(localStorage.getItem(KEY))||(MODE==='play'?null:{s:1,max:1,geo:5});if(MODE!=='play'&&['?start','?play'].includes(location.search))o={...o,s:0,hist:[]}}catch{}o=upgrade(o);missed=(o?.missed||[]).filter(k=>SC[k]);geo=cl(o?.geo|0,0,GEO.length);max=cl(o?.max|0,0,S.length);hist=readHist(o?.hist);
+function start(d){let o=d;if(o?.s===undefined)try{o=JSON.parse(localStorage.getItem(KEY))||(MODE==='play'?null:{s:1,max:1,geo:5});if(MODE!=='play'&&['?start','?play'].includes(location.search))o={...o,s:0,hist:[]}}catch{}o=upgrade(o);missed=(o?.missed||[]).filter(k=>SC[k]);geo=cl(o?.geo|0,0,GEO.length);max=cl(o?.max|0,0,S.length);stars=(o?.stars||[]).filter(n=>S[n]&&factsFor(n).length);hist=readHist(o?.hist);
  if(!o)return begin();/* a new player */
  const k=ek(o?.here);let j=k?hist.findIndex(e=>ek(e)===k):-1;while(j>=0&&hist[j]?.l&&goneP(hist[j].k,hist[j].l[hist[j].n],hist[j].b))j++;/* a page removed since */
  if(hist[j]&&hist[j].s<=max){draw();return show(j)}load(cl(o?.s|0,0,Math.min(max,S.length-1)))}

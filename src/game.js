@@ -2,7 +2,7 @@
 let s=0,max=0,i=0,placed={},ion=Array(8).fill(0),kv=0,sel=null,timer=0,anim=0,drag=null;
 const KEY=MODE==='play'?'ore-to-battery-2':'ore-to-battery-debug-2',st=()=>S[s],step=()=>st().steps?.[i];
 /* here: the page on show, so that a game that is closed opens at the same page again */
-const saved=()=>({v:3,s,max,missed,geo,hist,here:hist[at]}),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved()))}catch{}};
+const saved=()=>({v:4,s,max,missed,stars,geo,hist,here:hist[at]}),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved()))}catch{}};
 /* shows a line in the workshop and reads it, if it is recorded. parts: the recorded lines it is made of. Gives the time the reading takes */
 const say=(m,bad,parts)=>{$('say').innerHTML=rich(m);$('say').className=bad?'bad':'';return V?0:readOut(parts||[m])};
 /* lines that come up again and again in the timed games are read only the first time */
@@ -53,9 +53,9 @@ function bins(){const x=st();if(!x.bins)return;$('stage').innerHTML=`<div id="bi
 const done=()=>st().bins?Object.keys(placed).length===st().items.length:i>=st().steps.length;
 function draw(){nav();ctl();bins();scene();batBtn();arrows();sources($('ss'),shopIds());fit(1)}
 function load(n,quiet){lastList=[];shut();if(intro)hideIntro();if(BASE[n])S[n].steps.forEach((a,q)=>a.d=BASE[n][q]);cancelAnimationFrame(anim);anim=0;clearTimeout(timer);drag=null;s=n;i=0;placed={};sel=null;kv=0;ion=Array(8).fill(n===10?1:0);draw();say(st().bins?SAY0:'',0,[]);save();if(TV)return;fill(n);if(n===0&&max===0&&geo<GEO.length){if(!geo&&hist.length<3)begin();else openGeo(geo);return}at=hist.findLastIndex(h=>h.s<n);if(!quiet&&SC['b_'+n]&&!hist.some(h=>h.s===n)){open_({k:'sc',list:['b_'+n],t:'b'});return}record();arrows();readShop()}
-function advance(){const a=step(),k=s+':'+(a.d||(a.k?'k':a.c?'c':'u'));i++;const ms=say(a.say);draw();$('ctl').inert=true;/* the next page waits until the line has been read */const n=s,m=i;timer=setTimeout(()=>{$('ctl').inert=false;s===n&&i===m&&play(scenesFor(k))},Math.max(1400,ms+300))}
+function advance(){const a=step(),k=s+':'+(a.d||(a.k?'k':a.c?'c':'u'));i++;const ms=say(a.say);draw();$('ctl').inert=true;/* the next page waits until the line has been read */const n=s,m=i;timer=setTimeout(()=>{$('ctl').inert=false;s===n&&i===m&&soon(()=>play(scenesFor(k)))},Math.max(1400,ms+300))}
 function drop(id,bin){const x=st();sel=null;
- if(x.bins){const want=x.to?.[id]||id;if(bin!==want){say(x.no[id],1);ctl();return}placed[id]=bin;say(yesSay(id));draw();const n=s;timer=setTimeout(()=>s===n&&play(scenesFor(n+':'+id)),900);return}
+ if(x.bins){const want=x.to?.[id]||id;if(bin!==want){say(x.no[id],1);ctl();return}placed[id]=bin;say(yesSay(id));draw();const n=s;timer=setTimeout(()=>s===n&&soon(()=>play(scenesFor(n+':'+id))),900);return}
  const a=step();if(!a?.d)return;
  /* any: the first that many steps can be done in any order */if(i<x.any&&x.steps.findIndex(q=>q.d===id)<x.any){const j=x.steps.findIndex((q,j)=>j>=i&&q.d===id);if(j<0)return;const keep=x.steps[i];if(j!==i){const A=x.steps;[A[i].d,A[j].d]=[A[j].d,A[i].d]}placed[id]=1;advance();return}
  if(a.d!==id){const early=s===7&&id==='pos'&&i===1?U.short:x.no?.[id]||'Hint: '+a.ask;say(early,1);if(s===8&&id==='water')open_({k:'sc',list:['x_hf'],side:1});return}

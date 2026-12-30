@@ -1,5 +1,5 @@
 #!/bin/bash
-# Close the debug window on the TV and open it again at the very start (notes are copied to debug/safe first). "debug-restart.sh play" opens it as a player sees it.
+# Close the debug window on the TV and open it again at the very start (notes are copied to debug/safe first). "debug-restart.sh play" opens it as a player sees it, "debug-restart.sh here" the same but at the page where the game was left.
 cd "$HOME/ore-to-battery-tv"; cp -p debug/src/edits.json "debug/safe/edits-$(date +%Y-%m-%d-%H%M%S)-before-restart.json"
 curl -s -o /dev/null -m 5 http://localhost:8770/ || { cd debug/src; nohup python3 debug_server.py 8770 >../server.log 2>&1 </dev/null & sleep 3; }
 P=$(ps ax -o pid=,command= | grep "MacOS/Google Chrome " | grep "user-data-dir=$HOME/ore-to-battery-tv/chrome-debug" | grep -v Helper | awk '{print $1}')

@@ -5,7 +5,7 @@ const J=JSON.parse(await T(`(()=>{const o=[],P=(g,id,kind,text)=>text&&o.push({g
  P(0,'n.title','Title of the game',INTRO.title);P(0,'n.head','Contents',INTRO.head);/* n.head is recorded as the whole contents page */
  synth(-1).forEach(e=>{x_(0,e);const g=GEO[e.n];if(e.b===0&&g.hint)P(0,'h.'+g.k,'Globe hint',g.hint)});P(0,'m.sea','Globe message',GMSG.sea);
  S.forEach((x,n)=>{const g=n+1,p='s'+n+'.';let first=1,asked=new Set();const intro=()=>{P(g,p+'t','Workshop title',x.t);P(g,p+'goal','Workshop instructions',x.goal);if(x.bins)P(g,'say0','Workshop instructions',SAY0);x.items.forEach(q=>P(g,'name.'+q[1].toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),'Material name',q[1]))};
-  let li=0;synth(n).forEach(e=>{if(e.k==='shop'&&first){first=0;intro()}
+  let li=0;synth(n).flatMap(e=>e.k==='made'?[...factPages(n),e]:[e]).forEach(e=>{if(e.k==='shop'&&first){first=0;intro()}
    if(!x.bins&&(e.k==='shop'||e.i>li)){while(li<e.i){const a=x.steps[li];P(g,p+li+'.say','Workshop result',a.say);li++}}
    if(!x.bins&&e.k==='shop'&&!asked.has(e.i)&&x.steps[e.i]){asked.add(e.i);P(g,p+e.i+'.ask','Workshop instructions',x.steps[e.i].ask)}
    if(e.k==='geo'){const G=TRIP.find(t=>'g_'+t.k===e.l[e.n]);if(e.b===0&&G?.hint)setTimeout(()=>0);x_(g,e);if(e.b===0&&G?.hint)P(g,'h.'+G.k,'Globe hint',G.hint)}else x_(g,e)});

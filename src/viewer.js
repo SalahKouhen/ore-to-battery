@@ -60,6 +60,17 @@ function shut(){clearTimeout(vt);hush();V=null;$('mol').hidden=true;$('geo').hid
 /* what follows when a list of pages is finished, by its tag t */
 /* the end of the game: back to the title slide for another round. max stays, so every workshop is still unlocked */
 const CONT={p:()=>{if(done())endStage();else if(step()?.u)discharge();else if(step()?.c&&ion[0]>=1)say(U.skin)},trip:()=>s===S.length-1?begin():load(s+1)};
+/* ---------- fun facts: a star on the "You made" page. Claimed, it stays at the top and plays the fact again ---------- */
+/* stars: the workshops whose fun fact was claimed. starT: when the last one was, for its little jump */
+let stars=[],starT=0;
+const STAR='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 30 17.5 44.500 19 33.700 29 36.800 43.500 24 36 11.200 43.500 14.300 29 3.500 19 18 17.500Z" fill="#ffc933" stroke="#b97a00" stroke-width="2.500" stroke-linejoin="round"/></svg>';
+const hasFact=n=>factsFor(n).some(id=>SC[id].b.some((_,b)=>!goneP('sc',id,b)));
+const starBar=()=>TV||!stars.length?'':`<span class="stars">${stars.filter(hasFact).map(n=>`<button class="star${n===stars.at(-1)&&Date.now()-starT<900?' new':''}" data-star="${n}" aria-label="Fun fact again: ${SC[factsFor(n)[0]].q}" title="${SC[factsFor(n)[0]].q}">${STAR}</button>`).join('')}</span>`;
+/* the fun fact is a detour: closing it at any page goes back to what was on the screen before (V.ret), or to the workshop */
+function openFact(n){const r=V?.star!==undefined?V.ret:V,then=V?.star!==undefined?V.then:null;if(V?.k==='geo')cancelAnimationFrame(gturn);shut();V={k:'sc',list:factsFor(n),n:0,b:0,rep:0,paused:false,side:1,fact:1,star:n,ret:r||null,then};if(goneP('sc',V.list[0],0))Object.assign(V,nextP());paintV()}
+function claim(n){if(!stars.includes(n)){stars.push(n);starT=Date.now();save()}openFact(n)}
+/* pages that come by themselves after a short wait: not on top of a fun fact, but when it is closed */
+const soon=f=>{if(V?.star!==undefined&&!V.ret)V.then=f;else f()};
 function closeV(){if(V?.ret){const r=V.ret;shut();V=r;paintV();return}const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card'){record();readShop()}arrows()}
 const play=list=>{if(!list.length){CONT.p();record();arrows();readShop();return}lastList=list;open_({k:'sc',list,t:'p'})};
 const nextUp=n=>n===S.length-1?'Start again':'Next: '+S[n+1].t;
@@ -68,15 +79,15 @@ function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=t
  if(V.k==='geo'){$('mol').hidden=true;stageCv.stop();paintGeo();return}$('geo').hidden=true;
  $('mol').hidden=false;const S1=V.k==='made'?null:SC[cid()],bt=S1&&V.k!=='quiz'?S1.b[V.b]:null;
  $('mol').dataset.k=hint()?'hint':V.k;$('mq').textContent=V.k==='made'?'You made: '+S[V.s??s].out[0]:V.k==='quiz'?'From memory':S1.q;
- $('mn').textContent=V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
+ $('mn').textContent=V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.k!=='made'&&V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
  const pc=bt&&SPIC[cid()+'-'+V.b];bp=!!bt&&isBat();$('bp').hidden=!bp;if(bp)paintBat();else $('bp').innerHTML='';cv.hidden=!!pc||bp||V.k==='made'||(V.k==='quiz'&&!V.rev);$('mp').hidden=!pc;if(pc){const im=$('mp').querySelector('img');im.src=PHOTO[pc.k];im.alt=pc.alt;im.style.objectFit=pc.fit?'contain':'';im.style.clipPath=pc.clip||'';$('mpc').innerHTML=rich(pc.cap)+(!pc.url?'':` ${pc.pre||'Photo'}: <a href="${pc.url}" target="_blank" rel="noopener">${pc.by}</a>, ${pc.from||'Wikimedia Commons'}`)}
  $('mc').className=bt?.[2]||'';$('mc').innerHTML=V.k==='made'||hint()?'':rich(V.k==='quiz'?(V.rev?S1.an:S1.qz||S1.q):bt[0].startsWith(S1.q+' ')?bt[0].slice(S1.q.length+1):bt[0].startsWith(S1.q+'. ')?bt[0].slice(S1.q.length+2):bt[0]);sources($('ms'),hint()?[]:pageIds());
  $('md').innerHTML=V.k==='sc'||V.k==='card'?S1.b.map((_,i)=>i!==V.b&&goneP(V.k,cid(),i)?'':`<i class="${i<=V.b?'on':''}"></i>`).join(''):'';
  if(!cv.hidden)V.k==='quiz'?stageCv.loop(cid()):stageCv.set(cid(),hint()?'hint':V.b);
  const B=(id,t,c='')=>`<button class="go ${c}" id="${id}">${t}</button>`;
- $('mb').innerHTML=TV?'':V.k==='ruin'?B('vagain','Try again'):V.k==='made'?B('vgo',TRIP.find(t=>t.n===s)?.btn||nextUp(s)):V.k==='quiz'?(V.rev?B('vyes','I knew it')+B('vno','Ask me again later','alt'):B('vrev','Show me the answer')):hint()?B('vuse',st().bins?'Choose where it goes':'Use it')+B('vput','Put it back','alt'):B('vback','Back','alt')+B('vsay','Again','alt')+(bp&&lastBeat()?(V.side&&!TAPS[+cid().slice(2)]?B('vnext',V.ret?'Back to the end':'Back to the workshop'):''):B('vnext',lastBeat()?(nextP()?'Next why':'Got it'):'Next')+(V.fact?B('vskip','Skip','alt'):''));
+ $('mb').innerHTML=TV?'':V.k==='ruin'?B('vagain','Try again'):V.k==='made'?(hasFact(V.s??s)&&!stars.includes(V.s??s)?`<span class="claim">${STAR}${B('vclaim','Claim fun fact','alt')}</span>`:'')+B('vgo',TRIP.find(t=>t.n===s)?.btn||nextUp(s)):V.k==='quiz'?(V.rev?B('vyes','I knew it')+B('vno','Ask me again later','alt'):B('vrev','Show me the answer')):hint()?B('vuse',st().bins?'Choose where it goes':'Use it')+B('vput','Put it back','alt'):B('vback','Back','alt')+B('vsay','Again','alt')+(bp&&lastBeat()?(V.side&&!TAPS[+cid().slice(2)]?B('vnext',V.ret?'Back to the end':'Back to the workshop'):''):B('vnext',lastBeat()?(nextP()?'Next why':'Got it'):'Next')+(V.fact?B('vskip','Exit','alt'):''));
  const on=(id,f)=>$(id)&&($(id).onclick=f);
- on('vgo',()=>{if(V.side){V.then=null;closeV()}const n=s,t=TRIP.filter(q=>q.n===n);shut();t.length?openTrip(t,'trip',nextUp(n)):CONT.trip()});on('vrev',()=>{V.rev=1;paintV()});
+ on('vclaim',()=>claim(V.s??s));on('vgo',()=>{if(V.side){V.then=null;closeV()}const n=s,t=TRIP.filter(q=>q.n===n);shut();t.length?openTrip(t,'trip',nextUp(n)):CONT.trip()});on('vrev',()=>{V.rev=1;paintV()});
  on('vyes',()=>mark(1));on('vno',()=>mark(0));on('vback',()=>move(-1));on('vsay',()=>{V.rep++;paintV()});
  on('vagain',closeV);on('vnext',step_);on('vskip',()=>closeV());
  on('vput',()=>{V.then=null;closeV();say('Back on the shelf.')});on('vuse',()=>{const id=V.item;V.then=null;closeV();if(st().bins){sel=id;document.querySelectorAll('.item').forEach(q=>q.classList.toggle('sel',q.dataset.i===id));say('Now tap where it goes.')}else drop(id)});
@@ -96,7 +107,6 @@ function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;
  if(!c||hint()||V.paused||!textOf().trim())return;
  if(window.SRV){if(TV){au.src='/a/'+c+'.mp3?'+(window.DURV||'');let fb=0;const other=()=>{if(!fb&&V===me){fb=1;try{const u=new SpeechSynthesisUtterance(textOf());u.lang='en-GB';speechSynthesis.speak(u)}catch{}}};au.onerror=other;au.play().catch(()=>{})}return}
  if(sound&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(textOf());const v=speechSynthesis.getVoices().filter(x=>/^en/.test(x.lang));u.voice=v.find(x=>/natural|neural|premium|enhanced/i.test(x.name)&&/GB/.test(x.lang))||v.find(x=>/natural|neural|google uk/i.test(x.name))||v.find(x=>/GB/.test(x.lang))||v[0]||null;u.rate=.95;speechSynthesis.speak(u)}}
-/* ---------- end of a stage: remember it, one fun fact at a time, then move on ---------- */
+/* ---------- end of a stage: remember it, then what you made ---------- */
 function endStage(){const list=stageList(s),old=missed.filter(x=>!list.includes(x)).slice(0,3);open_({k:'quiz',list:[...old,...list],t:'q'})}
-CONT.q=()=>{const f=factsFor(s);f.length?open_({k:'sc',list:f,fact:1,t:'f'}):CONT.f()};
-CONT.f=()=>{max=Math.max(max,Math.min(s+1,S.length-1));if(s===S.length-1)max=S.length;save();nav();open_({k:'made',list:stageList(s)})};
+CONT.q=()=>{max=Math.max(max,Math.min(s+1,S.length-1));if(s===S.length-1)max=S.length;save();nav();open_({k:'made',list:stageList(s)})};
