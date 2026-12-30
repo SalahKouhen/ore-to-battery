@@ -39,10 +39,13 @@ def lines():
         if v:
             said=v[4] if len(v)>4 else o['text'];l['v']=v[:4]+([said] if said!=l['text'] else [])
         if not v or len(l['v'])>4:late.append(l['id'])
+    # t: the take in the game, and whether its page still has the words it was made for
+    M='voice-page/mine/mine.json';flat=lambda t:re.sub('[^a-z0-9]+','',t.lower());M=load(M) if os.path.exists(M) else {}
+    for l in J['lines']:
+        if l['id'] in M:m=M[l['id']];l['t']=[m['take'],int(flat(m['words'])==flat(l['text']))]
     save('voice-page/pub/lines.json',J,separators=(',',':'));open('voice-page/pub/index.html','w',encoding='utf8',newline='\n').write(open('voice-page/index.html',encoding='utf8').read())
-    M='voice-page/mine/mine.json'
-    if os.path.exists(M):
-        flat=lambda t:re.sub('[^a-z0-9]+','',t.lower());W={l['id']:l['text'] for l in J['lines']};M=load(M)
+    if M:
+        W={l['id']:l['text'] for l in J['lines']}
         print('  own voice:',len(M),'lines | words changed since, so not used:',[k for k,m in M.items() if k in W and flat(m['words'])!=flat(W[k])] or 'none')
     if late:print(f"  computer voice still to be made for {len(late)}: {' '.join(late[:12])}  (python make.py voice)")
 def voice():

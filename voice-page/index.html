@@ -21,6 +21,7 @@ button{border:0;padding:8px 14px;font-weight:500;cursor:pointer;background:#2d42
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
 .play{background:var(--go);color:#15151d}.rec{background:var(--rec)}.two button{min-height:54px;font-size:18px;font-weight:700}
+button.todo{width:100%;min-height:54px;font-size:18px;font-weight:700;background:var(--go);color:#15151d;margin:8px 0 12px}.why{color:var(--go);font-size:14px;font-weight:700;margin:6px 0}
 .on{outline:4px solid #fff}
 .take{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 .take label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.take input{width:22px;height:22px;flex:none;accent-color:var(--go)}
@@ -32,7 +33,7 @@ button:disabled{opacity:.45;cursor:default}
 [hidden]{display:none!important}
 #tv{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9;background:var(--bg)}
 </style></head><body>
-<main><h1>Voice lines</h1><p class="soft" id="sum">Loading your recordings…</p><div class="warn" id="warn" role="alert" hidden></div></main>
+<main><h1>Voice lines</h1><p class="soft" id="sum">Loading your recordings…</p><div class="warn" id="warn" role="alert" hidden></div><button class="todo" id="todo" aria-pressed="false" disabled>Show every line still to record</button></main>
 <div class="bar"><div><select id="grp" aria-label="Part of the game"></select><select id="flt" aria-label="Which lines"><option value="">All lines</option><option value="no">Not recorded by me</option><option value="me">Recorded by me</option><option value="fix">Needs a look</option><option value="ed">Text changed</option><option value="note">With a note</option></select><input id="q" type="search" placeholder="Search every line" aria-label="Search every line"></div></div>
 <main id="list"></main>
 <main><h2>Notes about the whole page</h2><article id="c:page"></article><p class="soft" id="foot"></p></main>
@@ -103,7 +104,7 @@ function row(id,t,name,small,del_){const k=id+'~'+t,u=use(id)===t,m=t==='ai'?nul
  if(m?.note)W.push(el('div',{},m.note));if(said!==undefined&&said.trim()!==text(id).trim()){W.push(el('div',{},(m?'You said: ':'It says: ')+said));if(m)W.push(el('button',{textContent:'Use these words',onclick:()=>{const a=$('t:'+id);a.value=said;size(a);typed(id,said);flush(id)}}))}
  let d=el('span');if(del_){d=el('button',{textContent:'Delete',onclick(){if(this.dataset.s){this.disabled=true;return del(id,t)}this.dataset.s=1;this.textContent='Really?';this.classList.add('rec');setTimeout(()=>{if(this.isConnected&&!this.disabled){delete this.dataset.s;this.textContent='Delete';this.classList.remove('rec')}},3500)}})}
  return el('div',{class:'take'},el('label',{},el('input',{type:'radio',name:'u:'+id,checked:u,disabled:!ready,onchange:()=>change(id,d=>{d.use=t}).catch(()=>{warn('That choice was not saved. Check the connection.');patch(id)})}),el('span',{class:u?'used':''},name+(u?' (used)':''),el('small',{textContent:small}))),el('button',{textContent:now===k?'Stop':'Play','aria-label':(now===k?'Stop ':'Play ')+name,onclick:()=>play(id,t)}),d,W.length?el('div',{class:'words'},...W):null)}
-function rows(id){const T=takes(id),u=use(id),v=BY[id].v,box=[],k=id+'~'+u,rec=R?.id===id,can=u!=='ai'||v;
+function rows(id){const T=takes(id),u=use(id),v=BY[id].v,box=[],k=id+'~'+u,rec=R?.id===id,can=u!=='ai'||v,w=ready&&todo?left(id)||'Done':'';if(w)box.push(el('p',{class:'why',textContent:w}));
  box.push(el('div',{class:'two'},el('button',{class:'play'+(now===k?' on':''),disabled:!can||!!R,textContent:now===k?'Stop':'Play',onclick:()=>play(id,use(id))}),el('button',{class:'rec'+(rec&&R.state==='on'?' on':''),disabled:!ready||!micOK||!!R&&!rec,textContent:rec?(R.state==='on'?'Stop (0 s)':'Starting…'):'Record',onclick:()=>record(id)})));
  if(rec&&R.state==='on')box.push(el('p',{class:'soft'},'Recording. Read the line now. ',el('button',{class:'plain',textContent:'Throw this one away',onclick:()=>R.cancel()})));
  if(!micOK){const f=el('input',{type:'file',accept:'audio/*',hidden:true,onchange(){file(id,this.files[0])}});box.push(el('p',{},f,el('button',{class:'plain',textContent:'Add a file',onclick:()=>f.click()})))}
@@ -119,12 +120,19 @@ function patch(id){const c=$('c:'+id);if(!c)return;patchNote(id);if(id==='page')
 const patchAll=()=>document.querySelectorAll('article').forEach(c=>patch(c.id.slice(2)));
 const q=()=>$('q').value.trim().toLowerCase();
 const bad=id=>{const u=use(id);if(u==='ai')return takes(id).some(x=>x[1].note)||edited(id);const m=doc(id).takes[u];return!!m.note||m.said.trim()!==text(id).trim()};
+/* what is left to do for a line: not recorded, or the take in use no longer goes with the words. BY[id].t: [the take that is in the game, does it still fit].
+   A take with words a little different from the page on purpose is in the game, so it counts as done */
+const flat=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,''),left=id=>{const T=takes(id),u=use(id);if([...mem.values()].some(p=>p.line===id))return'';if(!T.length)return'Not recorded yet';if(u==='ai')return'The computer voice is in use';
+ const m=doc(id).takes[u],g=BY[id].t;if(m.note)return m.note;if(g?.[0]===u)return!g[1]||flat(text(id))!==flat(BY[id].text)&&flat(text(id))!==flat(m.said)?'Record again: the words have changed':'';return flat(m.said)===flat(text(id))?'':'Record again: the words have changed'};
+let todo=false;const count=()=>L.filter(l=>left(l.id)).length;
 const FL={no:id=>!takes(id).length,me:id=>takes(id).length>0,fix:bad,ed:edited,note:id=>!!note(id)};
-function show(){const g=+$('grp').value,f=FL[$('flt').value],s=q(),M=L.filter(l=>(s?(text(l.id)+' '+l.kind).toLowerCase().includes(s):l.g===g)&&(!f||f(l.id))),N=60;let n=0;const box=$('list');box.replaceChildren(el('h2',{textContent:s?`${M.length} lines found`:G[g]}));
+function show(){$('todo').setAttribute('aria-pressed',todo);document.querySelector('.bar').hidden=todo;if(todo){const M=L.filter(l=>left(l.id));let n=0;const box=$('list');box.replaceChildren(el('h2',{id:'lefth'}));const more=()=>{box.querySelector('.more')?.remove();const part=M.slice(n,n+=40);const C=part.map(card);part.forEach((l,i)=>{const p=M[M.indexOf(l)-1];if(!p||p.g!==l.g)box.append(el('h2',{textContent:G[l.g]}));box.append(C[i]);size(C[i].querySelector('textarea'))});if(n<M.length)box.append(el('button',{class:'more',textContent:`Show ${Math.min(40,M.length-n)} more`,onclick:more}))};more();return sum()}
+ const g=+$('grp').value,f=FL[$('flt').value],s=q(),M=L.filter(l=>(s?(text(l.id)+' '+l.kind).toLowerCase().includes(s):l.g===g)&&(!f||f(l.id))),N=60;let n=0;const box=$('list');box.replaceChildren(el('h2',{textContent:s?`${M.length} lines found`:G[g]}));
  const more=()=>{box.querySelector('.more')?.remove();const part=M.slice(n,n+=N).map(card);box.append(...part);part.forEach(c=>size(c.querySelector('textarea')));if(n<M.length)box.append(el('button',{class:'more',textContent:`Show ${Math.min(N,M.length-n)} more`,onclick:more}))};
  if(M.length)more();else box.append(el('p',{class:'soft'},'No lines here with this choice.'));if(!s&&g<G.length-1)box.append(el('p',{},el('button',{class:'play',textContent:'Next: '+G[g+1],onclick:()=>{$('grp').value=g+1;store.set('grp',g+1);show();scrollTo(0,0)}})))}
 function sum(){const n=L.filter(l=>takes(l.id).length).length,b=L.filter(l=>bad(l.id)).length;if(ready)$('sum').textContent=`${n} of ${L.length} lines recorded by you${b?`, ${b} need a look`:''}`;
  [...$('grp').options].forEach((o,g)=>{const I=L.filter(l=>l.g===g);o.textContent=`${G[g]} (${I.filter(l=>takes(l.id).length).length} of ${I.length})`});
+ const c=count(),h=$('lefth');$('todo').disabled=!ready;$('todo').textContent=todo?'Back to the parts of the game':ready?`Show every line still to record (${c})`:'Show every line still to record';if(h)h.textContent=c?`${c} lines still to record`:'Everything is recorded';
  let s=0;for(const id in D)for(const t in D[id].takes||{})s+=(D[id].takes[t].dur||5)*8000*1.34;$('foot').textContent=`Saved recordings take about ${Math.max(1,Math.round(s/1e6))} MB of 100 MB.`}
 /* ---------- the TV: open this page with #tv there, and it shows the game at the line you are on here (now/line {id,g,at}) ---------- */
 let cur='',ft,moved=false;
@@ -144,7 +152,7 @@ addEventListener('hashchange',()=>location.reload());
 async function start(){if(location.hash==='#tv')return tv();
  const J=await(await fetch('lines.json')).json();G=J.groups;L=J.lines;L.forEach(l=>BY[l.id]=l);BY.page={id:'page',text:''};$('c:page').append(noteBox('page'));
  $('grp').append(...G.map((g,i)=>el('option',{value:i,textContent:g})));$('grp').value=Math.min(+store.get('grp')||0,G.length-1);
- $('grp').onchange=()=>{store.set('grp',$('grp').value);$('q').value='';show();scrollTo(0,0)};$('flt').onchange=show;let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(show,250)};show();
+ $('grp').onchange=()=>{store.set('grp',$('grp').value);$('q').value='';show();scrollTo(0,0)};$('flt').onchange=show;$('todo').onclick=()=>{todo=!todo;show();if(!todo)patchAll();scrollTo(0,0)};let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(show,250)};show();
  const slow=setTimeout(()=>warn('Your recordings cannot be reached yet. Check the connection; this page keeps trying.'),10000);
  db=await window.claude?.use?.('db')??null;if(!db){clearTimeout(slow);return warn('Your recordings cannot be reached. Open this page while signed in to Claude.')}
  db.collection('lines').limit(1000).onSnapshot(s=>{const seen={};s.docs.forEach(d=>{if(BY[d.id])seen[d.id]=d.data()});const old=D;D=seen;const first=!ready&&!s.metadata.fromCache;
