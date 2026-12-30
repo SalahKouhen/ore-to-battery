@@ -2321,5 +2321,22 @@
   "u": "/quote/ecopen",
   "p": 5,
   "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "licolour": {
+  "n": "Wikipedia: Graphite intercalation compound",
+  "q": "This staging behavior is also associated with a change in the color - as Li is intercalated, the color changes from blue, to red, to gold.",
+  "u": "https://en.wikipedia.org/wiki/Graphite_intercalation_compound#:~:text=This%20staging%20behavior%20is%20also%20associated,to%20red%2C%20to%20gold"
+ },
+ "seinm": {
+  "n": "Peled 2017, review of the skin on the graphite, page 11",
+  "q": "The typical thickness of the anode SEI in lithium and lithiumion batteries is in the range of 10–100 nm.",
+  "u": "/quote/seinm",
+  "p": 11,
+  "d": "https://doi.org/10.1149/2.1441707jes"
+ },
+ "lightnm": {
+  "n": "Wikipedia: Visible spectrum",
+  "q": "A typical human eye will respond to wavelengths from about 380 to about 750 nanometers.",
+  "u": "https://en.wikipedia.org/wiki/Visible_spectrum#:~:text=A%20typical%20human%20eye%20will%20respond,to%20about%20750%20nanometers"
  }
 }

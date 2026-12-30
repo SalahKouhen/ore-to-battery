@@ -4037,5 +4037,33 @@
   "alts": [
    "The authors found that polymerization reactions initiated by open vinylene carbonate (VC) or open-EC radical anions reacting with VC molecules are thermodynamically more favorable than those reacting with EC molecules."
   ]
+ },
+ "licolour": {
+  "key": "w:Graphite_intercalation_compound",
+  "url": "https://en.wikipedia.org/wiki/Graphite_intercalation_compound",
+  "quote": "This staging behavior is also associated with a change in the color - as Li is intercalated, the color changes from blue, to red, to gold.",
+  "n": 1,
+  "alts": [
+   "This staging behavior is also associated with a change in the color - as Li is intercalated, the color changes from blue, to red, to gold."
+  ]
+ },
+ "seinm": {
+  "key": "paper:peled",
+  "url": "paper:peled",
+  "quote": "The typical thickness of the anode SEI in lithium and lithiumion batteries is in the range of 10–100 nm.",
+  "n": 1,
+  "alts": [
+   "The typical thickness of the anode SEI in lithium and lithiumion batteries is in the range of 10–100 nm."
+  ]
+ },
+ "lightnm": {
+  "key": "w:Visible_spectrum",
+  "url": "https://en.wikipedia.org/wiki/Visible_spectrum",
+  "quote": "A typical human eye will respond to wavelengths from about 380 to about 750 nanometers.",
+  "n": 2,
+  "alts": [
+   "A typical human eye will respond to wavelengths from about 380 to about 750 nanometers.",
+   "Limits of the eye's overall range of sensitivity extends from about 310 to 1,050 nanometers"
+  ]
  }
 }

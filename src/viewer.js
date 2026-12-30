@@ -61,7 +61,7 @@ function shut(){clearTimeout(vt);hush();V=null;$('mol').hidden=true;$('geo').hid
 const result=()=>step()?.c&&ion[0]>=1?U.skin:st().steps[i-1]?.say||'';
 /* what follows when a list of pages is finished, by its tag t */
 /* the end of the game: back to the title slide for another round. max stays, so every workshop is still unlocked */
-const CONT={p:()=>{if(st().bins){if(done())endStage();return}say(result(),0,[]);if(step()?.u)discharge()},trip:()=>s===S.length-1?begin():load(s+1)};
+const CONT={p:()=>{if(st().bins){if(done())endStage();return}say(result(),0,[]);if(step()?.u)discharge()},know:()=>endStage(1),trip:()=>s===S.length-1?begin():load(s+1)};
 /* ---------- fun facts: a star on the "You made" page. Claimed, it stays at the top and plays the fact again ---------- */
 /* stars: the workshops whose fun fact was claimed. starT: when the last one was, for its little jump */
 let stars=[],starT=0;
@@ -81,7 +81,7 @@ function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=t
  if(V.k==='geo'){$('mol').hidden=true;stageCv.stop();paintGeo();return}$('geo').hidden=true;
  $('mol').hidden=false;const S1=V.k==='made'?null:SC[cid()],bt=S1&&V.k!=='quiz'?S1.b[V.b]:null;
  $('mol').dataset.k=hint()?'hint':V.k;$('mq').textContent=V.k==='made'?'You made: '+S[V.s??s].out[0]:V.k==='quiz'?'From memory':S1.q;
- $('mn').textContent=V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.k!=='made'&&V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
+ $('mn').textContent=V.t==='know'?U.know:V.k==='quiz'?`${V.n+1} of ${V.list.length}`:V.k!=='made'&&V.list?.length>1?`Why ${V.n+1} of ${V.list.length}`:'';
  const pc=bt&&SPIC[cid()+'-'+V.b];bp=!!bt&&isBat();$('bp').hidden=!bp;if(bp)paintBat();else $('bp').innerHTML='';cv.hidden=!!pc||bp||V.k==='made'||(V.k==='quiz'&&!V.rev);$('mp').hidden=!pc;if(pc){const im=$('mp').querySelector('img');im.src=PHOTO[pc.k];im.alt=pc.alt;im.style.objectFit=pc.fit?'contain':'';im.style.clipPath=pc.clip||'';$('mpc').innerHTML=rich(pc.cap)+(!pc.url?'':` ${pc.pre||'Photo'}: <a href="${pc.url}" target="_blank" rel="noopener">${pc.by}</a>, ${pc.from||'Wikimedia Commons'}`)}
  $('mc').className=bt?.[2]||'';$('mc').innerHTML=V.k==='made'||hint()?'':rich(V.k==='quiz'?(V.rev?S1.an:S1.qz||S1.q):bt[0].startsWith(S1.q+' ')?bt[0].slice(S1.q.length+1):bt[0].startsWith(S1.q+'. ')?bt[0].slice(S1.q.length+2):bt[0]);sources($('ms'),hint()?[]:pageIds());
  $('md').innerHTML=V.k==='sc'||V.k==='card'?S1.b.map((_,i)=>i!==V.b&&goneP(V.k,cid(),i)?'':`<i class="${i<=V.b?'on':''}"></i>`).join(''):'';
@@ -104,11 +104,11 @@ const mine=t=>VOICE[spoken(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'')];
 function readOut(list){hush();const q=sound?list.map(mine).filter(Boolean):[],ms=q.reduce((a,c)=>a+c[1]*1000,0),go=()=>{au.onended=null;if(q.length){au.src=q.shift()[0];au.onended=go;au.play().catch(()=>{})}};go();return ms}
 /* in the workshop: its name and what to do, or only the next thing to do. after: straight after the whys of a step, what came of it comes first */
 function readShop(after){if(V||intro||TV)return;const x=st(),a=step();if(after&&!x.bins){readOut([result(),a?.c&&ion[0]>=1?'':a?.ask]);return}if(done())return;readOut(x.bins?(Object.keys(placed).length?[]:[x.t,x.goal,SAY0]):i?[a.ask]:[x.t,x.goal,a.ask])}
-function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;
+function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;/* the battery so far has no voice, and what went wrong is read only the first time */if(/^(b_now|b_full|g_map)$/.test(/sc|geo/.test(V.k)?cid():'')||V.k==='ruin'&&!once(textOf()).length)return;
  if(!TV&&!V.paused){const t=hint()?st().items.find(q=>q[0]===V.item)?.[1]:V.k==='made'?$('mq').textContent:(V.k==='quiz'&&!V.rev?$('mq').textContent+'. ':'')+textOf();if(readOut([t]))return}
  if(!c||hint()||V.paused||!textOf().trim())return;
  if(window.SRV){if(TV){au.src='/a/'+c+'.mp3?'+(window.DURV||'');let fb=0;const other=()=>{if(!fb&&V===me){fb=1;try{const u=new SpeechSynthesisUtterance(textOf());u.lang='en-GB';speechSynthesis.speak(u)}catch{}}};au.onerror=other;au.play().catch(()=>{})}return}
  if(sound&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(textOf());const v=speechSynthesis.getVoices().filter(x=>/^en/.test(x.lang));u.voice=v.find(x=>/natural|neural|premium|enhanced/i.test(x.name)&&/GB/.test(x.lang))||v.find(x=>/natural|neural|google uk/i.test(x.name))||v.find(x=>/GB/.test(x.lang))||v[0]||null;u.rate=.95;speechSynthesis.speak(u)}}
 /* ---------- end of a stage: remember it, then what you made ---------- */
-function endStage(){const list=stageList(s),old=missed.filter(x=>!list.includes(x)).slice(0,3);open_({k:'quiz',list:[...old,...list],t:'q'})}
+function endStage(known){if(s===S.length-1&&known!==1){open_({k:'sc',list:KNOW,t:'know'});return}const list=stageList(s),old=missed.filter(x=>!list.includes(x)).slice(0,3);open_({k:'quiz',list:[...old,...list],t:'q'})}
 CONT.q=()=>{max=Math.max(max,Math.min(s+1,S.length-1));if(s===S.length-1)max=S.length;save();nav();open_({k:'made',list:stageList(s)})};

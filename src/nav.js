@@ -7,7 +7,7 @@
 let hist=[],at=-1;
 const BASE=S.map(x=>x.any?x.steps.map(a=>a.d):0),NIL=Array(8).fill(0);
 const stageKeys=n=>S[n].bins?S[n].items.map(q=>q[0]):n===9?['one','c','seal']:S[n].steps.map(a=>a.d||(a.k?'k':'u'));
-const stageList=n=>stageKeys(n).flatMap(k=>scenesFor(n+':'+k));
+const stageList=n=>[...stageKeys(n).flatMap(k=>scenesFor(n+':'+k)),...(n===S.length-1?scenesFor('know'):[])];
 const ent=(w,k,l,n,b,t)=>({s:w.s,i:w.i,p:w.p.map(q=>[...q]),e:w.e.some(x=>x)?[...w.e]:0,o:w.o,k,l,n,b,t:t||0});
 const GLOBE={s:-1,i:0,p:[],e:NIL,o:0};
 const ek=e=>e?JSON.stringify([e.s,e.i,e.p,e.e,e.o,e.k,e.l,e.n,e.b,e.t]):'';
@@ -29,7 +29,7 @@ function synth(n,order){const o=[],pages=(w,k,l,t)=>l.forEach((id,q)=>(k==='quiz
  if(x.bins){const L=order||x.items.map(q=>q[0]);L.forEach((id,q)=>{w.p.push([id,x.to?.[id]||id]);pages(w,'sc',scenesFor(n+':'+id),'p');if(q<L.length-1)shop()})}
  else x.steps.forEach((a,q)=>{const d=BASE[n]?BASE[n][q]:a.d;if(n===9&&a.c){w.e[0]=1;pages(w,'sc',scenesFor('9:one'),'p');shop();w.e.fill(1)}
   if(a.u)w.e.fill(0,1);w.i++;if(d)w.p.push([d,1]);pages(w,'sc',scenesFor(n+':'+(d||(a.k?'k':a.c?'c':'u'))),'p');if(x.steps[q+1]&&!x.steps[q+1].u)shop()});
- pages(w,'quiz',stageList(n),'q');o.push(ent(w,'made',stageList(n),0,0));pages(w,'geo',TRIP.filter(t=>t.n===n).map(t=>'g_'+t.k),'trip');return o}
+ if(n===S.length-1)pages(w,'sc',KNOW,'know');pages(w,'quiz',stageList(n),'q');o.push(ent(w,'made',stageList(n),0,0));pages(w,'geo',TRIP.filter(t=>t.n===n).map(t=>'g_'+t.k),'trip');return o}
 /* stages that were jumped over get their pages too, so that back never skips one */
 function fill(n){for(let q=-1;q<n;q++)if(!hist.some(h=>h.s===q)){const j=hist.findIndex(h=>h.s>q);hist.splice(j<0?hist.length:j,0,...synth(q))}}
 /* the pages of a workshop's fun fact; they are not on the timeline */
@@ -91,7 +91,12 @@ const AR={'-2':['Back a whole stage','M30 10 14 24 30 38M46 10 30 24 46 38'],'-1
 function arrows(){document.querySelectorAll('.arr').forEach(el=>{const f=el.contains(document.activeElement)&&document.activeElement.dataset.d;el.innerHTML=TV?'':(!el.closest('#intro')&&el.closest('#top')?starBar():'')+[-2,-1,1,2].map(d=>`<button data-d="${d}" aria-label="${AR[d][0]}" title="${AR[d][0]}" ${way(d)?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${AR[d][1]}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')+(el.closest('#mol,#geo')?starBar():'');if(f)el.querySelector(`[data-d="${f}"]:not(:disabled)`)?.focus()})}
 document.addEventListener('click',e=>{const b=e.target.closest('.arr button');if(b?.dataset.star)openFact(+b.dataset.star);else if(b)move(+b.dataset.d)});
 /* ---------- small numbered links to the sources ---------- */
-function sources(el,ids){if(TV){el.innerHTML='';return}const L=[...new Set(ids.flatMap(i=>SRC[i]||[]))];el.innerHTML=L.length?'Sources: '+L.map((r,j)=>`<a href="${LINK[r][1]}" target="_blank" rel="noopener" title="${LINK[r][0]}" aria-label="Source ${j+1}: ${LINK[r][0]}">${j+1}</a>`).join(' '):''}
+/* a bug report: opens a filled-in page on GitHub, where the player sees all of it and decides whether to send it */
+const ERR=[];addEventListener('error',e=>{if(e.message&&ERR.length<5)ERR.push(e.message+' (line '+e.lineno+')')});
+function bugUrl(){const p=V?(V.k==='made'?'made':cid()+'-'+(V.k==='quiz'?'quiz':V.b)):'workshop '+(s+1)+', step '+(i+1),q=V?$(V.k==='geo'?'gt':'mq').textContent:S[s].t;
+ return'https://github.com/SalahKouhen/ore-to-battery/issues/new?title='+encodeURIComponent('Bug: '+q)+'&body='+encodeURIComponent(`What went wrong?\n\n\n---\nPage: ${p}\nErrors: ${ERR.join('; ')||'none'}\nScreen: ${innerWidth} x ${innerHeight}\nBrowser: ${navigator.userAgent}`)}
+document.addEventListener('click',e=>{const a=e.target.closest?.('.bug');if(a)a.href=bugUrl()},true);
+function sources(el,ids){if(TV||MODE==='follow'){el.innerHTML='';return}const L=[...new Set(ids.flatMap(i=>SRC[i]||[]))];el.innerHTML=L.length?'Sources: '+L.map((r,j)=>`<a href="${LINK[r][1]}" target="_blank" rel="noopener" title="${LINK[r][0]}" aria-label="Source ${j+1}: ${LINK[r][0]}">${j+1}</a>`).join(' '):'';el.insertAdjacentHTML('beforeend',`<a class="bug" href="https://github.com/SalahKouhen/ore-to-battery/issues/new" target="_blank" rel="noopener">${U.bug}</a>`)}
 const pageIds=()=>{const id=V.k==='made'?null:cid();return!id?[`s${V.s??s}.out`]:V.k==='quiz'?(V.rev?[id+'-a']:[]):[id+'-'+V.b]};
 const shopIds=()=>{const p='s'+s+'.',x=st();return x.bins?Object.keys(x.no).map(k=>p+'no.'+k):[p+'goal',...(i?[p+(i-1)+'.say']:[]),...['ask','want','low','high'].map(k=>p+i+'.'+k)]};
 /* the workshop is laid out for 1160 px and grows to fill a bigger window (a TV), text and all, but never so much that the page has to scroll.

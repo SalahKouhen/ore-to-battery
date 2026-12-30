@@ -349,6 +349,10 @@ const D={
  [tx('snap-0'),w=>w.add('m','ring',500,230).add('a','e',403,335,'−').add('b','e',413,365,'−').txt('t','a full link',250,345)],
  [tx('snap-1'),w=>w.add('x','e',350,350,'−',[60,350]).jig('m',7).txt('t','one too many',210,345)],
  [tx('snap-2'),w=>{w.each('m',o=>{o.ty='ringopen';o.j=2});w.to('a',338,310).to('x',352,350).to('b',742,445).txt('t','the link snaps',200,430)}]]],
+['gold',tx('gold-q'),tx('gold-a'),'','',[
+ [tx('gold-0'),w=>w.zone('h',90,120,700,330,'#8a5a3b','a hair').zone('k',880,120,1.5,330,'#ffd24a','').txt('t','the skin',880,490)],
+ [tx('gold-1'),w=>w.noz('h').noz('k').not('t').zone('k',499,100,2,360,'#ffd24a','').shine([[60,280],[940,280]],3).txt('t','light goes straight through',500,520)],
+ [tx('gold-2'),w=>{w.noz('k').not('t');w.light=null;[['#23262d',0,'empty'],['#2f55c8',1,''],['#b8323a',2,''],['#e3b23c',4,'full']].forEach(([c,n,l],j)=>{w.zone('b'+j,70+j*225,130,185,300,c,'');seqN(n).forEach(i=>w.add('l'+j+i,'Li',162+j*225,175+i*70,'+'));if(l)w.txt('w'+j,l,162+j*225,480)})}]]],
 ['stop',tx('stop-q'),tx('stop-a'),tx('stop-3'),tx('stop-4'),[
  [tx('stop-0'),w=>w.zone('g',0,0,260,560,'#3b4150','graphite').zone('k',260,0,120,560,'#e8a50c','').add('e0','e',150,180,'−').add('e1','e',150,380,'−').add('m0','sol',460,180).add('m1','sol',460,380)&&w.to('e0',235,180).to('e1',235,380)],
  [tx('stop-1'),w=>w.txt('t','liquid is safe',560,60)],
@@ -374,8 +378,10 @@ const D={
  [tx('lost-0'),w=>{cellBase(w);w.zone('k',310,70,118,420,'#e8a50c','').grid('l','Li',735,130,2,4,110,95,'+').gone('l7').add('x','Li',369,280,'+')}],
  [tx('lost-1'),w=>w.add('c0','CO3',369,200).add('c1','CO3',369,366)],
  [tx('lost-2'),w=>w.gone('*').noz('g').noz('o').noz('s').noz('k').add('s0','sheet',400,145,'',[400,220]).add('s1','sheet',400,280).add('s2','sheet',400,415,'',[400,340]).grid('i','Li',230,212,3,2,170,135,'+').each('i*',o=>o.from=[860,o.y])],
- [tx('lost-3'),w=>w.zone('k0',740,60,90,170,'#e8a50c','').zone('k1',740,330,90,170,'#e8a50c','').add('y','Li',785,280,'+',[950,280]).txt('t','a crack in the skin',785,535)]]],
- ['drain',tx('drain-q'),tx('drain-a'),tx('drain-4'),tx('drain-5'),[
+ [tx('lost-3'),w=>w.zone('k0',740,60,90,170,'#e8a50c','').zone('k1',740,330,90,170,'#e8a50c','').add('y','Li',785,280,'+',[950,280]).txt('t','a crack in the skin',785,535)]]]
+ ],
+/* a section of its own at the end of the last workshop, together with x_hf */
+'know':[['drain',tx('drain-q'),tx('drain-a'),tx('drain-4'),tx('drain-5'),[
  [tx('drain-0'),w=>w.grid('m','Cu',90,140,2,5,70,75).zone('g',200,90,130,400,'#3b4150','graphite').zone('s',560,90,24,400,'#ffffff','').zone('o',780,90,160,400,'#4b4270','metal oxide').add('e','e',150,60,'−')&&w.run('e',[[150,90],[150,30],[860,30],[860,80]],3)],
  [tx('drain-1'),w=>w.ch('m1','+').ch('m5','+').ch('m7','+').to('m1',420,180).to('m5',470,300).to('m7',420,420)],
  [tx('drain-2'),w=>w.gone('e').ch('m*','').to('m1',400,300).to('m5',455,300).to('m7',510,300)],
@@ -384,3 +390,4 @@ const D={
 [0,1,2].forEach(k=>MOL['cur'+k]={p:seqN(18-k*4).map(i=>{const n=18-k*4,a=i/n*5.2+k*1.9,r=118-k*36;return['C',Math.cos(a)*r,Math.sin(a)*r]}),chain:1});
 const SC={};for(const k in D)for(const [id,q,an,g,h,b] of D[k])SC[id]={id,q,an,h,b:[...b.map((x,i)=>[(i?'':q+(/[.?!]$/.test(q)?' ':'. '))+x[0],x[1]]),...(g?[[g,null,'rule']]:[]),...(h?[[h,null,'hook']]:[])]};
 const scenesFor=k=>(D[k]||[]).map(x=>x[0]);
+const KNOW=['drain','x_hf'];

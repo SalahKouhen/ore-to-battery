@@ -438,3 +438,6 @@ hfcarb | https://par.nsf.gov/servlets/purl/10510025 | but rather chemically deco
 antibond | w:Antibonding_molecular_orbital | weakens the chemical bond between two atoms
 antioppose | w:Antibonding_molecular_orbital | opposes bonding if it is occupied
 ecopen | paper:peled | open-EC radical anions reacting
+licolour | w:Graphite_intercalation_compound | the color changes from blue, to red, to gold
+seinm | paper:peled | is in the range of 10
+lightnm | w:Visible_spectrum | nanometers|nanometres

@@ -4,7 +4,8 @@
                           bring texts typed in the debug panel, or on the voice page (its "lines" rows, one JSON per line), into texts.json
   python make.py voice    the computer voice for lines whose words changed (made on the Mac). Can wait: until then the voice page says which words it reads
   python make.py send     the debug game to the Mac, and what is typed there back into old/edits
-  python make.py test     all browser tests, two at a time (the laptop's memory is short) (or: test play map ...)"""
+  python make.py test     all browser tests: on the Mac, four at a time, except `voice` and `phone`, which need the recordings (or: test play map ...)
+  python make.py testhere the same on the laptop, two at a time, for when the Mac is away (its memory is short)"""
 import hashlib,json,os,re,subprocess,sys,time
 from concurrent.futures import ThreadPoolExecutor
 R=os.path.dirname(os.path.abspath(__file__));os.chdir(R);sys.stdout.reconfigure(encoding='utf8')
@@ -99,7 +100,17 @@ TESTS={**{f'play{k}':(['node','play.mjs',str(k)],'ALL PASSED') for k in range(6)
  'voice':(['node','voice.mjs',TMP],'ALL FINE'),'phone':(['node','test.mjs',TMP],'ALL FINE'),'tv':(['node','tvtest.mjs',TMP],'ALL FINE'),
  'remove':(['node','remove.mjs'],'ALL FINE'),**{f'timeline{k}':(['node','timeline.mjs',str(k)],'ALL RIGHT') for k in(1,2,3,4)}}
 def test(*names):
-    N=[n for n in TESTS if not names or any(n.startswith(x) for x in names)];srv=None
+    N=[n for n in TESTS if not names or any(n.startswith(x) for x in names)];far=[n for n in N if n not in('voice','phone')];bad=0
+    if far:
+        sys.path.insert(0,'test/tools');import sync;G=lambda d,*e:[f'{d}/{f}' for f in sorted(os.listdir(d)) if f.endswith(e)]
+        M,B=sync.plan(['make.py','test/map.html','test/map-old.html','test/map-v2.html',*[f'test/q{k}.html' for k in range(6)],*G('src','.js','.css','.py','.html','.json'),*G('test/tools','.mjs','.py'),*G('voice-page/pub','.html','.json','.mp3'),*G('voice-page','.mjs'),*G('sources','.txt','.json')])
+        D='mkdir -p ~/ore-to-battery-tv/tests && cd ~/ore-to-battery-tv/tests && ';mac(D+'cat > sync.py',open('test/tools/sync.py','rb').read())
+        need=json.loads(mac(D+'python3 sync.py missing',json.dumps(list(B)).encode()));b=sync.pack(B,need,M);print(f'  to the Mac: {len(b)/1e6:.1f} MB',flush=True)
+        o=mac(D+'python3 sync.py build && cd game && export PATH=$HOME/ore-to-battery-tv/tests/node/bin:$PATH && { LANES=4 python3 -u make.py testhere '+' '.join("'="+n+"'" for n in far)+' 2>&1 | tee ../last.txt; }',b).decode('utf8','replace');print(o.rstrip());bad='ALL TESTS FINE' not in o
+    if len(far)<len(N):testhere(*['='+n for n in N if n not in far])
+    sys.exit(bool(bad))
+def testhere(*names):
+    N=[n for n in TESTS if not names or any(n==x[1:] if x[0]=='=' else n.startswith(x) for x in names)];srv=None
     if any(n[:4] in('remo','time') for n in N):srv=subprocess.Popen([PY,'debug_server.py','8774',os.path.join(TMP,'otb-test-edits.json')],cwd='src',stdout=subprocess.DEVNULL);time.sleep(2)
     def one(n):
         t=time.time()
@@ -107,9 +118,10 @@ def test(*names):
         except subprocess.TimeoutExpired:o='took too long'
         ok=TESTS[n][1] in o;print(('  ok   ' if ok else '  BAD  ')+f'{n} {time.time()-t:.0f} s'+('' if ok else '\n'+o[-900:]),flush=True);return ok
     try:
-        with ThreadPoolExecutor(2) as P:bad=list(P.map(one,N)).count(False)
+        with ThreadPoolExecutor(int(os.environ.get('LANES',2))) as P:bad=list(P.map(one,N)).count(False)
     finally:
         if srv:srv.kill()
-    print('ALL TESTS FINE' if not bad else f'{bad} BAD');sys.exit(bool(bad))
+    print('ALL TESTS FINE' if not bad else f'{bad} BAD')
+    if bad:sys.exit(1)
 if __name__=='__main__':
-    a=sys.argv[1:];t=time.time();{'build':build,'merge':merge,'voice':voice,'send':send,'test':test}[a[0] if a else 'build'](*a[1:]);print(f'{time.time()-t:.0f} s')
+    a=sys.argv[1:];t=time.time();{'build':build,'merge':merge,'voice':voice,'send':send,'test':test,'testhere':testhere}[a[0] if a else 'build'](*a[1:]);print(f'{time.time()-t:.0f} s')

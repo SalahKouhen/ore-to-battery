@@ -2,7 +2,7 @@
 import{open}from'../test/tools/cdp.mjs';import http from'http';import fs from'fs';const O=process.argv[2],J=JSON.parse(fs.readFileSync('pub/lines.json'));
 const mock=`<script>window.CB={};window.claude={use:async()=>({doc:k=>({onSnapshot:f=>{CB[k]=f;f({exists:false})}}),collection:k=>({limit:()=>({onSnapshot:f=>{CB[k]=f}})})})};window.LINE=(id,g)=>CB['now/line']({exists:true,data:()=>({id,g})});window.TEXTS=o=>CB.lines({docs:Object.entries(o).map(([id,text])=>({id,data:()=>({text})}))})</script>`;
 const srv=http.createServer((q,r)=>{let p=q.url.split('?')[0];if(p==='/')p='/index.html';try{let b=fs.readFileSync('pub'+p);if(p==='/index.html')b=b.toString().replace('<script>{',mock+'<script>{');r.writeHead(200,{'content-type':p.endsWith('html')?'text/html':'application/json'});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8792);
-const b=await open('http://localhost:8792/#tv',1920,1080,9504);await b.wait(3500);let bad=0;const X=(n,c,i='')=>{if(!c)bad++;console.log(c?'ok  ':'BAD ',n,c?'':i)};
+const b=await open('http://localhost:8792/#tv',1920,1080,9520);await b.wait(3500);let bad=0;const X=(n,c,i='')=>{if(!c)bad++;console.log(c?'ok  ':'BAD ',n,c?'':i)};
 const G=e=>b.ev(`document.getElementById('tv').contentWindow.eval(${JSON.stringify(e)})`),seen=()=>G(`(()=>{const v=i=>{const e=document.getElementById(i);return e&&!e.hidden?e.innerText:''};return[v('intro'),v('geo'),v('mol'),document.querySelector('main').innerText].join(' | ')})()`);
 await G(`window.SPOKE=0;speechSynthesis.speak=()=>{SPOKE++};window.ERR=[];console.error=(...a)=>ERR.push(a.join(' '));addEventListener('error',e=>/ResizeObserver/.test(e.message)||ERR.push(e.message))`);
 const line=async(id,g,t=60)=>{await b.ev(`LINE('${id}',${g})`);await b.wait(t)};
