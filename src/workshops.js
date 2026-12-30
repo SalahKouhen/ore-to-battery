@@ -40,7 +40,7 @@ const S=[
  items:[['bolt',tx('s3.i.bolt'),['bolt']],['sand',tx('s3.i.sand'),['pile','#ecd39a']],['ore',tx('s3.i.ore'),['rock','#c9a13b','#7c5fa8']]],
  steps:[{d:'ore',ask:tx('s3.0.ask'),say:tx('s3.0.say'),f:[.4,'#c9a13b']},{d:'sand',ask:tx('s3.1.ask'),say:tx('s3.1.say'),f:[.45,'#c4552b'],g:.8},
  {d:'bolt',ask:tx('s3.2.ask'),say:tx('s3.2.say'),f:[.6,'#3f8fd0'],p:'#d07a43',v:'tank'},
- {k:{game:'x_cufoil',roll:1,a:9,b:12,name:tx('s3.3.name'),want:tx('s3.3.want'),low:tx('s3.3.low'),high:tx('s3.3.high')},ask:tx('s3.3.ask'),say:tx('s3.3.say'),v:'rollers',m:'#d07a43'}]},
+ {k:{game:'x_cufoil',roll:1,drum:1,a:9,b:12,name:tx('s3.3.name'),want:tx('s3.3.want'),low:tx('s3.3.low'),high:tx('s3.3.high')},ask:tx('s3.3.ask'),say:tx('s3.3.say'),v:'drum',m:'#d07a43'}]},
 {t:tx('s4.t'),goal:tx('s4.goal'),v:'tank',out:[tx('s4.out'),['roll','#c9d0da']],
  items:[['bolt',tx('s4.i.bolt'),['bolt']],['ore',tx('s4.i.ore'),['rock','#b5533a','#e8b08f']],['cryo',tx('s4.i.cryo'),['flask','#ff9d5c']],['lye',tx('s4.i.lye'),['flask','#d9e6ef']]],
  steps:[{d:'ore',ask:tx('s4.0.ask'),say:tx('s4.0.say'),f:[.35,'#b5533a']},{d:'lye',ask:tx('s4.1.ask'),say:tx('s4.1.say'),f:[.75,'#e6d2c8'],p:'#a3402a'},
@@ -69,4 +69,4 @@ const S=[
 {t:tx('s10.t'),goal:tx('s10.goal'),v:'cell',out:[tx('s10.out'),['lamp']],
  items:[['lamp',tx('s10.i.lamp'),['lamp']]],
  steps:[{d:'lamp',ask:tx('s10.0.ask'),say:tx('s10.0.say'),l:1},{u:1,ask:tx('s10.1.ask'),say:tx('s10.1.say'),l:1}]}];
-const U={bh:tx('u.bh'),bc:tx('u.bc'),bo:tx('u.bo'),bnext:tx('u.bnext'),at_gre:tx('u.at_gre'),at_kol:tx('u.at_kol'),at_sam:tx('u.at_sam'),at_bao:tx('u.at_bao'),at_chu:tx('u.at_chu'),at_bof:tx('u.at_bof'),at_xin:tx('u.at_xin'),at_quz:tx('u.at_quz'),at_gui:tx('u.at_gui'),at_gon:tx('u.at_gon'),at_nin:tx('u.at_nin'),at_eu:tx('u.at_eu'),at_us:tx('u.at_us'),roll:tx('u.roll'),rollbar:tx('u.rollbar'),heat:tx('u.heat'),time:tx('u.time'),short:tx('u.short'),slid:tx('u.slid'),volts:tx('u.volts'),skin:tx('u.skin'),note:tx('u.note')};
+const U={bh:tx('u.bh'),bc:tx('u.bc'),bo:tx('u.bo'),bnext:tx('u.bnext'),at_gre:tx('u.at_gre'),at_kol:tx('u.at_kol'),at_sam:tx('u.at_sam'),at_bao:tx('u.at_bao'),at_chu:tx('u.at_chu'),at_bof:tx('u.at_bof'),at_xin:tx('u.at_xin'),at_quz:tx('u.at_quz'),at_gui:tx('u.at_gui'),at_gon:tx('u.at_gon'),at_nin:tx('u.at_nin'),at_eu:tx('u.at_eu'),at_us:tx('u.at_us'),roll:tx('u.roll'),drum:tx('u.drum'),rollbar:tx('u.rollbar'),heat:tx('u.heat'),time:tx('u.time'),short:tx('u.short'),slid:tx('u.slid'),volts:tx('u.volts'),skin:tx('u.skin'),note:tx('u.note')};

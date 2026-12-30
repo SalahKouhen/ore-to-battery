@@ -2061,5 +2061,30 @@
   "q": "Table of effective ionic radii: sodium 1+, 102 pm. Bigger than lithium 1+ at 76 pm.",
   "u": "https://en.wikipedia.org/wiki/Ionic_radius#:~:text=Table%20of%20effective%20ionic%20radii%3A%20sodium,at%2076%20pm",
   "t": 1
+ },
+ "grownmost": {
+  "n": "Patent: copper foil for lithium batteries",
+  "q": "Therefore, the copper foil for a lithium ion battery is mainly made of the electrolytic copper foil.",
+  "u": "https://patents.google.com/patent/US11365486B2/en#:~:text=Therefore%2C%20the%20copper%20foil%20for%20a,the%20electrolytic%20copper%20foil"
+ },
+ "slowdrum": {
+  "n": "Patent: copper foil for lithium batteries",
+  "q": "When producing a thicker copper foil, the rotating speed of the cathode drum is slower, so the period of exposure to the air is longer.",
+  "u": "https://patents.google.com/patent/US11365486B2/en#:~:text=When%20producing%20a%20thicker%20copper%20foil,the%20air%20is%20longer"
+ },
+ "cudissolve": {
+  "n": "Patent: copper foil for lithium batteries",
+  "q": "A copper wire is dissolved in a 50 wt % sulfuric acid aqueous solution to prepare an essential solution including copper sulfate (CuSO4.5H2O) and sulfuric acid.",
+  "u": "https://patents.google.com/patent/US11365486B2/en#:~:text=A%20copper%20wire%20is%20dissolved%20in,and%20sulfuric%20acid"
+ },
+ "rolledcost": {
+  "n": "Patent: copper foil for lithium batteries",
+  "q": "can be divided into a rolled copper foil and an electrolytic copper foil according to their preparation methods, wherein the rolled copper foil has to undergo repeated rolling and annealing steps, resulting in high production cost and limited width of the obtained copper foil.",
+  "u": "https://patents.google.com/patent/US11365486B2/en#:~:text=can%20be%20divided%20into%20a%20rolled,the%20obtained%20copper%20foil"
+ },
+ "chalcions": {
+  "n": "Wikipedia: Chalcopyrite",
+  "q": "The unit cell is twice as large, reflecting an alternation of Cu+ and Fe3+ ions replacing Zn2+ ions in adjacent cells.",
+  "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=The%20unit%20cell%20is%20twice%20as,ions%20in%20adjacent%20cells"
  }
 }

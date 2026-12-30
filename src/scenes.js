@@ -42,6 +42,8 @@ const LAB={};class World{constructor(){this.o={};this.z={};this.t={};this.r={}}
  shines(...L){this.sun=L;this.tm=1;return this}
  /* light that comes in and bounces off again: P is its path */
  shine(P,T){this.light={P,T,k:1};this.tm=1;return this}
+ /* metal drums that turn: x, y, r, T seconds a turn (minus: the other way); h thickness of the copper on it when it leaves the liquid; peel: the foil is pulled off */
+ drums(...L){this.dr=L;this.tm=1;return this}
  arr(k,...p){this.r[k]=p;return this}noarr(k){delete this.r[k];return this}
  grid(p,ty,x,y,nx,ny,dx,dy,ch){for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)this.add(p+(j*nx+i),ty,x+i*dx,y+j*dy,ch);return this}
  water(p,pts){pts.forEach((q,i)=>this.add(p+i,'H2O',q[0],q[1]));return this}}
@@ -53,6 +55,11 @@ const around=(x,y,r,n,s=0)=>seqN(n).map(i=>[x+Math.cos(i/n*6.283+s)*r,y+Math.sin
 const cellBase=w=>w.zone('g',60,70,250,420,'#3b4150','graphite').zone('o',690,70,250,420,'#4b4270','metal oxide').zone('s',488,70,24,420,'#ffffff','');
 const metal=(w,ty,n=5)=>w.grid('m',ty,190,170,8,3,90,100).each('m*',o=>o.j=.8)&&seqN(n).forEach(i=>w.add('e'+i,'e',240+i*130,220+(i%2)*100,'−'));
 /* key: stage:step -> list of scenes. id, question, answer, where else it applies, memory line, beats */
+/* copper ions around the drum (centre 420,230, radius 170, one turn in 12 s). Each drifts to the drum, lands at angle DA(i), and rides along on it until it is out of the liquid */
+const DROP=[[130,330],[120,480],[290,490],[560,490],[720,330],[740,480]],DA=i=>2.1,DU=(i,t)=>(t+i*8/6)%8;
+const TODRUM=(i,t)=>{const u=DU(i,t),k=350-158*Math.min(1,u/3),a=DA(i);return[420+k*Math.cos(a),230+k*Math.sin(a),u<3?Math.min(1,u*2):0]};
+const RIDE=(i,t)=>{const u=DU(i,t)-3,a=DA(i)-Math.max(0,u)*.5236;return[420+192*Math.cos(a),230+192*Math.sin(a),u<0?0:cl01(a*4)]};
+const cl01=x=>Math.min(1,Math.max(0,x));
 const D={
 '0:li':[['spod',tx('spod-q'),tx('spod-a'),tx('spod-2'),tx('spod-3'),[
  [tx('spod-0'),w=>w.add('c0','tight',330,280).add('c1','tight',500,280).add('c2','tight',670,280)],
@@ -97,9 +104,9 @@ const D={
  [tx('tight3-0'),w=>{w.add('a','Co',280,280,'2+');around(280,280,92,4,.8).forEach((q,i)=>w.add('p'+i,'O',q[0],q[1],'−'))}],
  [tx('tight3-1'),w=>{w.add('b','Co',700,280,'3+');around(700,280,62,6).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1],'−'))}]]]],
 '2:acid':[['gift',tx('gift-q'),tx('gift-a'),tx('gift-4'),tx('gift-5'),[
- [tx('gift-0'),w=>{w.add('b','Co',400,280,'3+');around(400,280,64,6).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1],'−'));w.add('s','SO2',760,270).add('e','e',700,240,'−')}],
+ [tx('gift-0'),w=>{w.add('b','Co',400,280,'3+');around(400,280,64,6).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1],'−'));w.add('s','SO2',760,270).add('e','e',700,240,'−');[[560,470],[430,510],[270,500],[130,440],[80,310],[90,180],[170,70],[310,60],[450,50],[590,80],[620,390],[230,390]].forEach((q,i)=>w.add('h'+i,'H',q[0],q[1],'+'))}],
  [tx('gift-1'),w=>w.to('e',400,280).ch('b','2+')],
- [tx('gift-2'),w=>{w.gone('e').each('q*',(o,i)=>{const q=around(400,280,170,6)[i];o.x=q[0];o.y=q[1];o.ty='H2O';o.ch=''})}],
+ [tx('gift-2'),w=>{around(400,280,122,12,.785).forEach((q,i)=>w.to('h'+i,q[0],q[1]));w.gone('h*').gone('e').each('q*',(o,i)=>{const q=around(400,280,170,6)[i];o.x=q[0];o.y=q[1];o.ty='H2O';o.ch=''})}],
  [tx('gift-3'),w=>w.to('b',650,425).gone('s').add('t','SO4',800,280,'2−',[760,270])]]]],
 '2:oil':[['claw',tx('claw-q'),tx('claw-a'),tx('claw-4'),tx('claw-5'),[
  [tx('claw-0'),w=>w.zone('w',0,300,1000,260,'#7c3d6b','water').zone('o',0,0,1000,300,'#8a5a22','oil').add('u','Cu',330,430,'2+').add('c','Co',680,430,'2+')],
@@ -107,15 +114,15 @@ const D={
  [tx('claw-2'),w=>w.to('k0',330,252).via('k1',[[520,240],[520,400]],330,348).to('u',330,300)],
  [tx('claw-3'),w=>w.to('k0',330,92).to('k1',330,188).to('u',330,140)]]]],
 '2:soda':[['pinkfall',tx('pinkfall-q'),tx('pinkfall-a'),tx('pinkfall-2'),tx('pinkfall-3'),[
- [tx('pinkfall-0'),w=>w.add('a','Co',260,200,'2+').add('b','Co',300,380,'2+').add('c','CO3',740,200,'2−').add('d','CO3',740,380,'2−').water('w',[[180,290],[380,120],[400,300]])],
- [tx('pinkfall-1'),w=>w.to('w2',520,80).to('a',420,430).via('c',[[600,200],[490,250]],490,430).to('b',580,430).to('d',650,430)]]]],
+ [tx('pinkfall-0'),w=>w.add('a','Co',260,200,'2+').add('b','Co',300,380,'2+').add('c','CO3',740,200,'2−').add('d','CO3',740,380,'2−').water('w',[[180,290],[380,120],[400,300]]).add('n0','Na',870,110,'+').add('n1','Na',900,290,'+').add('n2','Na',870,480,'+').add('n3','Na',620,80,'+')],
+ [tx('pinkfall-1'),w=>w.to('w2',500,80).to('a',420,430).via('c',[[600,200],[490,250]],490,430).to('b',580,430).to('d',650,430)]]]],
 '2:k':[['breathe',tx('breathe-q'),tx('breathe-a'),tx('breathe-4'),'',[
  [tx('breathe-0'),w=>w.add('a','Co',330,330,'2+').add('b','Co',600,330,'2+').add('c','CO3',420,330).add('d','CO3',690,330).jig('*',6)],
  [tx('breathe-1'),w=>w.turn('c',[['g0','CO2',420,60],['o0','O',395,330]]).turn('d',[['g1','CO2',690,60],['o1','O',665,330]])],
  [tx('breathe-2'),w=>w.gone('g*').add('x','O2',500,320,'',[500,20]).ch('b','3+')],
  [tx('breathe-3'),w=>w.gone('x').add('e','e',330,285,'−').fly('e',HOP).rays(330,20,262,2)]]]],
 '3:ore':[['hold',tx('hold-q'),tx('hold-a'),tx('hold-2'),'',[
- [tx('hold-0'),w=>w.add('s0','S',380,280).add('u','Cu',300,280,'+').add('f','Fe',460,280,'2+').add('s1','S',620,280).add('v','Cu',540,280,'+').add('g','Fe',700,280,'2+')],
+ [tx('hold-0'),w=>['Cu','S','Fe','S','Cu','S','Fe','S'].forEach((e,i)=>w.add('a'+i,e,220+i*80,290,{Cu:'+',Fe:'3+',S:'2−'}[e]))],
  [tx('hold-1'),w=>w.add('o0','O2',300,90).add('o1','O2',500,90).add('o2','O2',700,90)]]]],
 '3:sand':[['smelt',tx('smelt-q'),tx('smelt-a'),tx('smelt-4'),'',[
  [tx('smelt-0'),w=>w.add('s0','S',300,300).add('u','Cu',230,300).add('f','Fe',390,300).add('v','Cu',480,300).add('s1','S',630,300).add('g','Fe',720,300).add('o0','O2',300,90).add('o1','O2',630,90).add('o2','O2',500,60).jig('*',5)],
@@ -127,7 +134,14 @@ const D={
  [tx('plate-1'),w=>w.ch('c1','2+').ch('c2','2+').to('c1',330,220).to('c2',380,340).add('e0','e',170,50,'−').add('e1','e',300,30,'−').run('e*',[[125,80],[125,28],[875,28],[875,80]],3)],
  [tx('plate-2'),w=>w.to('c1',805,230).to('c2',805,330).ch('c1','').ch('c2','')],
  [tx('plate-3'),w=>w.to('i',500,300).ch('i','2+').to('au',250,520).to('ag',330,520)]]]],
-'3:k':[['slide',tx('slide-q'),tx('slide-a'),tx('slide-3'),'',[
+'3:k':[['f_drum',tx('f_drum-q'),tx('f_drum-a'),'','',[
+ [tx('f_drum-0'),w=>w.zone('w',-900,230,2800,330,'#2b7fb5','').drums({x:420,y:230,r:170,T:12})],
+ [tx('f_drum-1'),w=>{seqN(10).forEach(i=>w.add('e'+i,'e',560,230,'−').fly('e'+i,t=>{const a=i*.628-t*.5236;return[420+138*Math.cos(a),230+138*Math.sin(a)]}));DROP.forEach((q,i)=>w.add('c'+i,'Cu',q[0],q[1],'2+'))}],
+ [tx('f_drum-2'),w=>DROP.forEach((q,i)=>{if(i!==1&&i!==2)w.add('d'+i,'Cu',q[0],q[1],'2+',[...q]);w.fly('c'+i,t=>TODRUM(i,t)).add('r'+i,'Cu',420,430).fly('r'+i,t=>RIDE(i,t))})],
+ [tx('f_drum-3'),w=>w.gone('r*').gone('e*').drums({x:420,y:230,r:170,T:12,h:30,peel:1})],
+ [tx('f_drum-4'),w=>w.gone('c*').gone('d*').drums({x:240,y:230,r:125,T:5,h:9,peel:1},{x:690,y:230,r:125,T:15,h:34,peel:1}).txt('t0','fast: thin foil',240,480).txt('t1','slow: thick foil',690,480)]]]],
+/* not in a workshop's questions: shown as a fun fact after the drum */
+'fact:slide':[['slide',tx('slide-q'),tx('slide-a'),tx('slide-3'),'',[
  [tx('slide-0'),w=>{metal(w,'Cu');seqN(5).forEach(i=>w.run('e'+i,[[200+i*60,220],[760,320],[300,220],[200+i*60,220]],7+i))}],
  [tx('slide-1'),w=>w.each('m*',(o,i)=>{o.x+=[-60,0,60][i/8|0]})],
  [tx('slide-2'),w=>w.each('m*',(o,i)=>{o.x=70+i*37;o.y=i%2?300:262}).txt('a','flatter and longer, still one piece',500,400)]]]],
@@ -282,5 +296,5 @@ const D={
  [tx('drain-3'),w=>{seqN(4).forEach(i=>w.add('n'+i,'Cu',565+i*55,300));seqN(3).forEach(i=>w.add('f'+i,'e',300,252,'−').fly('f'+i,RUSH(i)))}]]]]
 };
 [0,1,2].forEach(k=>MOL['cur'+k]={p:seqN(18-k*4).map(i=>{const n=18-k*4,a=i/n*5.2+k*1.9,r=118-k*36;return['C',Math.cos(a)*r,Math.sin(a)*r]}),chain:1});
-const SC={};for(const k in D)for(const [id,q,an,g,h,b] of D[k])SC[id]={id,q,an,h,b:[...b.map((x,i)=>[(i?'':q+' ')+x[0],x[1]]),...(g?[[g,null,'rule']]:[]),...(h?[[h,null,'hook']]:[])]};
+const SC={};for(const k in D)for(const [id,q,an,g,h,b] of D[k])SC[id]={id,q,an,h,b:[...b.map((x,i)=>[(i?'':q+(/[.?!]$/.test(q)?' ':'. '))+x[0],x[1]]),...(g?[[g,null,'rule']]:[]),...(h?[[h,null,'hook']]:[])]};
 const scenesFor=k=>(D[k]||[]).map(x=>x[0]);

@@ -11,9 +11,9 @@ function stoke(){if(!H||!step()?.k)return;if(H.over){const k=step().k;heatUI(k);
  const f=t=>{const k=step()?.k,dt=Math.min(.05,Math.max(0,t-last)/1000);last=t;if(!H||!k)return;anim=requestAnimationFrame(f);if(V||intro)return;
   const a=Math.min(H.q,dt*k.max*.3);H.q-=a;kv=cl(kv+a-(kv-20)*.1*dt,20,k.max);H.left=Math.max(0,H.left-dt);
   const z=kv>k.hi?'hot':kv>=k.lo?'ok':'cold';if(z==='ok')H.ok+=dt;H.hot=z==='hot'?H.hot+dt:Math.max(0,H.hot-dt/2);
-  if(z!==H.z){if(z!=='cold'||H.z)say(z==='hot'?k.high:z==='ok'?'Just right. Keep it there…':k.low,z==='hot');H.z=z}
+  if(z!==H.z){if(z!=='cold'||H.z){const m=z==='hot'?k.high:z==='ok'?'Just right. Keep it there…':k.low;say(m,z==='hot',once(m))};H.z=z}
   scene();
   if(H.hot>=HOT){draw();say('');open_({k:'ruin',list:[k.game],side:1})}
   else if(H.ok>=HOLD){cancelAnimationFrame(anim);anim=0;H=null;$('stoke').disabled=true;advance()}
-  else if(!H.left){cancelAnimationFrame(anim);anim=0;H.over=1;say(U.time+' '+k.low,0,[U.time,k.low]);$('stoke').textContent='Try again'}};
+  else if(!H.left){cancelAnimationFrame(anim);anim=0;H.over=1;say(U.time+' '+k.low,0,once(U.time,k.low));$('stoke').textContent='Try again'}};
  anim=requestAnimationFrame(f)}

@@ -389,3 +389,8 @@ hffumes | w:Hydrogen_fluoride | fumes strongly in air
 alkalilose | w:Alkali_metal | readily lose their outermost electron
 alumlight | w:Aluminium | density lower than other common metals
 radna | w:Ionic_radius | =Table of effective ionic radii: sodium 1+, 102 pm. Bigger than lithium 1+ at 76 pm.
+grownmost | https://patents.google.com/patent/US11365486B2/en | mainly made of the electrolytic copper foil
+slowdrum | https://patents.google.com/patent/US11365486B2/en | the rotating speed of the cathode drum is slower
+cudissolve | https://patents.google.com/patent/US11365486B2/en | copper wire
+rolledcost | https://patents.google.com/patent/US11365486B2/en | repeated rolling and annealing steps
+chalcions | w:Chalcopyrite | Cu+ and Fe3+ ions

@@ -5,6 +5,8 @@ const KEY=MODE==='play'?'ore-to-battery-2':'ore-to-battery-debug-2',st=()=>S[s],
 const saved=()=>({v:3,s,max,missed,geo,hist,here:hist[at]}),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved()))}catch{}};
 /* shows a line in the workshop and reads it, if it is recorded. parts: the recorded lines it is made of. Gives the time the reading takes */
 const say=(m,bad,parts)=>{$('say').innerHTML=rich(m);$('say').className=bad?'bad':'';return V?0:readOut(parts||[m])};
+/* lines that come up again and again in the timed games are read only the first time */
+const told=new Set(),once=(...L)=>L.filter(t=>!told.has(t)&&told.add(t));
 /* ---------- workshop scenes ---------- */
 const room=x=>`<svg viewBox="0 0 400 310" role="img" aria-label="${st().t}"><rect width="400" height="310" fill="#1f49c7"/><path d="M0 60H400M0 130H400M0 200H400" stroke="#2f5ade" stroke-width="3"/><rect y="262" width="400" height="48" fill="#132c80"/>${x}</svg>`;
 function look(){let f=[0,'#fff'],p,g=0;const a=st().steps||[];for(let j=0;j<i;j++){if(a[j].f)f=a[j].f;p=a[j].p;g=a[j].g||0}return{f,p,g}}
@@ -35,7 +37,7 @@ function cell(){const a=step(),chargeStage=s>=9,liq=s>8||i>1,lampOn=s===10&&i>=1
  ${(s>7?ion:[]).map((t,j)=>{const c=j>>2,x0=275+c*50,x1=j?72+c*46:152,x=x0+(x1-x0)*t;return`<g transform="translate(${x} ${ys[j%4]})"><circle r="10" fill="#d4143c" stroke="#fff" stroke-width="2"/><path d="M-4 0H4M0-4V4" stroke="#fff" stroke-width="2"/></g>`}).join('')}
  ${chargeStage?ion.map((t,j)=>{const on=t>0&&t<1||(a?.c&&j===cur());if(!on)return'';const[x,y]=wire(t);return`<g transform="translate(${x} ${y})"><circle r="${a?.c?16:11}" fill="#8fe0ff" stroke="#15151d" stroke-width="2.5"/><path d="M-6 0H6" stroke="#15151d" stroke-width="3"/></g>`}).join(''):''}
  <text x="92" y="288">Graphite (−)</text><text x="200" y="288" style="font-size:13px">Separator</text><text x="306" y="288">Metal oxide (+)</text>${skin>=1?'<path d="M151 262V297" stroke="#ffc94a" stroke-width="2"/><text x="151" y="307" style="font-size:13px;fill:#ffd56b">Protective skin</text>':''}`)}
-function scene(){if(st().bins)return;if(step()?.k?.game)paintHeat();const a=step(),prev=st().steps[i-1];const v=(a?.k&&a.v)||prev?.v||st().v;const L=look();$('stage').innerHTML={tank,kiln,mill,rollers,stack,cell,coat}[v](L)}
+function scene(){if(st().bins)return;if(step()?.k?.game)paintHeat();const a=step(),prev=st().steps[i-1];const v=(a?.k&&a.v)||prev?.v||st().v;const L=look();$('stage').innerHTML={tank,kiln,mill,rollers,drum,stack,cell,coat}[v](L)}
 /* ---------- controls ---------- */
 function nav(){$('nav').innerHTML=S.map((x,j)=>`<button data-s="${j}" ${j>max?'disabled':''} ${j===s?'aria-current="step"':''} aria-label="Stage ${j+1}${j>max?', not reached yet':': '+x.t}" title="${j>max?'Not reached yet':x.t}">${j<max?ic(x.out[1]):`<b>${j>max?'?':j+1}</b>`}</button>`).join('');$('nav').children[s].scrollIntoView({block:'nearest',inline:'center'})}
 function ctl(){$('ctl').inert=false;const a=step(),x=st();
@@ -58,4 +60,4 @@ function drop(id,bin){const x=st();sel=null;
  /* any: the first that many steps can be done in any order */if(i<x.any&&x.steps.findIndex(q=>q.d===id)<x.any){const j=x.steps.findIndex((q,j)=>j>=i&&q.d===id);if(j<0)return;const keep=x.steps[i];if(j!==i){const A=x.steps;[A[i].d,A[j].d]=[A[j].d,A[i].d]}placed[id]=1;advance();return}
  if(a.d!==id){const early=s===7&&id==='pos'&&i===1?U.short:x.no?.[id]||'Hint: '+a.ask;say(early,1);if(s===8&&id==='water')open_({k:'sc',list:['x_hf'],side:1});return}
  placed[id]=1;advance()}
-function knob(e){const k=step().k;kv=+e.target.value;$('kv').textContent=k.f(kv);clearTimeout(timer);scene();if(kv<k.lo)say(k.low);else if(kv>k.hi)say(k.high,1);else{say('Just right. Hold it there…');timer=setTimeout(()=>{e.target.disabled=true;advance()},800)}}
+function knob(e){const k=step().k;kv=+e.target.value;$('kv').textContent=k.f(kv);clearTimeout(timer);scene();if(kv<k.lo)say(k.low,0,once(k.low));else if(kv>k.hi)say(k.high,1,once(k.high));else{say('Just right. Hold it there…');timer=setTimeout(()=>{e.target.disabled=true;advance()},800)}}

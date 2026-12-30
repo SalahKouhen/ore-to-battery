@@ -3598,5 +3598,53 @@
   "n": 1,
   "alts": [],
   "table": 1
+ },
+ "grownmost": {
+  "key": "https://patents.google.com/patent/US11365486B2/en",
+  "url": "https://patents.google.com/patent/US11365486B2/en",
+  "quote": "Therefore, the copper foil for a lithium ion battery is mainly made of the electrolytic copper foil.",
+  "n": 2,
+  "alts": [
+   "Therefore, the copper foil for a lithium ion battery is mainly made of the electrolytic copper foil.",
+   "Therefore, the copper foil for a lithium ion battery is mainly made of the electrolytic copper foil."
+  ]
+ },
+ "slowdrum": {
+  "key": "https://patents.google.com/patent/US11365486B2/en",
+  "url": "https://patents.google.com/patent/US11365486B2/en",
+  "quote": "When producing a thicker copper foil, the rotating speed of the cathode drum is slower, so the period of exposure to the air is longer.",
+  "n": 2,
+  "alts": [
+   "When producing a thicker copper foil, the rotating speed of the cathode drum is slower, so the period of exposure to the air is longer.",
+   "When producing a thicker copper foil, the rotating speed of the cathode drum is slower, so the period of exposure to the air is longer."
+  ]
+ },
+ "cudissolve": {
+  "key": "https://patents.google.com/patent/US11365486B2/en",
+  "url": "https://patents.google.com/patent/US11365486B2/en",
+  "quote": "A copper wire is dissolved in a 50 wt % sulfuric acid aqueous solution to prepare an essential solution including copper sulfate (CuSO4.5H2O) and sulfuric acid.",
+  "n": 1,
+  "alts": [
+   "A copper wire is dissolved in a 50 wt % sulfuric acid aqueous solution to prepare an essential solution including copper sulfate (CuSO4.5H2O) and sulfuric acid."
+  ]
+ },
+ "rolledcost": {
+  "key": "https://patents.google.com/patent/US11365486B2/en",
+  "url": "https://patents.google.com/patent/US11365486B2/en",
+  "quote": "can be divided into a rolled copper foil and an electrolytic copper foil according to their preparation methods, wherein the rolled copper foil has to undergo repeated rolling and annealing steps, resulting in high production cost and limited width of the obtained copper foil.",
+  "n": 2,
+  "alts": [
+   "can be divided into a rolled copper foil and an electrolytic copper foil according to their preparation methods, wherein the rolled copper foil has to undergo repeated rolling and annealing steps, resulting in high production cost and limited width of the obtained copper foil.",
+   "The copper foil used for the lithium ion battery can be divided into a rolled copper foil and an electrolytic copper foil according to their preparation methods, wherein the rolled copper foil has to undergo repeated rolling and annealing steps, resulting in high production cost and limited width of the obtained copper foil."
+  ]
+ },
+ "chalcions": {
+  "key": "w:Chalcopyrite",
+  "url": "https://en.wikipedia.org/wiki/Chalcopyrite",
+  "quote": "The unit cell is twice as large, reflecting an alternation of Cu+ and Fe3+ ions replacing Zn2+ ions in adjacent cells.",
+  "n": 1,
+  "alts": [
+   "The unit cell is twice as large, reflecting an alternation of Cu+ and Fe3+ ions replacing Zn2+ ions in adjacent cells."
+  ]
  }
 }

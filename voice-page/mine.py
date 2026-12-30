@@ -33,9 +33,14 @@ for i,d in L.items():
         open(f'mine/{i}.mp3','wb').write(mp3(b.astype('f4'),R,48));M[i]=dict(take=t,said=m['said'].strip(),dur=round(len(b)/R,2),was=round(len(a)/R,2),cut=[round(x/R,2),round((len(a)-y)/R,2)])
 for f in glob.glob('mine/*.mp3'):
     if os.path.basename(f)[:-4] not in M:os.remove(f) # no longer in use; the original stays in old/voice-mine
-# a word said a little differently from the page, and kept: the words of the page it goes with
-for i,t in {'chal-0':('through a crystal','through the crystal'),'chal-1':('attract, arrangement','attract, the arrangement')}.items():
-    if i in M:M[i]['words']=M[i]['said'].replace(*t)
-for m in M.values():m.setdefault('words',m['said'])
+# words: the words of the page a recording goes with. Some things are said a little differently on purpose, so a new recording
+# goes with whatever its page says on the day it is brought in. It is left out only if the page's words are changed after that.
+if os.path.exists('mine/mine.json'):WAS=json.load(open('mine/mine.json',encoding='utf8'))
+else:WAS={}
+NOW={l['id']:l['text'] for l in json.load(open('pub/lines.json',encoding='utf8'))['lines']}
+for i,m in M.items():
+    o=WAS.get(i);m['words']=o['words'] if o and o['take']==m['take'] and 'words' in o else (L[i].get('text') or NOW.get(i) or m['said']).strip()
+# a slip of the keyboard on the page, put right
+if 'breathe-3' in M:M['breathe-3']['words']=M['breathe-3']['words'].replace('is the new powder is black','is the new powder black')
 json.dump(M,open('mine/mine.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 print(len(M),'recordings,',round(sum(m['dur'] for m in M.values())/60,1),'minutes; problems:',bad or 'none')

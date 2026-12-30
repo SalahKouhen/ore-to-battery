@@ -106,8 +106,9 @@ SC.hall.b.push([tx('hall-5'),null],
  [tx('hall-6'),
  w=>{w.gone('*').noarr('u').noz('n').noz('c');[0,1,2,3].forEach(j=>w.add('b'+j,'Al',230+(j%2)*84,230+(j>>1)*84));[0,1,2].forEach(j=>w.add('d'+j,'CO2',700,170+j*105));w.txt('a','4 aluminium',272,410).txt('b','3 carbon dioxide',700,470)}]);
 SPIC['hall-5']={fit:1,k:'kettle',cap:'',alt:'A cartoon person sits waiting beside a steaming kettle while the hands of the clock on the wall spin round'};
+SPIC['i_mill-0']={fit:1,k:'mill',cap:'',alt:'A drum with a spinning rotor inside, and grains tumbling between the two'};
 /* the question round asks this instead of the title */
-SC.grap.qz=tx('grap-z');
+SC.grap.qz=tx('grap-z');SC.f_drum.qz=tx('f_drum-z');
 /* the map behind the globe button (map.js) */
 SC.g_map={id:'g_map',q:tx('g_map-q'),bare:1,geo:1,b:[[tx('g_map-0'),null]]};
 /* the pages with the outline of the battery, before the stages that make its parts (plan.js) */

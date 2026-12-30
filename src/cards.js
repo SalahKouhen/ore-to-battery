@@ -44,10 +44,8 @@ const FACT={
  [tx('f_brine-2'),w=>w.to('n*',250,520,160,0).to('l0',330,440).shines([[110,-20],[110,375]],[[500,-20],[500,375]],[[895,-20],[895,375]]).zone('w',0,380,1000,180,'#2b7fb5','').each('v*',(o,n)=>o.fn=RISE(n))],
  [tx('f_brine-3'),w=>{w.sun=null;w.gone('v*').to('l0',430,440).to('l1',580,440).zone('x',0,488,1000,72,'#ffffff','').jig('n*',.3)}],
  [tx('f_brine-4'),w=>w]]]],
-3:[['drum',tx('f_drum-q'),tx('f_drum-0'),'',[
- [tx('f_drum-1'),w=>w.zone('d',100,80,800,110,'#9aa3b0','turning drum').grid('e','e',180,115,6,1,130,0,'−').grid('c','Cu',150,420,7,1,115,0,'2+')],
- [tx('f_drum-2'),w=>w.to('c*',160,220,112,0).ch('c*','').gone('e*')],
- [tx('f_drum-3'),w=>w.grid('d','Cu',215,268,6,1,112,0).each('d*',o=>o.from=[o.x,480])]]]],
+3:[['rolled',tx('f_rolled-q'),tx('f_rolled-0'),'',[
+ [null,w=>w.grid('a','Cu',60,205,5,3,64,70).grid('b','Cu',384,275,9,1,64,0).drums({x:480,y:115,r:125,T:9},{x:480,y:435,r:125,T:-9})]]]],
 4:[['recyc',tx('f_recyc-q'),tx('f_recyc-0'),'',[
  [tx('f_recyc-1'),w=>{w.add('a','Al',250,280,'3+');around(250,280,64,6).forEach((q,i)=>w.add('o'+i,'O',q[0],q[1],'−'));w.arr('u',400,460,400,90).txt('t','tearing from oxygen: a long climb',560,60)}],
  [tx('f_recyc-2'),w=>w.not('t').grid('m','Al',610,230,5,3,62,60)],
@@ -65,5 +63,5 @@ const FACT={
  [tx('f_lfp-1'),w=>w.add('r','CoO',500,280).jig('r',5).add('o','O2',760,100,'',[640,250])],
  [tx('f_lfp-2'),w=>w.gone('*').add('f0','Fe',330,280,'2+').add('f1','Fe',670,280,'2+').add('p','P',500,280)&&around(500,280,58,4,.8).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1]))],
  [tx('f_lfp-3'),w=>w.add('l','Li',330,400,'+').add('e','e',330,235,'−')&&w.to('l',330,515).to('e',330,70).ch('f0','3+').txt('t','iron: 2 plus becomes 3 plus',670,170)]]]]};
-const factsFor=k=>(FACT[k]||[]).map(x=>'f_'+x[0]);
-for(const k in FACT)for(const [id,q,an,h,b] of FACT[k])SC['f_'+id]={id:'f_'+id,q,bare:1,b:[[an,b[0][1]],...b,...(h?[[h,null,'hook']]:[])]};
+const factsFor=k=>[...(FACT[k]||[]).map(x=>'f_'+x[0]),...(k===3?['slide']:[])];
+for(const k in FACT)for(const [id,q,an,h,b] of FACT[k])SC['f_'+id]={id:'f_'+id,q,bare:1,b:[[an,b[0][1]],...b.filter(x=>x[0]),...(h?[[h,null,'hook']]:[])]};

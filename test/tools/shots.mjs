@@ -1,0 +1,5 @@
+/* photographs pages: node shots.mjs outdir port page:beat[:seconds] ... (needs test/map.html) */
+import{open}from'./cdp.mjs';import path from'path';const[,,O,port,...L]=process.argv;const b=await open('file:///'+path.resolve('../map.html').replace(/\\/g,'/'),1400,860,+port);const T=q=>b.ev(`T(${JSON.stringify(q)})`);await b.wait(700);await T('sound=false;max=11;geo=5;if(intro)hideIntro()');
+for(const x of L){const[id,n,sec]=x.split(':');if(id==='card')await T(`shut();open_({k:'card',list:['${n}'],side:1})`);else if(id==='game'){await T(`shut();load(${n[0]},1);i=S[${n[0]}].steps.findIndex(a=>a.k?.roll);draw();H.on=2;H.th=${n.slice(2)};for(let q=0;q<60;q++)H.tr.push(${n.slice(2)}+Math.sin(q/6)*2);scene();paintRoll()`)}else{await T(`shut();open_({k:'sc',list:['${id}'],b:0,side:1})`);for(let k=1;k<=+n;k++){await b.wait(k===+n?500:900);await T(`V.b=${k};paintV()`)}}
+ await b.wait((sec||3)*1000);await b.shot(`${O}/s_${id}_${n.replace(/\W/g,'_')}.png`)}
+console.log(b.errs.length?b.errs:'no errors');await b.close();process.exit()

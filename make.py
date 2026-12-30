@@ -76,7 +76,9 @@ def merge(edits,rows=None):
         if not t:continue
         if k not in T:print('  BY HAND',k,'|',t);continue
         t=t.strip();q=T.get(k[:-2]+'-q','');lab=re.match(r'(Hint|To aid memory|Fun fact): ',T[k])
-        if k.endswith('-0') and not lab and t.startswith(q+' '):t=t[len(q)+1:]
+        if k.endswith('-0') and not lab:
+            for e in(' ','. '):
+                if t.startswith(q+e):t=t[len(q+e):]
         if t==plain(T[k]):continue
         if '__' in T[k]:print('  underlining lost in',k)
         t=(lab[0] if lab else '')+t;say(k,t);T[k]=t;n+=1

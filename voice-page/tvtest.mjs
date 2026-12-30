@@ -9,6 +9,7 @@ const line=async(id,g,t=60)=>{await b.ev(`LINE('${id}',${g})`);await b.wait(t)};
 let miss=[];const norm=t=>t.replace(/__/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
 for(const l of J.lines){await line(l.id,l.g,20);const t=norm(await seen());if(!t.includes(norm(l.text).slice(-40)))miss.push(l.id)}
 console.log('words not on the page for',miss.length,miss.join(' '));X('no errors',!(await G('ERR')).length,await G('ERR'));X('silent',await G('SPOKE')===0);X('no debug panel',await G(`document.getElementById('dbg').hidden&&!document.getElementById('dback')`));
+await line('s5.0.ask',6,200);X('finished workshops show their icon',await G(`document.querySelectorAll('#nav svg').length`)===5,await G(`document.getElementById('nav').innerText`));
 await b.ev(`TEXTS({'spod-0':'What is spodumene? A new sentence from the phone.','f_brine-0':'New fun fact.'})`);await line('spod-0',1,300);X('typed words appear',/A new sentence from the phone\./.test(await seen()));X('question not doubled',!/spodumene\?\s*What is/.test(await seen()));
 await b.ev(`TEXTS({'spod-0':'Changed again.'})`);await b.wait(300);X('and change live',/Changed again/.test(await seen()));await line('f_brine-0',2,300);X('untouched text is back',/two-thirds/.test(await seen()));
 for(const[id,g]of[['g_al-1',0],['name.bauxite',1],['baux-3',1],['baux-4',1],['s2.0.ask',3]]){await line(id,g,3000);await b.shot(`${O}/tv_${id}.png`)}
