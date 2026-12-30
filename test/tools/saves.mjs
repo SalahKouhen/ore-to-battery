@@ -1,5 +1,5 @@
 /* games saved while there were 12 workshops must open in the new game. node saves.mjs  (test/map-old.html is that build, test/map.html the new one, both with window.T) */
-import{open}from'./cdp.mjs';const F='file:///C:/Users/kouhen/Projects/Ore_To_Battery_Game/test/',b=await open(F+'map-old.html',1300,900,9493),T=e=>b.ev('T('+JSON.stringify(e)+')');
+import{open}from'./cdp.mjs';const F='file:///C:/Users/kouhen/Projects/Ore_To_Battery_Game/test/',b=await open(F+'map-old.html',1300,900,9515),T=e=>b.ev('T('+JSON.stringify(e)+')');
 const ready=async()=>{for(let q=0;q<80&&!await b.ev('!!window.T&&document.readyState==="complete"').catch(()=>0);q++)await b.wait(80);await b.wait(300)};await ready();
 /* made with the old game's own synth(): name, s, max, sections finished, pages of the last one */
 const O=[];for(const[name,s,max,cut]of[['in the graphite stage',5,5,7],['graphite finished',5,6,999],['in stage 7',6,6,9],['at old stage 8, coating',7,7,4],['at old stage 9',8,8,5],['in the first charge',9,9,6],['whole game finished',11,12,999]])
