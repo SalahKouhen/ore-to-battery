@@ -58,10 +58,12 @@ function go(id){let m;if(intro)hideIntro();if(id.startsWith('n.')){openIntro(/^n
  else{const k=id.slice(0,id.lastIndexOf('-')),e=id.slice(id.lastIndexOf('-')+1);const tr=TRIP.find(g=>'g_'+g.k===k);if(tr){openTrip([tr],null,null,1);if(+e){V.b=+e;V.g=tripEnd(tr);paintGeo()}}else if(SC[k].geo){openGeo(GEO.findIndex(g=>'g_'+g.k===k),1);if(e==='1'){V.b=1;paintGeo()}}else if(e==='a'||e==='z')open_({k:'quiz',list:[k],rev:e==='a'?1:0,side:1});else open_({k:'sc',list:[k],b:+e||0,side:1})}
  tab('now')}
 D.where=r=>[...new Set(Object.keys(LBL).filter(l=>r.test(l)).flatMap(l=>[...LBL[l]]))];D.go=go;const tab=v=>{view=v;$('dnow').setAttribute('aria-pressed',v==='now');$('dall').setAttribute('aria-pressed',v==='all');$('dfi').hidden=v==='now';paint();D.scrollTop=0};
-$('dnow').onclick=()=>tab('now');$('dall').onclick=()=>tab('all');$('dq').oninput=paint;$('dsnd').onclick=()=>{sound=!sound;$('dsnd').textContent=sound?'Sound on':'Sound off';$('dsnd').setAttribute('aria-pressed',sound);sound?V&&speak():hush()};
+/* read what is on the screen now */
+const aloud=()=>intro?readOut(intro.p?[INTRO.head]:[INTRO.title]):V?speak():readShop();
+$('dnow').onclick=()=>tab('now');$('dall').onclick=()=>tab('all');$('dq').oninput=paint;$('dsnd').onclick=()=>{sound=!sound;$('dsnd').textContent=sound?'Sound on':'Sound off';$('dsnd').setAttribute('aria-pressed',sound);sound?aloud():hush()};
 /* the game without the debug panel, and back again at the same place */
 {const B=document.createElement('button');B.id='dback';B.textContent='Back to debug';B.hidden=true;document.body.append(B);let was_=false;
-const play=on=>{if(on){was_=sound;sound=true}else sound=was_;D.hidden=on;B.hidden=!on;document.documentElement.classList.toggle('dbg',!on);dispatchEvent(new Event('resize'));if(on)V&&speak();else if(!sound)hush();(on?B:$('dplay')).focus({preventScroll:true})};
+ const play=on=>{if(on){was_=sound;sound=true}else sound=was_;D.hidden=on;B.hidden=!on;document.documentElement.classList.toggle('dbg',!on);dispatchEvent(new Event('resize'));if(on)aloud();else if(!sound)hush();(on?B:$('dplay')).focus({preventScroll:true})};
 $('dplay').onclick=()=>play(true);B.onclick=()=>play(false);if(PLAY){play(true);if(intro)$(intro.p?'istart':'ts').focus()}}
 setInterval(()=>{if(view!=='now')return;const g=JSON.stringify([intro&&intro.p,V&&[V.k,V.n,V.b,V.rev,cid.call&&V.list?.[V.n]],s,i]);if(g!==sig){sig=g;paint();D.scrollTop=0}},200);
 addEventListener('beforeunload',e=>{if(stat.b)e.preventDefault()});

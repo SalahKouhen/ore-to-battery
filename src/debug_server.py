@@ -4,7 +4,8 @@ import http.server,json,os,subprocess,sys,time,threading
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 PORT=int(sys.argv[1]) if len(sys.argv)>1 else 8770
 F=sys.argv[2] if len(sys.argv)>2 and sys.argv[2]!='open' else 'edits.json';BAK='../old/edits';LOCK=threading.Lock();OKHOST={f'localhost:{PORT}',f'127.0.0.1:{PORT}'}
-subprocess.run([sys.executable,'build.py','debug'],check=True)
+# the Mac has no copy of the recordings: building there would make a game without them, so it uses the one make.py sent
+if os.path.exists('../voice-page/mine/mine.json') or not os.path.exists('debug.html'):subprocess.run([sys.executable,'build.py','debug'],check=True)
 QUOTE='''<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Quoted passage, page {p}</title><style>body{{margin:0 0 50vh;background:#33363b;font:16px sans-serif}}nav{{position:sticky;top:0;background:#1b1a22;padding:12px 16px}}a{{color:#9cc0ff}}img{{display:block;width:min(100%,1100px);margin:0 auto}}</style>
 <nav><a href="/papers/{k}.pdf#page={p}">Open the whole paper at page {p}</a></nav><img id="g" src="/quote/{i}.png" alt="Page {p} of the paper, with the quoted passage in yellow">
 <script>const g=document.getElementById('g'),f=()=>scrollTo(0,g.offsetTop+g.offsetHeight*{top}-innerHeight*.3);g.complete?f():g.onload=f</script>'''
