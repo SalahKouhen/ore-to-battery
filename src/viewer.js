@@ -57,9 +57,11 @@ const peek=f=>{const r=V;V=null;f();V.ret=r;paintV()};
 const lastBeat=()=>{for(let b=V.b+1;b<SC[cid()].b.length;b++)if(!goneP(V.k,cid(),b))return false;return true};
 function open_(v){v=Object.assign({n:0,b:0,rep:0,paused:false},v);V=v;if(!v.side&&v.list&&(v.k==='sc'||v.k==='quiz')&&goneP(v.k,v.list[v.n],v.b)){const p=nextP();if(!p)return closeV();Object.assign(V,p)}paintV()}
 function shut(){clearTimeout(vt);hush();V=null;$('mol').hidden=true;$('geo').hidden=true;stageCv.stop()}
+/* what came of the step that was just explained */
+const result=()=>step()?.c&&ion[0]>=1?U.skin:st().steps[i-1]?.say||'';
 /* what follows when a list of pages is finished, by its tag t */
 /* the end of the game: back to the title slide for another round. max stays, so every workshop is still unlocked */
-const CONT={p:()=>{if(done())endStage();else if(step()?.u)discharge();else if(step()?.c&&ion[0]>=1)say(U.skin)},trip:()=>s===S.length-1?begin():load(s+1)};
+const CONT={p:()=>{if(st().bins){if(done())endStage();return}say(result(),0,[]);if(step()?.u)discharge()},trip:()=>s===S.length-1?begin():load(s+1)};
 /* ---------- fun facts: a star on the "You made" page. Claimed, it stays at the top and plays the fact again ---------- */
 /* stars: the workshops whose fun fact was claimed. starT: when the last one was, for its little jump */
 let stars=[],starT=0;
@@ -71,8 +73,8 @@ function openFact(n){const r=V?.star!==undefined?V.ret:V,then=V?.star!==undefine
 function claim(n){if(!stars.includes(n)){stars.push(n);starT=Date.now();save()}openFact(n)}
 /* pages that come by themselves after a short wait: not on top of a fun fact, but when it is closed */
 const soon=f=>{if(V?.star!==undefined&&!V.ret)V.then=f;else f()};
-function closeV(){if(V?.ret){const r=V.ret;shut();V=r;paintV();return}const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card'){record();readShop()}arrows()}
-const play=list=>{if(!list.length){CONT.p();record();arrows();readShop();return}lastList=list;open_({k:'sc',list,t:'p'})};
+function closeV(){if(V?.ret){const r=V.ret;shut();V=r;paintV();return}const v=V,f=v&&(v.then||CONT[v.t]);shut();f&&f();if(!V&&!intro&&v&&!v.side&&v.k!=='card'){record();readShop(v.t==='p')}arrows()}
+const play=list=>{if(!list.length){CONT.p();record();arrows();readShop(1);return}lastList=list;open_({k:'sc',list,t:'p'})};
 const nextUp=n=>n===S.length-1?'Start again':'Next: '+S[n+1].t;
 function paintV(){clearTimeout(vt);if(!V){$('mol').hidden=true;$('geo').hidden=true;stageCv.stop();arrows();return}
  record();arrows();
@@ -100,8 +102,8 @@ const au=new Audio();let sound=true;const hush=()=>{au.onended=null;au.pause();t
 const mine=t=>VOICE[spoken(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'')];
 /* plays the recordings of these lines one after another, leaving out those that have none. Gives the time it takes, in ms */
 function readOut(list){hush();const q=sound?list.map(mine).filter(Boolean):[],ms=q.reduce((a,c)=>a+c[1]*1000,0),go=()=>{au.onended=null;if(q.length){au.src=q.shift()[0];au.onended=go;au.play().catch(()=>{})}};go();return ms}
-/* in the workshop: its name and what to do, or only the next thing to do */
-function readShop(){if(V||intro||TV||done())return;const x=st(),a=step();readOut(x.bins?(Object.keys(placed).length?[]:[x.t,x.goal,SAY0]):i?[a.ask]:[x.t,x.goal,a.ask])}
+/* in the workshop: its name and what to do, or only the next thing to do. after: straight after the whys of a step, what came of it comes first */
+function readShop(after){if(V||intro||TV)return;const x=st(),a=step();if(after&&!x.bins){readOut([result(),a?.c&&ion[0]>=1?'':a?.ask]);return}if(done())return;readOut(x.bins?(Object.keys(placed).length?[]:[x.t,x.goal,SAY0]):i?[a.ask]:[x.t,x.goal,a.ask])}
 function speak(){hush();const c=clipOf(),me=V,b=V.b,n=V.n;
  if(!TV&&!V.paused){const t=hint()?st().items.find(q=>q[0]===V.item)?.[1]:V.k==='made'?$('mq').textContent:(V.k==='quiz'&&!V.rev?$('mq').textContent+'. ':'')+textOf();if(readOut([t]))return}
  if(!c||hint()||V.paused||!textOf().trim())return;

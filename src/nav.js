@@ -78,6 +78,7 @@ function way(d){
   if(V.k==='sc'||V.k==='quiz'){const p=nextP(d);return p?to(p.n,p.b):off}
   if(d<0)return V.k==='made'?off:V.b>0?to(V.n,V.b-1):V.n>0?to(V.n-1,len(V.n-1)-1):off;
   return V.k==='made'?off:V.b<len(V.n)-1?to(V.n,V.b+1):V.n<V.list.length-1?to(V.n+1,0):off}
+ if(d===1&&!V&&!intro&&done()&&!st().bins)return endStage;
  if(!hist.length||at<0)return null;const ok=settledAt(),c=hist[at].s,skip=(j,d)=>{while(hist[j]?.l&&goneP(hist[j].k,hist[j].l[hist[j].n],hist[j].b))j+=d;return j},go=j=>j>=0&&j<hist.length?()=>show(j):null,first=q=>hist.findIndex(h=>h.s===q);
  if(d===-1)return go(skip(ok?at-1:at,-1));
  if(d===-2)return go(at>first(c)||!ok?first(c):at?first(hist[at-1].s):-1);
