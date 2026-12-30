@@ -394,3 +394,10 @@ slowdrum | https://patents.google.com/patent/US11365486B2/en | the rotating spee
 cudissolve | https://patents.google.com/patent/US11365486B2/en | copper wire
 rolledcost | https://patents.google.com/patent/US11365486B2/en | repeated rolling and annealing steps
 chalcions | w:Chalcopyrite | Cu+ and Fe3+ ions
+sixreg | w:Metal_ions_in_aqueous_solution | All have a regular octahedral structure except the aqua ions
+egpoint | w:Jahn–Teller_effect | the eg orbitals involved in the degeneracy point directly at the ligands
+eguneven | w:Jahn–Teller_effect | gives three electrons in the two degenerate eg orbitals
+axlong | w:Jahn–Teller_effect | normally takes the form of elongating the bonds
+pbratio | w:Pilling–Bedworth_ratio | =Room the oxide takes up compared with the metal it came from: aluminium oxide 1.28, iron(III) oxide 2.14.
+rustroom | w:Rust | the oxides take up more volume than the original metal
+rustfresh | w:Rust | fresh iron is exposed

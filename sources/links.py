@@ -43,7 +43,7 @@ def page(r):
     if RAW[k]:PG[k+'|'+r['quote'][:60]]=p
     return p
 RAW={}
-AT={'oilweight':'the proportion of chemical elements varies over fairly'}  # tables: open the page at the words just above them
+AT={'pbratio':'the metals with the ratio higher than 1 tend to be protective','oilweight':'the proportion of chemical elements varies over fairly'}  # tables: open the page at the words just above them
 MK=json.load(open('marks.json')) if os.path.exists('marks.json') else {}
 import papers
 for i,r in R.items():

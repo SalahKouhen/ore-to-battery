@@ -2086,5 +2086,41 @@
   "n": "Wikipedia: Chalcopyrite",
   "q": "The unit cell is twice as large, reflecting an alternation of Cu+ and Fe3+ ions replacing Zn2+ ions in adjacent cells.",
   "u": "https://en.wikipedia.org/wiki/Chalcopyrite#:~:text=The%20unit%20cell%20is%20twice%20as,ions%20in%20adjacent%20cells"
+ },
+ "sixreg": {
+  "n": "Wikipedia: Metal ions in aqueous solution",
+  "q": "All have a regular octahedral structure except the aqua ions of chromium(II) and copper(II) which are subject to Jahn-Teller distortion.",
+  "u": "https://en.wikipedia.org/wiki/Metal_ions_in_aqueous_solution#:~:text=All%20have%20a%20regular%20octahedral%20structure,subject%20to%20Jahn%2DTeller%20distortion"
+ },
+ "egpoint": {
+  "n": "Wikipedia: Jahn–Teller effect",
+  "q": "In such compounds, the eg orbitals involved in the degeneracy point directly at the ligands, so distortion can result in a large energetic stabilisation.",
+  "u": "https://en.wikipedia.org/wiki/Jahn%E2%80%93Teller_effect#:~:text=In%20such%20compounds%2C%20the%20eg%20orbitals,a%20large%20energetic%20stabilisation"
+ },
+ "eguneven": {
+  "n": "Wikipedia: Jahn–Teller effect",
+  "q": "The d9 electronic configuration of this ion gives three electrons in the two degenerate eg orbitals, leading to a doubly degenerate electronic ground state.",
+  "u": "https://en.wikipedia.org/wiki/Jahn%E2%80%93Teller_effect#:~:text=electronic%20configuration%20of%20this%20ion%20gives,degenerate%20electronic%20ground%20state"
+ },
+ "axlong": {
+  "n": "Wikipedia: Jahn–Teller effect",
+  "q": "The distortion normally takes the form of elongating the bonds to the ligands lying along the z axis, but occasionally occurs as a shortening of these bonds instead (the Jahn–Teller theorem does not predict the direction of the distortion, only the presence of an unstable geometry).",
+  "u": "https://en.wikipedia.org/wiki/Jahn%E2%80%93Teller_effect#:~:text=The%20distortion%20normally%20takes%20the%20form,of%20an%20unstable%20geometry%29"
+ },
+ "pbratio": {
+  "n": "Wikipedia: Pilling–Bedworth ratio",
+  "q": "Room the oxide takes up compared with the metal it came from: aluminium oxide 1.28, iron(III) oxide 2.14.",
+  "u": "https://en.wikipedia.org/wiki/Pilling%E2%80%93Bedworth_ratio#:~:text=the%20metals%20with%20the%20ratio%20higher%20than%201%20tend%20to%20be%20protective",
+  "t": 1
+ },
+ "rustroom": {
+  "n": "Wikipedia: Rust",
+  "q": "When iron rusts, the oxides take up more volume than the original metal; this expansion can generate enormous forces, damaging structures made with iron.",
+  "u": "https://en.wikipedia.org/wiki/Rust#:~:text=When%20iron%20rusts%2C%20the%20oxides%20take,structures%20made%20with%20iron"
+ },
+ "rustfresh": {
+  "n": "Wikipedia: Rust",
+  "q": "As they form and flake off from the surface, fresh iron is exposed, and the corrosion process continues until either all of the iron is consumed or all of the oxygen, water, carbon dioxide or sulfur dioxide in the system are removed or consumed.",
+  "u": "https://en.wikipedia.org/wiki/Rust#:~:text=As%20they%20form%20and%20flake%20off,are%20removed%20or%20consumed"
  }
 }

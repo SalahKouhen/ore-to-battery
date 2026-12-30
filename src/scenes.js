@@ -42,6 +42,8 @@ const LAB={};class World{constructor(){this.o={};this.z={};this.t={};this.r={}}
  shines(...L){this.sun=L;this.tm=1;return this}
  /* light that comes in and bounces off again: P is its path */
  shine(P,T){this.light={P,T,k:1};this.tm=1;return this}
+ /* electron clouds: x, y where each starts, how far it reaches in x and y, colour */
+ clouds(...L){this.cl=L;return this}
  /* metal drums that turn: x, y, r, T seconds a turn (minus: the other way); h thickness of the copper on it when it leaves the liquid; peel: the foil is pulled off */
  drums(...L){this.dr=L;this.tm=1;return this}
  arr(k,...p){this.r[k]=p;return this}noarr(k){delete this.r[k];return this}
@@ -55,6 +57,9 @@ const around=(x,y,r,n,s=0)=>seqN(n).map(i=>[x+Math.cos(i/n*6.283+s)*r,y+Math.sin
 const cellBase=w=>w.zone('g',60,70,250,420,'#3b4150','graphite').zone('o',690,70,250,420,'#4b4270','metal oxide').zone('s',488,70,24,420,'#ffffff','');
 const metal=(w,ty,n=5)=>w.grid('m',ty,190,170,8,3,90,100).each('m*',o=>o.j=.8)&&seqN(n).forEach(i=>w.add('e'+i,'e',240+i*130,220+(i%2)*100,'−'));
 /* key: stage:step -> list of scenes. id, question, answer, where else it applies, memory line, beats */
+/* six neighbours around a metal at x: four in a flat square seen from the side, one above, one below. CLOUD: the electron clouds that point at them */
+const SIX=(x,a,b,v)=>[[x-a,265-b],[x+a,265-b],[x-a,265+b],[x+a,265+b],[x,265-v],[x,265+v]];
+const CLOUD=(x,a,b)=>[[x,265,0,-100,'#ffd43b'],[x,265,0,100,'#ffd43b'],...[[-1,-1],[1,-1],[-1,1],[1,1]].map(([p,q])=>[x,265,p*a*.8,q*b*.8,'#5fd9c4'])];
 /* copper ions around the drum (centre 420,230, radius 170, one turn in 12 s). Each drifts to the drum, lands at angle DA(i), and rides along on it until it is out of the liquid */
 const DROP=[[130,330],[120,480],[290,490],[560,490],[720,330],[740,480]],DA=i=>2.1,DU=(i,t)=>(t+i*8/6)%8;
 const TODRUM=(i,t)=>{const u=DU(i,t),k=350-158*Math.min(1,u/3),a=DA(i);return[420+k*Math.cos(a),230+k*Math.sin(a),u<3?Math.min(1,u*2):0]};
@@ -112,7 +117,12 @@ const D={
  [tx('claw-0'),w=>w.zone('w',0,300,1000,260,'#7c3d6b','water').zone('o',0,0,1000,300,'#8a5a22','oil').add('u','Cu',330,430,'2+').add('c','Co',680,430,'2+')],
  [tx('claw-1'),w=>w.add('k0','clawd',250,130).add('k1','claw',420,130)],
  [tx('claw-2'),w=>w.to('k0',330,252).via('k1',[[520,240],[520,400]],330,348).to('u',330,300)],
- [tx('claw-3'),w=>w.to('k0',330,92).to('k1',330,188).to('u',330,140)]]]],
+ [tx('claw-3'),w=>w.to('k0',330,92).to('k1',330,188).to('u',330,140)]]],
+ ['shape',tx('shape-q'),tx('shape-a'),'','',[
+ [tx('shape-0'),w=>{[['c','Co',250],['u','Cu',750]].forEach(([k,e,x])=>{w.add(k,e,x,265,'2+');SIX(x,125,52,150).forEach((q,i)=>w.add(k+'w'+i,'H2O',q[0],q[1]));w.face(k+'w*',k)});w.clouds(...CLOUD(250,125,52),...CLOUD(750,125,52))}],
+ [tx('shape-1'),w=>w.add('e0','e',250,195,'−').add('e1','e',314,292,'−').txt('t0','the same push every way',250,525)],
+ [tx('shape-2'),w=>{SIX(750,94,42,205).forEach((q,i)=>w.to('uw'+i,q[0],q[1]));w.add('e2','e',750,195,'−').add('e3','e',750,335,'−').add('e4','e',805,290,'−').clouds(...CLOUD(250,125,52),...CLOUD(750,94,42)).txt('t1','pushed away above and below',750,525)}],
+ [tx('shape-3'),w=>w.gone('uw*').gone('e2').gone('e3').gone('e4').clouds(...CLOUD(250,125,52)).not('t0').not('t1').add('k0','clawd',750,217,'',[750,40]).add('k1','claw',750,313,'',[750,500]).txt('t2','six neighbours',250,525).txt('t3','four, in a flat square',750,525)]]]],
 '2:soda':[['pinkfall',tx('pinkfall-q'),tx('pinkfall-a'),tx('pinkfall-2'),tx('pinkfall-3'),[
  [tx('pinkfall-0'),w=>w.add('a','Co',260,200,'2+').add('b','Co',300,380,'2+').add('c','CO3',740,200,'2−').add('d','CO3',740,380,'2−').water('w',[[180,290],[380,120],[400,300]]).add('n0','Na',870,110,'+').add('n1','Na',900,290,'+').add('n2','Na',870,480,'+').add('n3','Na',620,80,'+')],
  [tx('pinkfall-1'),w=>w.to('w2',500,80).to('a',420,430).via('c',[[600,200],[490,250]],490,430).to('b',580,430).to('d',650,430)]]]],
@@ -165,7 +175,12 @@ const D={
 '4:k':[['skinal',tx('skinal-q'),tx('skinal-a'),tx('skinal-3'),tx('skinal-4'),[
  [tx('skinal-0'),w=>w.grid('m','Al',220,300,8,3,80,72).add('o0','O2',300,80).add('o1','O2',500,60).add('o2','O2',700,80)],
  [tx('skinal-1'),w=>{w.gone('o*');seqN(8).forEach(i=>w.add('p'+i,'O',255+i*80,250,'',[300+i*50,80]))}],
- [tx('skinal-2'),w=>w.add('x0','O2',380,150,'',[380,20]).add('x1','O2',620,150,'',[620,20]).txt('t','cannot get in',500,110)]]]],
+ [tx('skinal-2'),w=>w.add('x0','O2',380,150,'',[380,20]).add('x1','O2',620,150,'',[620,20]).txt('t','cannot get in',500,110)]]],
+ ['flake',tx('flake-q'),tx('flake-a'),'','',[
+ [tx('flake-0'),w=>w.zone('a',90,290,150,150,'#c9d0da','aluminium').zone('b',290,248,150,192,'#eef2f7','its oxide').zone('c',560,290,150,150,'#b05a33','iron').zone('d',760,119,150,321,'#8a3b1c','rust').arr('p',248,365,284,365).arr('q',718,365,754,365)],
+ [tx('flake-1'),w=>{w.noz('a').noz('b').noz('c').noz('d').noarr('p').noarr('q').grid('m','Al',96,410,5,2,72,72).grid('f','Fe',616,410,5,2,72,72);seqN(9).forEach(i=>w.add('s'+i,i%2?'Al':'O',80+i*40,338).add('r'+i,i%2?'Fe':'O',600+i*40,338));w.add('o0','O2',160,235,'',[160,30]).add('o1','O2',330,235,'',[330,30]).txt('t0','cannot get in',245,160)}],
+ [tx('flake-2'),w=>{[0,1,2,3].forEach(i=>w.to('r'+i,570+i*36,330-i*30).to('r'+(8-i),950-i*36,330-i*30));w.to('r4',760,130)}],
+ [tx('flake-3'),w=>w.gone('r4').add('o2','O2',760,340,'',[760,30]).arr('u',760,150,760,270)]]]],
 '5:oil':[['coking',tx('coking-q'),tx('coking-a'),'','',[
  [tx('coking-0'),w=>w.add('a','hchain',300,120).add('b','hchain',660,280).add('c','hchain',340,440)],
  [tx('coking-1'),w=>{w.gone('*');[['a',300,120],['b',660,280],['c',340,440]].forEach((q,k)=>{w.add(q[0],'scrap',200+k*300,450,'',[q[1],q[2]]);seqN(3).forEach(i=>{const n=k*3+i;w.add('g'+n,'CH4',n<5?100+n*200:200+(n-5)*200,n<5?80:225,'',[q[1]+i*60-60,q[2]])})});w.jig('g*',4)}],

@@ -3646,5 +3646,67 @@
   "alts": [
    "The unit cell is twice as large, reflecting an alternation of Cu+ and Fe3+ ions replacing Zn2+ ions in adjacent cells."
   ]
+ },
+ "sixreg": {
+  "key": "w:Metal_ions_in_aqueous_solution",
+  "url": "https://en.wikipedia.org/wiki/Metal_ions_in_aqueous_solution",
+  "quote": "All have a regular octahedral structure except the aqua ions of chromium(II) and copper(II) which are subject to Jahn-Teller distortion.",
+  "n": 1,
+  "alts": [
+   "All have a regular octahedral structure except the aqua ions of chromium(II) and copper(II) which are subject to Jahn-Teller distortion."
+  ]
+ },
+ "egpoint": {
+  "key": "w:Jahn–Teller_effect",
+  "url": "https://en.wikipedia.org/wiki/Jahn%E2%80%93Teller_effect",
+  "quote": "In such compounds, the eg orbitals involved in the degeneracy point directly at the ligands, so distortion can result in a large energetic stabilisation.",
+  "n": 1,
+  "alts": [
+   "In such compounds, the eg orbitals involved in the degeneracy point directly at the ligands, so distortion can result in a large energetic stabilisation."
+  ]
+ },
+ "eguneven": {
+  "key": "w:Jahn–Teller_effect",
+  "url": "https://en.wikipedia.org/wiki/Jahn%E2%80%93Teller_effect",
+  "quote": "The d9 electronic configuration of this ion gives three electrons in the two degenerate eg orbitals, leading to a doubly degenerate electronic ground state.",
+  "n": 1,
+  "alts": [
+   "The d9 electronic configuration of this ion gives three electrons in the two degenerate eg orbitals, leading to a doubly degenerate electronic ground state."
+  ]
+ },
+ "axlong": {
+  "key": "w:Jahn–Teller_effect",
+  "url": "https://en.wikipedia.org/wiki/Jahn%E2%80%93Teller_effect",
+  "quote": "The distortion normally takes the form of elongating the bonds to the ligands lying along the z axis, but occasionally occurs as a shortening of these bonds instead (the Jahn–Teller theorem does not predict the direction of the distortion, only the presence of an unstable geometry).",
+  "n": 1,
+  "alts": [
+   "The distortion normally takes the form of elongating the bonds to the ligands lying along the z axis, but occasionally occurs as a shortening of these bonds instead (the Jahn–Teller theorem does not predict the direction of the distortion, only the presence of an unstable geometry)."
+  ]
+ },
+ "pbratio": {
+  "key": "w:Pilling–Bedworth_ratio",
+  "url": "https://en.wikipedia.org/wiki/Pilling%E2%80%93Bedworth_ratio",
+  "quote": "Room the oxide takes up compared with the metal it came from: aluminium oxide 1.28, iron(III) oxide 2.14.",
+  "n": 1,
+  "alts": [],
+  "table": 1
+ },
+ "rustroom": {
+  "key": "w:Rust",
+  "url": "https://en.wikipedia.org/wiki/Rust",
+  "quote": "When iron rusts, the oxides take up more volume than the original metal; this expansion can generate enormous forces, damaging structures made with iron.",
+  "n": 1,
+  "alts": [
+   "When iron rusts, the oxides take up more volume than the original metal; this expansion can generate enormous forces, damaging structures made with iron."
+  ]
+ },
+ "rustfresh": {
+  "key": "w:Rust",
+  "url": "https://en.wikipedia.org/wiki/Rust",
+  "quote": "As they form and flake off from the surface, fresh iron is exposed, and the corrosion process continues until either all of the iron is consumed or all of the oxygen, water, carbon dioxide or sulfur dioxide in the system are removed or consumed.",
+  "n": 1,
+  "alts": [
+   "As they form and flake off from the surface, fresh iron is exposed, and the corrosion process continues until either all of the iron is consumed or all of the oxygen, water, carbon dioxide or sulfur dioxide in the system are removed or consumed."
+  ]
  }
 }

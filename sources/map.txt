@@ -24,6 +24,7 @@ tight3 | 0 co3hard | 1 co3hard hetis closer | 2 closer co3hard | 3 ~pic
 L:haem, the part of haemoglobin that holds the iron | = hemeiron heme heme4n
 gift | 0 so2mild co3hard | 1 so2red | 2 so2red acidox | 3 so2mild redox | 4 bloom closer | 5 ~pic
 claw | 0 cobaltox liquidcu | 1 claw saloxlig salox | 2 liquidcu chelorg | 3 chelorg mixsettle settlecalm | 4 hemeiron heme heme4n | 5 claw
+shape | 0 sixreg egpoint | 1 sixreg | 2 eguneven axlong | 3 chelorg axlong
 pinkfall | 0 cosalt | 1 cosalt closer | 2 cosalt li2co3low | 3 cosalt
 breathe | 0 cocalc | 1 cocalc | 2 cocalc | 3 co3o4 blackabs co3o4mix ivctdef | 4 quick quickf heatke
 f_lfp | 0 lfpnoco lfpenergy lfpcost | 1 lfpox | 2 lfpox lfpsafe | 3 feswitch lfpnoco | 4 ~pic
@@ -42,6 +43,7 @@ lye | 0 hydroxide caustic | 1 bayerion | 2 bayerion solvshell | 3 bayerno radal 
 cryo | 0 hallmelt aloxide | 1 cryois nacl | 2 cryosol hallT | 3 cryosol
 hall | 0 elling | 1 hallcath | 2 hallsink | 3 hallcath | 4 elling libovervolt | 5 hallkwh kettlecalc | 6 hallco2 hallcoal co2calc lettucew leafc
 skinal | 0 oxide5 | 1 oxide5 | 2 rustred alpass | 3 alpass seidef | 4 ~pic
+flake | 0 rustroom pbratio | 1 alpass | 2 rustred rustroom | 3 rustfresh
 f_recyc | 0 recyc | 1 hallcath | 2 metalbond | 3 recyc | 4 recyc
 i_mill | 0 rotor shaping | 1 shaping
 i_pitch | 0 pitchis | 1 pitchcoat pitchclean
