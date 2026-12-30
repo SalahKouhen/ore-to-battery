@@ -476,3 +476,9 @@ sheetbond | w:Graphene | each atom is connected to its three nearest carbon neig
 sheetpi | w:Graphene | a valence band that extends over the whole sheet
 pihalf | w:Graphene | two half-filled bands of free-moving electrons
 grapheneabs | w:Graphene | of light from visible to infrared wavelengths
+moform | w:Molecular orbital | their atomic orbitals overlap to produce areas of high electron density
+mobond | w:Molecular orbital | Bonding interactions between atomic orbitals are constructive (in-phase) interactions
+moanti | w:Molecular orbital | Antibonding interactions between atomic orbitals are destructive (out-of-phase) interactions
+monum | w:Molecular orbital | the number of molecular orbitals formed must be equal to the number of atomic orbitals
+antidens | w:Antibonding molecular orbital | less electron density between the two nuclei
+antinode | w:Antibonding molecular orbital | one or more nodes in the bonding region between the nuclei

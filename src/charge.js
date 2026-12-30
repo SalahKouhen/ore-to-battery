@@ -24,7 +24,7 @@ $('stage').addEventListener('click',e=>{const b=e.target.closest('.bin');if(!b||
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.s)});
 $('unote').textContent=U.note;
 /* ---------- start ---------- */
-function start(d){let o=d;if(o?.s===undefined)try{o=JSON.parse(localStorage.getItem(KEY))||(MODE==='play'?null:{s:1,max:1,geo:5});if(MODE!=='play'&&['?start','?play'].includes(location.search))o={...o,s:0,hist:[]}}catch{}o=upgrade(o);missed=(o?.missed||[]).filter(k=>SC[k]);geo=cl(o?.geo|0,0,GEO.length);max=cl(o?.max|0,0,S.length);stars=(o?.stars||[]).filter(n=>S[n]&&factsFor(n).length);hist=readHist(o?.hist);
+function start(d){let o=d;if(o?.s===undefined)try{o=JSON.parse(localStorage.getItem(KEY))||(MODE==='play'?null:{s:1,max:1,geo:5});if(MODE!=='play'&&['?start','?play'].includes(location.search))o={...o,s:0,hist:[]};if(MODE!=='play'&&location.search==='?new'){/* debug as a new player: all locked. The old progress is kept beside it */const w=localStorage.getItem(KEY);if(w)localStorage.setItem(KEY+'-before-'+Date.now(),w);o=null}}catch{}o=upgrade(o);missed=(o?.missed||[]).filter(k=>SC[k]);geo=cl(o?.geo|0,0,GEO.length);max=cl(o?.max|0,0,S.length);stars=(o?.stars||[]).filter(n=>S[n]&&factsFor(n).length);hist=readHist(o?.hist);
  if(!o)return begin();/* a new player */
  const k=ek(o?.here);let j=k?hist.findIndex(e=>ek(e)===k):-1;while(j>=0&&hist[j]?.l&&goneP(hist[j].k,hist[j].l[hist[j].n],hist[j].b))j++;/* a page removed since */
  if(hist[j]&&hist[j].s<=max){draw();return show(j)}load(cl(o?.s|0,0,Math.min(max,S.length-1)))}

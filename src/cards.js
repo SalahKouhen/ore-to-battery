@@ -38,6 +38,11 @@ for(const k in CARD){const c=CARD[k];SC['i_'+k]={id:'i_'+k,q:c[0],bare:1,b:[[c[0
 /* ---------- fun facts, one page each ---------- */
 /* the n-th water molecule leaves the pond and drifts off, again and again */
 const RISE=n=>t=>{const u=(t/6+n*.41)%1;return[[215,325,610,705,800][n]+12*Math.sin(t*1.3+n*2),345-400*u,Math.min(1,u*7)]};
+/* helpers for the clouds of a row of carbons. pat: the clouds of n carbons d apart from x on, at height y; p says how many neighbours each piece covers, so [2,2] has one gap; above and below by o, ry high */
+const wipe=w=>{w.gone('*');w.z={};w.t={};w.r={};w.cl=null;w.light=w.sun=null},
+pat=(x,d,y,p,o,ry,r=48)=>{let i=0;return p.flatMap(n=>{const a=x+i*d-r,b=x+(i+n-1)*d+r;i+=n;return[-o,o].map(q=>[a,y+q,b-a,0,'#a5ecff',0,ry])})},
+crow=(w,r,y,n)=>{const x=560-60*n;seqN(n).forEach(i=>w.add('c'+r+i,'C',x+i*120,y));seqN(n-1).forEach(i=>w.zone('b'+r+i,x+28+i*120,y-3,64,6,'#e9ecf8',''))},
+scale=w=>w.arr('up',215,500,215,70).txt('u','more',120,270).txt('u1','energy',120,302);
 const FACT={
 0:[['brine',tx('f_brine-q'),tx('f_brine-0'),'',[
  [tx('f_brine-1'),w=>w.zone('w',0,220,1000,340,'#2b7fb5','').add('l0','Li',300,350,'+').add('l1','Li',650,430,'+').add('n0','Na',200,460,'+').add('n1','Na',450,330,'+').add('n2','Na',560,480,'+').add('n3','Na',800,350,'+').water('v',[[150,290],[380,450],[520,280],[740,480],[880,290]])],
@@ -45,7 +50,8 @@ const FACT={
  [tx('f_brine-3'),w=>{w.sun=null;w.gone('v*').to('l0',430,440).to('l1',580,440).zone('x',0,488,1000,72,'#ffffff','').jig('n*',.3)}],
  [tx('f_brine-4'),w=>w]]]],
 3:[['rolled',tx('f_rolled-q'),tx('f_rolled-0'),'',[
- [null,w=>w.grid('a','Cu',60,205,5,3,64,70).grid('b','Cu',384,275,9,1,64,0).drums({x:480,y:115,r:125,T:9},{x:480,y:435,r:125,T:-9})]]]],
+ [null,w=>w.grid('a','Cu',60,205,5,3,64,70).grid('b','Cu',384,275,9,1,64,0).drums({x:480,y:115,r:125,T:9},{x:480,y:435,r:125,T:-9})]]],['slime',tx('f_slime-q'),tx('f_slime-0'),'',[
+ [null,w=>{w.zone('l',110,70,370,310,'#8a5230','').grid('m','Cu',150,115,5,3,72,72).zone('f',80,535,840,10,'#9aa3b5','').txt('t0','anode slime',640,470);[['Ag',150],['Au',222],['Ag',294],['Au',366],['Ag',438]].forEach(([e,x],i)=>w.add('g'+i,e,x,505,'',[x,350]))}]]]],
 4:[['recyc',tx('f_recyc-q'),tx('f_recyc-0'),'',[
  [tx('f_recyc-1'),w=>{w.add('a','Al',250,280,'3+');around(250,280,64,6).forEach((q,i)=>w.add('o'+i,'O',q[0],q[1],'−'));w.arr('u',400,460,400,90).txt('t','tearing from oxygen: a long climb',560,60)}],
  [tx('f_recyc-2'),w=>w.not('t').grid('m','Al',610,230,5,3,62,60)],
@@ -55,7 +61,8 @@ const FACT={
  [tx('f_dug-1'),w=>w.add('s0','sheet',500,300).add('s1','sheet',500,360).add('s2','sheet',500,420).add('l0','Li',350,120,'+').add('l1','Li',650,120,'+').arr('a',350,160,350,250).arr('b',650,160,650,250)],
  [tx('f_dug-2'),w=>w.gone('s*').noarr('a').noarr('b').add('r0','cur0',500,340,'',[500,360]).add('r1','cur1',500,340,'',[500,360]).add('r2','cur2',500,340,'',[500,360]).to('l0',395,250).to('l1',610,255)],
  [tx('f_dug-3'),w=>w.gone('*').add('s3','sheet',500,190).add('s4','sheet',500,390).add('a','Al',430,290,'3+').add('f','Fe',580,290,'3+').add('o0','O',380,300,'−').add('o1','O',500,290,'−').add('o2','O',635,290,'−')],
- [tx('f_dug-4'),w=>w.each('o*',o=>{o.ty='H2O';o.ch=''}).to('a',830,250).to('f',930,200).to('o0',750,300).to('o1',850,360).to('o2',950,330)]]]],
+ [tx('f_dug-4'),w=>w.each('o*',o=>{o.ty='H2O';o.ch=''}).to('a',830,250).to('f',930,200).to('o0',750,300).to('o1',850,360).to('o2',950,330)]]],['press',tx('f_press-q'),tx('f_press-0'),'',[
+ [null,w=>w.zone('p',180,70,640,70,'#9aa3b5','').zone('q',180,410,640,70,'#9aa3b5','').grid('k','Cu',290,190,7,1,70,0).grid('r','Li',290,255,7,1,70,0).grid('s','Cu',290,320,7,1,70,0).arr('d',500,20,500,64).arr('e',500,540,500,486)]]]],
 9:[['thin',tx('f_thin-q'),tx('f_thin-0'),tx('f_thin-3'),[
  [tx('f_thin-1'),w=>w.zone('g',0,0,250,560,'#3b4150','graphite').zone('k',250,0,300,560,'#e8a50c','').grid('c','CO3',310,90,3,5,90,95).add('l','Li',800,280,'+')],
  [tx('f_thin-2'),w=>w.run('l',[[800,280],[560,280],[440,230],[340,330],[180,280]],5)]]],
@@ -64,19 +71,30 @@ const FACT={
  /* a sheet from the side: the fourth electron's cloud above and below each carbon, and the wide clouds they merge into */
  [tx('f_gold-1'),w=>{seqN(7).forEach(i=>w.zone('b'+i,176+i*100,296,48,8,'#e9ecf8',''));w.zone('p',90,130,820,95,'#38c17255','').zone('q',90,375,820,95,'#38c17255','').txt('t','shared cloud',500,95).txt('u','the same cloud, below the sheet',500,505);
   seqN(8).forEach(i=>w.add('c'+i,'C',150+i*100,300).add('e'+i,'e',150+i*100,i%2?395:205,'−'));w.clouds(...seqN(8).flatMap(i=>[[150+i*100,285,0,-125,'#a5ecff'],[150+i*100,315,0,125,'#a5ecff']]))}],
+ /* two carbons, one cloud each */
+ [tx('f_gold-2'),w=>{wipe(w);w.zone('b',428,296,144,8,'#e9ecf8','').add('c0','C',400,300).add('c1','C',600,300).add('e0','e',400,190,'−').add('e1','e',600,410,'−').txt('t','two carbons, one cloud each',500,515);w.clouds(...[400,600].flatMap(x=>[[x,283,0,-150,'#a5ecff'],[x,317,0,150,'#a5ecff']]))}],
+ /* the clouds join up: one wide cloud above and below, and the electrons are mostly between the carbons */
+ [tx('f_gold-3'),w=>{w.txt('t','joined up: less energy',500,515).to('e0',470,190).to('e1',530,190);w.clouds(...pat(400,200,300,[2],95,52))}],
+ /* the clouds cancel in the middle: a gap */
+ [tx('f_gold-4'),w=>{w.txt('t','a gap in the middle: more energy',500,515).txt('g','gap',500,190).gone('e1').to('e0',345,190);w.clouds(...pat(370,260,300,[1,1],95,52,60))}],
+ /* both on a scale of energy */
+ [tx('f_gold-5'),w=>{wipe(w);scale(w);[[415,[2]],[150,[1,1]]].forEach(([y,p],r)=>crow(w,r,y,2,p));w.add('e0','e',470,381,'−').add('e1','e',530,381,'−').txt('n0','joined up, full',790,415).txt('n1','a gap, empty',790,150);w.clouds(...pat(440,120,415,[2],34,20),...pat(440,120,150,[1,1],34,20))}],
+ /* four carbons: four ways, with 0, 1, 2 and 3 gaps (the pi clouds of butadiene) */
+ [tx('f_gold-6'),w=>{wipe(w);scale(w);const P=[[4],[2,2],[1,2,1],[1,1,1,1]],Y=[485,355,225,95];P.forEach((p,r)=>crow(w,r,Y[r],4,p));['no gaps, full','1 gap, full','2 gaps, empty','3 gaps, empty'].forEach((s,r)=>w.txt('n'+r,s,830,Y[r]));
+  [0,1].forEach(r=>[380,620].forEach((x,k)=>w.add('e'+r+k,'e',x,Y[r]-34,'−')));w.clouds(...P.flatMap((p,r)=>pat(320,120,Y[r],p,34,20)))}],
  /* the shared clouds, one line each: the higher the line, the more energy it takes to be in it. Eight carbons: eight clouds and eight electrons, two in each of the lower four */
- [tx('f_gold-2'),w=>{w.gone('*');w.z={};w.t={};w.cl=null;seqN(8).forEach(r=>w.zone('r'+r,270,490-r*60,520,5,r<4?'#e9ecf8':'#7f8fd0',''));seqN(3).forEach(r=>[430,625].forEach((x,k)=>w.add('s'+r+k,'e',x,466-r*60,'−')));
-  w.add('a','e',430,286,'−').add('b','e',625,286,'−').arr('up',215,490,215,70).txt('u','more',130,260).txt('u1','energy',130,292).txt('f','full clouds',895,405).txt('g','empty clouds',895,165).txt('n','8 carbons, so 8 clouds and 8 electrons',530,535)}],
- [tx('f_gold-3'),w=>{const hop=h=>t=>h*Math.min(1,Math.max(0,(t%3-.6)/.7));w.not('n').zone('lr',424,255,12,55,'#ff5a4d','').zone('lb',619,75,12,235,'#5ab4ff','').txt('t','red light',430,530).txt('t2','blue light',625,530).fly('a',t=>[430,286-hop(60)(t)]).fly('b',t=>[625,286-hop(240)(t)])}],
+ [tx('f_gold-7'),w=>{wipe(w);seqN(8).forEach(r=>w.zone('r'+r,270,490-r*60,520,5,r<4?'#e9ecf8':'#7f8fd0',''));seqN(3).forEach(r=>[430,625].forEach((x,k)=>w.add('s'+r+k,'e',x,466-r*60,'−')));
+  w.add('a','e',430,286,'−').add('b','e',625,286,'−').arr('up',215,490,215,70).txt('u','more',130,260).txt('u1','energy',130,292).txt('f','fewer gaps,',895,392).txt('f1','full',895,424).txt('g','more gaps,',895,152).txt('g1','empty',895,184).txt('n','8 carbons, so 8 clouds and 8 electrons',530,535)}],
+ [tx('f_gold-8'),w=>{const hop=h=>t=>h*Math.min(1,Math.max(0,(t%3-.6)/.7));w.not('n').zone('lr',424,255,12,55,'#ff5a4d','').zone('lb',619,75,12,235,'#5ab4ff','').txt('t','red light',430,530).txt('t2','blue light',625,530).fly('a',t=>[430,286-hop(60)(t)]).fly('b',t=>[625,286-hop(240)(t)])}],
  /* the electrons from lithium fill the next cloud: red light can no longer reach an empty one, blue light can */
- [tx('f_gold-4'),w=>{w.not('f').not('g').zone('r4',270,250,520,5,'#e9ecf8','');w.add('n0','e',480,226,'−',[930,200]).add('n1','e',575,226,'−',[930,200]);
+ [tx('f_gold-9'),w=>{w.not('f').not('g').not('f1').not('g1').zone('r4',270,250,520,5,'#e9ecf8','');w.add('n0','e',480,226,'−',[930,200]).add('n1','e',575,226,'−',[930,200]);
   w.add('l0','Li',900,140,'+').add('l1','Li',900,240,'+').fly('a',t=>[430,286-22*Math.max(0,Math.sin(t%3/3*Math.PI*1.4))])}],
  /* free electrons: they follow the slow light and send it back; the fast light gets in */
- [tx('f_gold-5'),w=>{w.gone('*');w.z={};w.t={};w.r={};w.zone('g',500,0,500,560,'#3b4150','').add('a','e',545,150,'−').fly('a',t=>[545,150+48*Math.sin(t*2.6)]).add('b','e',545,420,'−').fly('b',t=>[545,420+5*Math.sin(t*13)]).txt('t','red bounces back',760,150).txt('t2','blue gets in',760,350);w.sun=[[[20,60],[500,150],'#ff5a4d',16],[[500,150],[20,240],'#ff5a4d',16],[[20,420],[860,420],'#5ab4ff',5]];w.tm=1}],
- [tx('f_gold-6'),w=>{w.sun=null;w.gone('*').not('t').not('t2');w.z={};['#ff5a4d','#ff9a3c','#ffe45c','#5fd96a','#5ab4ff','#a06bff'].forEach((c,i)=>[[0,1],[2,3,4],[4,5]].forEach((L,r)=>{const x=L.includes(i);w.zone('c'+r+i,250+i*80,70+r*150,76,100,x?'#0a1030':c,x?'lost':'')}));['a little lithium','more lithium','full'].forEach((s,r)=>w.txt('n'+r,s,125,120+r*150))}],
- [tx('f_gold-7'),w=>['#4f86c6','#c0504d','#e3b23c'].forEach((c,r)=>w.arr('a'+r,745,120+r*150,800,120+r*150).zone('s'+r,820,70+r*150,140,100,c,['blue','red','gold'][r]))],
- [tx('f_gold-8'),w=>{w.gone('*');w.z={};w.t={};w.r={}}],
- [tx('f_gold-9'),w=>w.zone('h',90,120,700,330,'#8a5a3b','a hair').zone('k',880,120,1.5,330,'#ffd24a','').txt('t','the skin',880,490)]]]],
+ [tx('f_gold-10'),w=>{w.gone('*');w.z={};w.t={};w.r={};w.zone('g',500,0,500,560,'#3b4150','').add('a','e',545,150,'−').fly('a',t=>[545,150+48*Math.sin(t*2.6)]).add('b','e',545,420,'−').fly('b',t=>[545,420+5*Math.sin(t*13)]).txt('t','red bounces back',760,150).txt('t2','blue gets in',760,350);w.sun=[[[20,60],[500,150],'#ff5a4d',16],[[500,150],[20,240],'#ff5a4d',16],[[20,420],[860,420],'#5ab4ff',5]];w.tm=1}],
+ [tx('f_gold-11'),w=>{w.sun=null;w.gone('*').not('t').not('t2');w.z={};['#ff5a4d','#ff9a3c','#ffe45c','#5fd96a','#5ab4ff','#a06bff'].forEach((c,i)=>[[0,1],[2,3,4],[4,5]].forEach((L,r)=>{const x=L.includes(i);w.zone('c'+r+i,250+i*80,70+r*150,76,100,x?'#0a1030':c,x?'lost':'')}));['a little lithium','more lithium','full'].forEach((s,r)=>w.txt('n'+r,s,125,120+r*150))}],
+ [tx('f_gold-12'),w=>['#4f86c6','#c0504d','#e3b23c'].forEach((c,r)=>w.arr('a'+r,745,120+r*150,800,120+r*150).zone('s'+r,820,70+r*150,140,100,c,['blue','red','gold'][r]))],
+ [tx('f_gold-13'),w=>{w.gone('*');w.z={};w.t={};w.r={}}],
+ [tx('f_gold-14'),w=>w.zone('h',90,120,700,330,'#8a5a3b','a hair').zone('k',880,120,1.5,330,'#ffd24a','').txt('t','the skin',880,490)]]]],
 10:[['lfp',tx('f_lfp-q'),tx('f_lfp-0'),tx('f_lfp-4'),[
  [tx('f_lfp-1'),w=>w.add('r','CoO',500,280).jig('r',5).add('o','O2',760,100,'',[640,250])],
  [tx('f_lfp-2'),w=>w.gone('*').add('f0','Fe',330,280,'2+').add('f1','Fe',670,280,'2+').add('p','P',500,280)&&around(500,280,58,4,.8).forEach((q,i)=>w.add('q'+i,'O',q[0],q[1]))],

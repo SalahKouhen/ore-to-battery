@@ -4383,5 +4383,59 @@
   "alts": [
    "Graphene exhibits unique optical properties, showing unexpectedly high opacity for an atomic monolayer in vacuum, absorbing approximately πα ≈ 2.3% of light from visible to infrared wavelengths,[5][6][113] where α is the fine-structure constant."
   ]
+ },
+ "moform": {
+  "key": "w:Molecular orbital",
+  "url": "https://en.wikipedia.org/wiki/Molecular_orbital",
+  "quote": "As the two atoms become closer together, their atomic orbitals overlap to produce areas of high electron density, and, as a consequence, molecular orbitals are formed between the two atoms.",
+  "n": 1,
+  "alts": [
+   "As the two atoms become closer together, their atomic orbitals overlap to produce areas of high electron density, and, as a consequence, molecular orbitals are formed between the two atoms."
+  ]
+ },
+ "mobond": {
+  "key": "w:Molecular orbital",
+  "url": "https://en.wikipedia.org/wiki/Molecular_orbital",
+  "quote": "Bonding interactions between atomic orbitals are constructive (in-phase) interactions.",
+  "n": 1,
+  "alts": [
+   "Bonding interactions between atomic orbitals are constructive (in-phase) interactions."
+  ]
+ },
+ "moanti": {
+  "key": "w:Molecular orbital",
+  "url": "https://en.wikipedia.org/wiki/Molecular_orbital",
+  "quote": "Antibonding interactions between atomic orbitals are destructive (out-of-phase) interactions, with a nodal plane where the wavefunction of the antibonding orbital is zero between the two interacting atoms",
+  "n": 1,
+  "alts": [
+   "Antibonding interactions between atomic orbitals are destructive (out-of-phase) interactions, with a nodal plane where the wavefunction of the antibonding orbital is zero between the two interacting atoms"
+  ]
+ },
+ "monum": {
+  "key": "w:Molecular orbital",
+  "url": "https://en.wikipedia.org/wiki/Molecular_orbital",
+  "quote": "Finally, the number of molecular orbitals formed must be equal to the number of atomic orbitals in the atoms being combined to form the molecule.",
+  "n": 1,
+  "alts": [
+   "Finally, the number of molecular orbitals formed must be equal to the number of atomic orbitals in the atoms being combined to form the molecule."
+  ]
+ },
+ "antidens": {
+  "key": "w:Antibonding molecular orbital",
+  "url": "https://en.wikipedia.org/wiki/Antibonding_molecular_orbital",
+  "quote": "A molecular orbital becomes antibonding when there is less electron density between the two nuclei than there would be if there were no bonding interaction at all.",
+  "n": 1,
+  "alts": [
+   "A molecular orbital becomes antibonding when there is less electron density between the two nuclei than there would be if there were no bonding interaction at all."
+  ]
+ },
+ "antinode": {
+  "key": "w:Antibonding molecular orbital",
+  "url": "https://en.wikipedia.org/wiki/Antibonding_molecular_orbital",
+  "quote": "Such an orbital has one or more nodes in the bonding region between the nuclei.",
+  "n": 1,
+  "alts": [
+   "Such an orbital has one or more nodes in the bonding region between the nuclei."
+  ]
  }
 }

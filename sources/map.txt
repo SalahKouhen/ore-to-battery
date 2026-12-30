@@ -35,7 +35,7 @@ smelt | 0 smeltso2 | 1 smeltso2 | 2 smeltso2 slag | 3 slag cu99 | 4 goldair elli
 plate | 0 cu99 lessnoble | 1 lessnoble | 2 electropl | 3 lessnoble chalctrace anodeslime | 4 ionopp silverplate
 ring | 0 dtorus egpoint | 1 dquarter | 2 dquarter
 silver | 0 agdissolve | 1 agdissolve agse | 2 slimesell
-sludge | 0 chalctrace slimesell | 1 lessnoble | 2 slimesell agdissolve | 3 slimesell
+sludge | 0 chalctrace slimesell | 1 lessnoble | 2 slimesell agdissolve
 tug | 0 shieldnet | 1 zeffrow ionfecu | 2 ionagau hydsize noblewhy | 3 fshield ionagau
 slide | 0 metalbond | 1 metalslide | 2 ionbrittle brittle2 | 3 metalshine metalhot metalshiny shinefree
 f_drum | 0 grownmost drum | 1 drum electropl | 2 electropl | 3 drumpat slowdrum | 4 slowdrum
@@ -71,7 +71,7 @@ four | 0 althree zintlmove | 1 zintlmove zintldia | 2 lialtype diasub zintldia |
 pair | 0 covpair | 1 bothnuc | 2 bothnuc
 eight | 0 twoorb shell8 | 1 octtend | 2 shell8 shieldnet
 bond4 | 0 covpair | 1 covpair covoctet | 2 covoctet | 3 diasub
-nofour | 0 cuone cufilled althree | 1 cuone zintlmove | 2 cufilled licuhp zhucu | 3 licuhp licugpa
+nofour | 0 cuone cufilled althree | 1 cuone zintlmove | 2 cufilled licuhp zhucu
 rub | 0 rubchain sbris | 1 pvdfvdw | 2 pvdfvdw | 3 pvdfvdw
 wire | 0 cbbatt | 1 cbbatt cbis grcond | 2 cbnet | 3 metalbond cbnet | 4 ~pic
 sides | 0 libovervolt lcocharge | 1 zhualloy | 2 lcocharge zhucu | 3 libflow zhuvolts
@@ -97,7 +97,7 @@ i_seal | 0 gasform | 1 gasform
 follow | 0 libovervolt | 1 ionopp | 2 zhangsep | 3 ionopp | 4 ~pic
 skin | 0 xufirst seiself | 1 seiself seigas | 2 seigas seico3 | 3 peledheal | 4 ~pic
 snap | 0 covpair | 1 antibond antioppose | 2 ecopen antioppose
-f_gold | 0 licolour kitcolour | 1 sheetbond sheetpi | 2 pihalf twoorb | 3 graphabs grapheneabs | 4 zengblock paulilight redenergy | 5 plasmaref zengdrude | 6 kitdrude zengcarrier plasmaref | 7 zeng18 zeng12 zeng6 | 8 kitopen limoist liflam | 9 seinm hair
+f_gold | 0 licolour kitcolour | 1 sheetbond sheetpi | 2 moform mobond moanti | 3 mobond closer | 4 moanti antidens | 5 monum twoorb moanti | 6 monum moanti graphabs | 7 pihalf twoorb | 8 graphabs grapheneabs | 9 zengblock paulilight redenergy | 10 plasmaref zengdrude | 11 kitdrude zengcarrier plasmaref | 12 zeng18 zeng12 zeng6 | 13 kitopen limoist liflam | 14 seinm hair
 stop | 0 peledlayer seipassiv | 1 peledtunnel | 2 seipassiv | 3 zhuskin peledlayer | 4 ~pic
 hill | 0 antlayer | 1 libdis xulic6 | 2 lib42 libovervolt voltjc | 3 libovervolt | 4 ~pic
 lift | 0 coulnum | 1 phonemah ahcoul | 2 voltjc phonemah lib42 | 3 applej | 4 applej elemass
@@ -214,3 +214,5 @@ x_graph | 0 carbsub
 p.dipole | = phdipole
 x_hf | 0 xuwater hffumes | 1 hfdeep hfpain | 2 hfcalcium hfheart
 n.wy | = leadshare evshare
+f_slime | 0 slimesell
+f_press | 0 licuhp licugpa
