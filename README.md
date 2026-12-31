@@ -16,7 +16,7 @@ read that one file. Words typed in the debug panel or on the voice page come in 
 | `python make.py` | checks everything and builds it (about 13 seconds) |
 | `python make.py merge edits.json [lines.txt]` | brings in texts typed in the debug panel or on the voice page |
 | `python make.py voice` | makes the computer voice for changed lines. Can wait |
-| `python make.py send` | puts the debug game on the Mac, and saves what was typed there |
+| `python make.py send` | copies the debug game to a second computer (`ssh mac`), and saves what was typed there |
 | `python make.py test` | plays the whole game in hidden browsers, and more |
 
 ## Where things are
