@@ -33,3 +33,16 @@ read that one file. Words typed in the debug panel or on the voice page come in 
 
 **Debug mode:** open `Debug mode.cmd`, or `python debug_server.py` in `src` and then http://localhost:8770. Edit any text
 next to the passages that back it up. What you type is kept in `src/edits.json`.
+
+## Licence
+
+Everything original here (the code, words, drawings and computer voice) is in the public domain under
+[CC0 1.0](LICENSE): copy it, change it, sell it, no permission or credit needed.
+
+These belong to other people and keep their own terms:
+
+- **Photos and the animation in `photos/`** (the `.jpg` and `.gif` files, also built into `tv/game.html`): each one's author, licence and link are
+  in `src/places.js`. Most need credit, and those marked "SA" must be shared under the same licence.
+- **Sentences quoted from papers and web pages in `sources/`**: they are there to back up the facts, with links.
+- **Country shapes** in `sources/countries-110m.json` and `src/land.js`: Natural Earth (public domain), through
+  [world-atlas](https://github.com/topojson/world-atlas) (ISC licence).
